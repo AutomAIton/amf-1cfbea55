@@ -1,0 +1,67 @@
+Code Drawings and Locked Toolboxes
+
+ANDREW: Good morning, good morning! It's Sunday, November 29th, the last Sunday of the month, and you're listening to AI Morning. I'm Andrew.
+AVA: And I'm Ava. We're glad you're here. It's a slow, grey start out there, so let's get you warmed up.
+ANDREW: First, what's it doing outside?
+AVA: Chicago is overcast all day with drizzle around, and the chance of rain peaks at 71 percent this morning before easing to about 40 percent by evening. The high is 8 degrees and the low is 1, with winds up to 27 kilometres per hour.
+ANDREW: Okay, to the news. And fair warning, it's a holiday weekend, so the usual newsletters didn't publish anything new since our last episode. The feeds are thin.
+AVA: Thin, but not empty. And honestly, the one big idea we do have is a good one.
+ANDREW: It is. So here's the story. There's a new write-up arguing that if you want an illustration from AI, you're often better off asking a regular text model to draw it in code than asking a dedicated image model for a picture.
+AVA: Which sounds backwards at first. You've got models built specifically for images, and the claim is that the chatbot wins?
+ANDREW: For a lot of everyday jobs, yes. The observation is that frontier models released in the second half of 2026 got much better at visual reasoning and at what you'd loosely call design. Ask one of these text-output models for a 2D image, and you're very likely to get something useful. Sometimes it's actually good looking.
+AVA: And there was an earlier piece on doing the same for 3D models, right?
+ANDREW: Right, same idea, one dimension up. But the part I think matters most is editing. Because the image is defined in code, you or the model can change it later without the weirdness you get iterating with an image model.
+AVA: The weirdness being, you ask for the arrow to move left, and suddenly the person in the picture has a different face and a sixth finger.
+ANDREW: Exactly. With an image model every revision is basically a reroll. With code, moving the arrow means changing one number. Everything else stays put.
+AVA: Okay, but let me push back a little. Code-driven art has a ceiling. If you want a moody photo of a lighthouse in a storm, you are not getting that from a model writing shapes.
+ANDREW: Fair. I'm not saying throw out the image models. I'm saying for diagrams, posters, icons, charts, explainer graphics, the code route is often the more useful one.
+AVA: I'll grant you diagrams. And there's a builder angle here that I actually like. If the image is code, it lives in your repo. You can diff it. You can review it in a pull request. You can see exactly what changed between version one and version two.
+ANDREW: And an agent can work on it the same way it works on any other file. No special image pipeline, no separate tool. It's just text going in and text coming out.
+AVA: Which also means you can test it. If you have an agent that generates a status diagram for a report every week, you can check the output is valid before anyone sees it. You can't really unit test a JPEG.
+ANDREW: You can't. Though I'd say the flip side is that code can lie in a different way. A diagram can look clean and professional and still be wrong about what connects to what.
+AVA: True. A pretty picture of the wrong architecture is still the wrong architecture. You still have to read it.
+ANDREW: So, my take. If you're making visuals for docs or dashboards in your agent system, try the code route first. Reach for an image model when you need something photographic or painterly.
+AVA: And mine is, I agree, but I'm keeping my lighthouse.
+ANDREW: Nobody's taking your lighthouse.
+AVA: Good. Speaking of visuals, the second story is a small release with a funny backstory. There's a new plugin called datasette-charts-pie, version 0.1a0, so very much an alpha.
+ANDREW: Datasette being the tool for exploring and publishing data.
+AVA: That's the one. And the author says plainly that he doesn't like pie charts or donut charts, so he left them out of his datasette-charts plugin on purpose.
+ANDREW: A man of principle.
+AVA: Until he needed to build a plugin to exercise the ability to add new chart types. So now there's a pie chart plugin. It does pie, donut, sunburst and rose charts, and there are live demos running in Datasette Lite, which runs right in the browser.
+ANDREW: I have to defend the pie chart for a second. Sometimes you just want to show that one thing is most of the whole. A pie does that in about half a second.
+AVA: And then someone adds eleven slices in nine shades of blue and nobody can tell anything.
+ANDREW: That's a people problem, not a pie problem.
+AVA: We'll call that one a draw. But here's why I picked it, beyond the charts. He built a real plugin specifically to test that his extension point actually works.
+ANDREW: Ah, so the plugin is really a test of the plugin system.
+AVA: Exactly. And that's a pattern worth stealing. If you design a system where other things can plug in, like new tools for an agent or new skills, you don't really know the extension point works until something real uses it. Write one throwaway consumer, even one you don't love, and you'll find the rough edges fast.
+ANDREW: I like that. It's the difference between saying your agent framework supports custom tools and actually shipping one through the whole path, registration, permissions, logging, all of it.
+AVA: And you usually find out the permissions part was an afterthought.
+ANDREW: Which is a perfect handoff to security. Because there's no fresh security news today either. The security feeds were quiet over the holiday too.
+AVA: So instead we're doing a refresher. To be clear, this isn't news. It's an evergreen topic: tool and permission abuse in agent systems. How to give agents least-privilege tools, scoped credentials and approval gates.
+ANDREW: Start with the core worry. Why does this matter so much for agents specifically?
+AVA: Because an agent reads untrusted text and then decides what to do. If something it reads, an email, a web page, a document, contains instructions, the agent might follow them. That's prompt injection. And whatever the agent can do, the attacker can now try to make it do.
+ANDREW: So the damage from a successful injection is capped by the agent's permissions.
+AVA: Right. You can't promise the model will never be fooled. You can control how much it can wreck when it is. That's least privilege. Every tool gets the smallest set of powers it needs for its job.
+ANDREW: Give me a concrete example.
+AVA: Say you have an agent that answers questions from a database. It needs to read. It does not need to delete tables. So it connects with a read-only database role, not the admin account you used during setup.
+ANDREW: And I'll admit, that admin account during setup is how it starts for a lot of people. It works, so it stays.
+AVA: It always works. That's the danger. The second piece is scoped credentials. Don't hand every agent the same master API key. Give each agent or each tool its own key, limited to what it touches, so you can revoke one without breaking everything, and so your logs tell you which one did what.
+ANDREW: Here's where I'll disagree a little. If you split credentials too finely, you end up with dozens of keys and nobody knows which is which. That's a security problem of its own.
+AVA: That's fair. The goal isn't the maximum number of keys. It's one key per job, with a clear name and an owner. If you can't say what a key is for, it shouldn't exist.
+ANDREW: Okay, I can live with that. And the third piece, approval gates.
+AVA: Some actions should never happen without a human saying yes. Sending money, deleting data, emailing someone outside the organisation, changing permissions, pushing to production. The agent can prepare the action, but it stops and asks first.
+ANDREW: The usual pushback is that approvals slow everything down, and people start clicking yes without reading.
+AVA: Which is real. Approval fatigue is a thing. So you gate the dangerous and irreversible stuff, not everything. If the agent asks permission to read a file, people will stop paying attention by lunchtime.
+ANDREW: And show the approver the actual action. Not "the agent wants to send an email," but who it's going to and what it says.
+AVA: Yes. A gate is only as good as the information on the screen. And one more habit: log every tool call. What was called, with which arguments, by which agent, and whether a human approved it.
+ANDREW: So when something weird happens, you can trace it back instead of guessing.
+AVA: Exactly. Least-privilege tools, scoped credentials, approval gates, and logging. None of it is glamorous. All of it is what turns a bad day into a small one.
+ANDREW: And for anything we didn't get to, the links are in the show notes.
+AVA: Alright. Let's make this useful. Try this.
+ANDREW: First one. Ask a current frontier model to draw a diagram of one of your systems as code, for example as an SVG file, instead of using an image model. Then ask for one specific change, like moving a box or renaming a label. Check that only that one thing changed, and commit the file so you can diff the next version.
+AVA: Second one. Open the list of every tool your agent can call and every credential it uses. For each one, write down what it actually needs to do, then cut anything beyond that. If your agent talks to PostgreSQL, create a dedicated read-only role for it and switch the agent's connection over to that role today.
+ANDREW: Third one. If you run Claude through the Anthropic API, open your console and look at your API keys. Make sure each project or agent has its own named key, delete any you can't explain, and rotate anything that's been shared around. Then pick the single most dangerous action your agent can take, like deleting data or sending email, and put a human approval step in front of it.
+AVA: That's a solid hour of work for a drizzly Sunday.
+ANDREW: It really is. So to recap: try drawing one diagram as code, give your agent a read-only database role, and clean up your Anthropic API keys with an approval step on your riskiest action.
+AVA: Thanks for spending your morning with us. Stay warm, enjoy the quiet day, and we'll be back tomorrow.
+ANDREW: Goodbye.
