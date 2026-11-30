@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-11-30",
+   "title": "Coding Agents and the Experienced Engineer",
+   "summary": "Is coding solved? One well-known developer put that question in a podcast title this weekend, and we're going to argue about it. Calmly argue about it. Good morning, and welcome to AI Morning. It's Monday, November 30th, the last day of the month. I'm Andrew. And I'm Ava. Good morning to you....",
+   "notes_html": "<p><b>Chicago:</b> high 4\u00b0C, low -1\u00b0C, overcast.</p><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/29/sqlite-utils/\">sqlite-utils 4.2.2</a></li><li><a href=\"https://simonwillison.net/2026/Nov/28/datasette-charts/\">datasette-charts 0.5a0</a></li></ul><h3>AI security</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/29/lennys-podcast/\">Lenny's Podcast: Coding is solved\u2014now what do we do? - Simon Willison</a></li></ul>",
+   "file": "episodes/2026-11-30.mp3",
+   "bytes": 2292384,
+   "seconds": 573,
+   "published": "2026-11-30T06:00:24.696090-06:00",
+   "engine": "google-chirp",
+   "opening": "Is coding solved? One well-known developer put that question in a podcast title this weekend, and we're going to argue about it.",
+   "closing": "Goodbye, and see you tomorrow.",
+   "picks": {
+    "opening": "Open by teasing the most interesting story in one line, then say good morning properly.",
+    "tone": "calm and focused",
+    "dynamic": "Ava leads the news and Andrew pushes back where something sounds like hype.",
+    "signoff": "End warmly and briefly."
+   }
+  },
+  {
    "date": "2026-11-29",
    "title": "Code Drawings and Locked Toolboxes",
    "summary": "Good morning, good morning! It's Sunday, November 29th, the last Sunday of the month, and you're listening to AI Morning. I'm Andrew. And I'm Ava. We're glad you're here. It's a slow, grey start out there, so let's get you warmed up. First, what's it doing outside? Chicago is overcast all day with...",
@@ -352,6 +371,9 @@
   "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
   "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
   "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+  "https://simonwillison.net/2026/Nov/28/datasette-charts/",
+  "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+  "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
   "https://www.anthropic.com/news/2026-us-midterms",
   "https://www.anthropic.com/news/2026-usage-policy-update",
   "https://www.anthropic.com/news/accenture-embedded-evaluation",

@@ -1,0 +1,70 @@
+Coding Agents and the Experienced Engineer
+
+AVA: Is coding solved? One well-known developer put that question in a podcast title this weekend, and we're going to argue about it.
+ANDREW: Calmly argue about it. Good morning, and welcome to AI Morning. It's Monday, November 30th, the last day of the month. I'm Andrew.
+AVA: And I'm Ava. Good morning to you. Wherever you're listening, I hope the coffee's hot and the week starts gently.
+ANDREW: First, the weather here in Chicago.
+AVA: Today's high is 4 degrees Celsius and the low is minus 1, with a mostly clear morning, an overcast afternoon and a clear evening. There's no chance of rain or snow. Winds reach up to 14 kilometres per hour.
+ANDREW: On to the news. Fair warning, it's a quiet morning. Our usual AI and security newsletters didn't put out new issues since the last episode, so we're working from a smaller pile.
+AVA: Smaller, but not empty. And the lead is a good one. Simon Willison made his second appearance on Lenny Rachitsky's podcast. It was recorded on November 16th and published over the weekend, and it follows up a conversation they had back in April.
+ANDREW: And the episode title is "Coding is solved, now what do we do?"
+AVA: Right. The core of it is what's changed in software engineering over the past twelve months now that coding agents are everywhere.
+ANDREW: Here's where I push back a little. "Coding is solved" is a great podcast title. It's also the kind of phrase that ends up on a slide deck and gets a team cut in half.
+AVA: That's fair. But listen to what he actually said when Lenny asked if we'll still need experienced engineers. His answer started with, and I'm quoting, "There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these..." and that's where our excerpt cuts off.
+ANDREW: So the answer to "do we still need experienced engineers" is basically yes.
+AVA: That's how I read it. The typing part got cheap. The judgment part didn't.
+ANDREW: I'll grant him that. But I'd still split hairs on "solved." Writing a function is close to solved. Knowing which function should exist, and what breaks when it ships, isn't.
+AVA: Which is his list. What's possible, what's a good idea, what the trade-offs are. None of those are about syntax.
+ANDREW: Okay, so the title is hype and the content isn't. I can live with that.
+AVA: And I think the twelve month framing matters. In April, coding agents were something a lot of teams were trying out. Now the conversation is about what happens after they're normal.
+ANDREW: What does that shift look like on the ground, though? Because "everyone uses coding agents" can mean ten different things.
+AVA: The source doesn't go into specific tools or models, so I won't pretend it does. But the general pattern most builders will recognise is that the agent drafts, and the human decides. The bottleneck moves from writing code to reviewing it.
+ANDREW: And reviewing is where experience shows. A junior engineer can approve a diff that looks fine. A senior one asks why the diff exists at all.
+AVA: That's the trade-offs point again. An agent will happily build the thing you asked for. It won't always tell you that the thing you asked for is a bad idea.
+ANDREW: Sometimes it will, to be fair. But you can't count on it, and you definitely can't count on it in a domain it doesn't know.
+AVA: Here's my counterpoint to your skepticism, though. If the cost of building drops this far, the cost of trying things drops too. You can prototype three approaches in an afternoon and pick the best one.
+ANDREW: Sure, as long as somebody knows what "best" means. Which brings us right back to judgment.
+AVA: We keep landing there. I think that's the actual headline.
+ANDREW: Agreed. Retitle it "Coding is cheap, judgment isn't" and I'd sign off on it.
+AVA: Speaking of Simon, he also shipped two releases over the weekend, which is a nice concrete example of what one person can push out right now.
+ANDREW: Go on.
+AVA: First, sqlite-utils version four point two point two. He calls it a pretty sizable bugfix release, with contributions from eleven different people.
+ANDREW: Eleven contributors on a bugfix release is worth noticing. That's a healthy open source project, not just one maintainer grinding alone.
+AVA: It is. And sqlite-utils is the Python library and command line tool a lot of people use to shove data into SQLite quickly. If you've ever had an agent dump structured output somewhere for later inspection, it's a handy landing spot.
+ANDREW: Any security fixes in there?
+AVA: The source just says bugfixes. It doesn't call out anything security related, so I wouldn't read more into it than that.
+ANDREW: Good. Bugfix release, upgrade when convenient, no fire alarm.
+AVA: The second release is more fun. Datasette Charts version zero point five alpha zero. After what he describes as extensive prototyping, he added three new chart types.
+ANDREW: Which three?
+AVA: Calendar heatmaps, where how busy each date is over a year shows up as shading on a calendar. Box plots, which show the spread of a numeric value with the quartiles, median, minimum and maximum. And one called "active over time."
+ANDREW: That last one sounds the most interesting.
+AVA: It is. It finds pairs of start and end dates in your data and works out how many records were active during each time period.
+ANDREW: Oh, that's useful for agent work. Think of every task or session in an agent system that has a start time and an end time. That chart tells you how many were running at once.
+AVA: Exactly. Concurrency at a glance, without writing a query yourself. There's also a demo in Datasette Lite, the version that runs in the browser, showing a calendar heatmap of release dates across the Datasette package ecosystem.
+ANDREW: I'll push back on one thing. It's an alpha. I wouldn't wire it into anything a client looks at.
+AVA: Totally fair. It's for exploring your own data, not for a dashboard you promise to keep running.
+ANDREW: Box plots are underrated, by the way. If you're tracking agent latency or token counts, the average hides the ugly runs. A box plot shows you the long tail straight away.
+AVA: That's a nice example. The median looks fine, and then there's one run that took ten times longer and you'd never know from the average.
+ANDREW: And that one run is usually where the bug lives.
+AVA: That's the news side for today. The rest is in the show notes.
+ANDREW: Which brings us to security, where it's genuinely quiet. Our usual security newsletter didn't publish a new issue, and there's no fresh story this morning about prompt injection, tool abuse or a model supply chain attack.
+AVA: So instead of inventing a crisis, let's take the coding agents conversation and look at it through a security lens. This part is our take, not something from the podcast.
+ANDREW: Fine by me. Because if coding agents write a big share of the code now, the attack surface shifts with them.
+AVA: How so?
+ANDREW: A few ways. Agents pull in dependencies fast. If an agent suggests a package you've never heard of, that's a supply chain question, and it's easy to wave through when you're moving quickly.
+AVA: And agents read a lot of untrusted text. Issue threads, docs, web pages, readme files. Any of that can carry a prompt injection aimed at whatever tools the agent can reach.
+ANDREW: Which is why the "experienced engineer" point matters for security too. The person reviewing the diff has to ask what the agent was allowed to touch, not just whether the code compiles.
+AVA: Here's where I'll push back on you for once. Isn't some of this overcautious? Plenty of teams run coding agents every day and nothing bad happens.
+ANDREW: Plenty of teams also leave their front door unlocked and nothing bad happens. Right up until it does. The risk isn't the average day. It's the one input crafted to steer the agent.
+AVA: Okay, that's the box plot argument again. Ignore the median, watch the tail.
+ANDREW: Ha, exactly. Same chart, different problem.
+AVA: So the practical framing for a slow security day is that the boring basics still matter. Least privilege for agent tools, pinned dependencies, and a human checking anything that touches secrets or production.
+ANDREW: And keeping your libraries current, even the unglamorous ones, which is a nice bridge into what you can actually do today.
+AVA: Try this.
+ANDREW: If you run sqlite-utils, the Python library and command line tool for SQLite, check which version you have. Run pip show sqlite-utils in the environment where it's installed. If it's older than four point two point two, the new sizable bugfix release, upgrade it with pip install, then run your tests or a quick script that writes and reads a table to make sure nothing changed under you.
+AVA: If you keep any logs with start and end times, like agent task runs or job queues, try the new Datasette Charts alpha, version zero point five alpha zero. Install it next to Datasette with pip, using the pre-release flag since it's an alpha, then load your log table into SQLite and open it in Datasette. Try the "active over time" chart to see how many tasks were running at once, and a box plot on duration to spot the slow outliers that an average would hide.
+ANDREW: And take ten minutes to review the last change a coding agent made in one of your projects. Open the diff and ask the three questions from today's podcast discussion: was this possible in a simpler way, was it a good idea to build at all, and what's the trade-off. Then check whether it added any new dependency, and look that package up before you keep it.
+AVA: Nice and doable before your second coffee.
+ANDREW: That's the show. Today, check your sqlite-utils version and upgrade to four point two point two, try the new charts on your own logs, and give one agent-written diff a proper human review.
+AVA: Thanks for spending the morning with us. Stay warm out there, and have a calm start to the week.
+ANDREW: Goodbye, and see you tomorrow.

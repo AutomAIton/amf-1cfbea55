@@ -12,6 +12,16 @@
     <itunes:block>Yes</itunes:block>
     <itunes:category>Technology</itunes:category>
     <item>
+      <title>2026-11-30: Coding Agents and the Experienced Engineer</title>
+      <description>Is coding solved? One well-known developer put that question in a podcast title this weekend, and we're going to argue about it. Calmly argue about it. Good morning, and welcome to AI Morning. It's Monday, November 30th, the last day of the month. I'm Andrew. And I'm Ava. Good morning to you....</description>
+      <content:encoded>&lt;p&gt;&lt;b&gt;Chicago:&lt;/b&gt; high 4°C, low -1°C, overcast.&lt;/p&gt;&lt;h3&gt;AI engineering&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://simonwillison.net/2026/Nov/29/sqlite-utils/"&gt;sqlite-utils 4.2.2&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://simonwillison.net/2026/Nov/28/datasette-charts/"&gt;datasette-charts 0.5a0&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;AI security&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/"&gt;Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content:encoded>
+      <pubDate>Mon, 30 Nov 2026 06:00:24 -0600</pubDate>
+      <guid isPermaLink="false">ai-morning-2026-11-30</guid>
+      <enclosure url="https://automaiton.github.io/amf-1cfbea55/episodes/2026-11-30.mp3" length="2292384" type="audio/mpeg" />
+      <itunes:duration>573</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>2026-11-29: Code Drawings and Locked Toolboxes</title>
       <description>Good morning, good morning! It's Sunday, November 29th, the last Sunday of the month, and you're listening to AI Morning. I'm Andrew. And I'm Ava. We're glad you're here. It's a slow, grey start out there, so let's get you warmed up. First, what's it doing outside? Chicago is overcast all day with...</description>
       <content:encoded>&lt;p&gt;&lt;b&gt;Chicago:&lt;/b&gt; high 8°C, low 1°C, drizzle.&lt;/p&gt;&lt;h3&gt;AI engineering&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"&gt;Code-driven AI illustrations are more useful than images from dedicated image models&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://simonwillison.net/2026/Nov/28/datasette-charts-pie/"&gt;datasette-charts-pie 0.1a0&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content:encoded>
