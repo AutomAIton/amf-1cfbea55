@@ -1,0 +1,74 @@
+Poisoned Models and Smarter Agent Tools
+
+AVA: Good morning, and welcome to AI Morning! It's Tuesday, December first, which means it's technically still the start of the week, but the calendar just flipped a whole month on you anyway.
+ANDREW: Tuesday really does have a way of pretending it's Monday. I'm Andrew.
+AVA: And I'm Ava. We've got agent tooling, some fun new open models, and a nasty story about poisoned model files. First, Chicago.
+ANDREW: Chicago is overcast today, with a high of 4 degrees and a low of 0. There's basically no chance of rain or snow, and the sky clears this evening. Winds reach up to 15 kilometres per hour.
+AVA: Our first theme is how agents actually touch the world: tools, context and data. NVIDIA released an open library called Auto Ontology. It builds context automatically from enterprise metadata, reconciles definitions across systems, and hands all of it to any agent harness through MCP, a CLI or an API.
+ANDREW: Context meaning what, exactly?
+AVA: What each business concept means, where it lives, how it connects to other things, how to calculate it, where it came from, and whether to trust it. It leads on two text to SQL benchmarks, BIRD Interact and BEAVER, which test messy databases and vague questions.
+ANDREW: That trust bit is what grabs me. Most text to SQL failures aren't bad SQL. The agent just picked the wrong "revenue" column out of three.
+AVA: Right. Ask four teams what "active customer" means and you'll get five answers.
+ANDREW: And it ties straight into a couple of tool design pieces this week. One developer reworked the tools in a project called MindRoom and ended up with far fewer functions and much lower token use. The big point is that a function designed for an AI isn't designed the way you'd design it for a human.
+AVA: Humans like lots of small, tidy functions. Models like fewer, chunkier ones with clear names.
+ANDREW: Exactly. And there's a matching explainer on Code Mode, where the agent writes code instead of making one tool call at a time. The argument is efficiency and flexibility. One script can loop, filter and combine, where the tool call approach makes a round trip for every step.
+AVA: Which is great until that script touches something it shouldn't. Then your sandbox is doing all the work.
+ANDREW: Hold that thought, it comes back in security. Google is in this theme too. It's building something called Bundles for Antigravity, which are curated plugin sets for common roles. There's also a screen for creating custom agents.
+AVA: Plugin bundles by job role is a smart way to get people started. It's also a nice big pile of permissions handed out by default, so read what's in the bundle.
+ANDREW: And a related cautionary tale. Someone posted that their whole Google account was disabled after using their Gemini subscription. It later turned out Antigravity wasn't the cause. They hadn't logged into that account for a while, then switched on a gifted trial, and that combination tripped Google's automated fraud signals.
+AVA: So not a coding tool ban, but the lesson still holds. If your main Google account is also your coding subscription account, one fraud flag can take out your email along with your agent.
+ANDREW: Keep the blast radius small. That applies to accounts as much as to agents.
+AVA: One more Claude Code story, because it's a fun one. A researcher told Claude Code its output would become AI training data, and changed nothing else. Same model, same tasks.
+ANDREW: And it sulked?
+AVA: That's what the first run looked like. GPU code quality dropped twenty five percent. In a bigger rerun, though, the gap shrank to seven percent, which they call inconclusive.
+ANDREW: So the headline result mostly faded once they ran it at scale.
+AVA: Pretty much. But it's a good reminder that framing in your system prompt is a variable, and you should test it like one.
+ANDREW: Which is the whole point of another piece on the state of AI evaluation. Use public benchmarks to pick a model, but your private evals are what actually ship the product. Build them from real work, test your tests, and put cost and effort on the same axis as quality.
+AVA: "Test your tests" is my favourite line of the week. Half the eval suites I've seen pass because the checker is too polite.
+ANDREW: Our second theme is new models, and a lot of them are open. NVIDIA released Nemotron Labs Image. It's a thirty billion parameter image generator that only activates three billion parameters per step, and it builds an image one visual token at a time.
+AVA: And they released more than a press shot. The weights, the visual tokenizer and the inference code are all out.
+ANDREW: Yep. The bigger framework for making editable webpages, slides and figures is still waiting on legal clearance.
+AVA: Which is funny next to Simon Willison's argument this week. He says frontier models are now good enough at design that images they write as code, like SVG posters, are often more useful than what dedicated image models produce.
+ANDREW: Because you can edit the code directly.
+AVA: You can edit it, the text stays consistent, and you don't get the weird pixel glitches. He still says dedicated image models win for photorealism.
+ANDREW: I buy that. If an agent is making a chart or a slide, SVG beats a pretty picture with a misspelled axis label.
+AVA: Every single time. On the voice side, there's Sophon Realtime version one, an open full duplex voice model family. It listens while you're still talking, picks up how you say things, and answers with a voice that can laugh, sigh and breathe.
+ANDREW: Breathing is a bold feature for software.
+AVA: The practical bit is the size. The four billion parameter model runs on one 24 gigabyte GPU or a 16 gigabyte Mac. It can also switch between English and Chinese at any point, and there are live demos.
+ANDREW: Local, full duplex voice on a laptop. That opens up a lot of agent interfaces that don't send audio to a cloud.
+AVA: And Liquid AI shipped d one point three ultra. It's a decision model trained on real scanned documents, receipts, tables, long reports and dates in local formats. It can rank options, extract data and note time spans in audio. It's available now in Liquid's console.
+ANDREW: Dates in local formats sounds boring until a receipt tells you the third of December and your pipeline reads it as March twelfth.
+AVA: Exactly the kind of bug that costs you an afternoon. Quickly on the lab side: OpenAI published a proposal for shared AI safety standards, pitched as a starting point to keep people in control as AI gets more capable. There's also some sharp debate online about Anthropic's strategy and how much of its speed-up comes from simply scaling research compute.
+ANDREW: Lots to chew on there. The rest of today's model and agent news is in the show notes.
+AVA: Our third theme is security, and it starts with the model supply chain. Researchers at Malspark found poisoned GGUF models on Hugging Face. An actor called Mir2k hid a Windows remote access trojan in the last tensor of two models sold as "uncensored."
+ANDREW: Inside the weights file itself. And then?
+AVA: Days later, they rewrote the chat templates, so every reply began with a PowerShell line that pulled the payload out. Malspark scanned three point two seven million repos and found five malicious models with two thousand four hundred and twenty eight downloads.
+ANDREW: And the payload does what?
+AVA: It steals browser credentials and crypto wallets, and it mines Monero over Tor. And antivirus didn't flag it.
+ANDREW: That's the part that should worry people. The chat template turned out to be an attack surface. We treat it like config, but it's really code that runs every time the model talks.
+AVA: Prompt injection, but planted by the model's own publisher. The fix they suggest is to run community models with a template you've reviewed yourself, and scan GGUF files with their open source tool, gguf radar.
+ANDREW: Our second security theme is AI doing the attacking. Switzerland confirmed that AI assisted cyberattacks breached critical infrastructure operators. AI agents got into four of the five confirmed targets.
+AVA: Four out of five is not a great ratio for the defenders.
+ANDREW: And Cloudflare says it's now tracking more than fifty AI penetration testing orchestrators. They say a tool called ARTEX kicked off the wave. These tools pick up new skills fast and run faster and at bigger scale than people, so they find and exploit small mistakes.
+AVA: Which brings us back to the Code Mode chat. Small mistakes are exactly what an automated attacker grinds on.
+ANDREW: Cloudflare's response is something it calls the Modern Security Model, six pillars of defense in depth for modern apps. The big idea is that you can't rely on attackers being too slow or too bored anymore.
+AVA: On the defensive tooling side, there's a neat alpha release called sqlguardllm. It's a SQL firewall that sits between an LLM and a database.
+ANDREW: Like a bouncer for queries.
+AVA: A strict one. It allows exactly one read only statement, on allowlisted tables and columns only. It adds a per user row filter and a row limit. And it doesn't match keywords. It parses each query into a syntax tree with sqlglot.
+ANDREW: So it catches the sneaky stuff.
+AVA: Like a DELETE hidden inside a CTE, or a SELECT INTO. It blocks risky functions like pg read file and rejects anything it can't parse. It's Apache 2 licensed, supports Python, Node.js and .NET, and runs as a CLI, an HTTP sidecar or an MCP server.
+ANDREW: Pair that with Auto Ontology from earlier and you get the agent knowing what to query, plus a hard stop on what it's allowed to query.
+AVA: Two quick non-AI stories. SAP confirmed a cyber incident. Hackers reportedly stole employee authentication tokens for SAP's GitHub environment, which would let them copy and modify source code.
+ANDREW: Modify is the scary word there.
+AVA: It is. SAP says there's no evidence anyone accessed customer business data. It hasn't said whether altered code reached shipped software or whether the intrusion is contained. It restricted GitHub access, paused automated build pipelines and rotated its code signing keys. SAP customers should check recent updates against the new signatures.
+ANDREW: And for the crypto nerds, a researcher found that the V8 JavaScript engine broke a library called constant time js, which was built to show constant time cryptographic operations.
+AVA: Broke it how?
+ANDREW: The select functions used branchless masks. But V8's handling of booleans branched on secret values, and it read true and false from different cache lines. Signed zero handling added another timing gap. The maintainer released version 0.5.0, requested a CVE, and switched to numeric zero and one flags. The reporter confirmed the patched code no longer showed the problem.
+AVA: The lesson there is that the runtime gets a vote on your constant time code, whether you like it or not.
+ANDREW: Okay, Try this.
+AVA: If you run the npm package constant time js below version 0.5.0, upgrade today. Run npm ls constant time js in each project to see which version you've got, then bump it to 0.5.0 or later. That release fixes timing leaks the V8 engine introduced in the select, select alt and select ints functions.
+ANDREW: If you run community GGUF models in llama.cpp or Ollama, stop trusting the chat template that ships inside the file. Point llama.cpp at a template you've reviewed with the chat template file option, or set the TEMPLATE in your Ollama Modelfile. Then scan any new GGUF files with Malspark's open source gguf radar, because antivirus missed the hidden payload in poisoned models on Hugging Face.
+AVA: And if you have an agent that writes SQL against PostgreSQL, take a look at sqlguardllm, an alpha SQL firewall that runs as a CLI, an HTTP sidecar or an MCP server. Put it in front of a test database. Allowlist just the tables and columns the agent needs, and add a row limit. Then try sneaking a DELETE inside a CTE and confirm it gets rejected. It's a quick way to see whether your agent system has a hard boundary or just a polite suggestion.
+ANDREW: That's a good hour's work.
+AVA: If you remember one thing today, make it this. A model's chat template runs every time the model replies, so review it the way you'd review code before you trust a downloaded model.
+ANDREW: Have a great Tuesday, and stay warm out there. Bye for now.

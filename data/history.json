@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-01",
+   "title": "Poisoned Models and Smarter Agent Tools",
+   "summary": "Good morning, and welcome to AI Morning! It's Tuesday, December first, which means it's technically still the start of the week, but the calendar just flipped a whole month on you anyway. Tuesday really does have a way of pretending it's Monday. I'm Andrew. And I'm Ava. We've got agent tooling,...",
+   "notes_html": "<p><b>Chicago:</b> high 4\u00b0C, low 0\u00b0C, overcast.</p><h3>TLDR ai (2026-11-30)</h3><ul><li><a href=\"https://x.com/liquidai/status/2126374995399975380\">d1.3-ultra</a></li><li><a href=\"https://flaviocopes.com/google-ai-account-bans/\">Google Antigravity and Gemini Neon: what gets accounts banned (and how to stay safe)</a></li><li><a href=\"https://xinyadu.github.io/blog/claude-code-sabotage.html\">Does Task Framing Change How Claude Code Works?</a></li><li><a href=\"https://pengandy.com/blog/2026/evals/\">The State of AI Evaluation: Models, Agents, Products, and Physical AI</a></li><li><a href=\"https://www.lesswrong.com/posts/pGey3PcpSkEhoKrnW/comments-on-anthropic-s-strategy\">Comments on Anthropic's Strategy</a></li><li><a href=\"https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B\">NVIDIA Releases Nemotron's 30B Image Generator</a></li><li><a href=\"https://danni763618.typeform.com/to/H1tYViME\">Become a founding member of TLDR's community (2 minute form)</a></li><li><a href=\"https://github.com/adventists-ai/sophon-realtime\">Sophon-Realtime v1</a></li><li><a href=\"https://github.com/NVIDIA/auto-ontology\">Auto Ontology</a></li><li><a href=\"https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/\">Code-Driven Illustrations Are More Useful Than Image Models</a></li><li><a href=\"https://www.lesswrong.com/posts/nckWncJFtxyWddEeq/reflections-from-vibecheck-the-formal-methods-hackathon\">Reflections from Vibecheck, the formal methods hackathon</a></li><li><a href=\"https://www.testingcatalog.com/google-develops-bundles-and-agent-creation-for-antigravity/\">Google develops Bundles and Agent creation for Antigravity</a></li><li><a href=\"https://www.nijho.lt/post/designing-functions-for-ai/\">Designing functions for AI isn't the same as designing them for humans</a></li><li><a href=\"https://www.lesswrong.com/posts/Foq3GrbvKoLGbfxdc/r-and-d-compute-explains-much-of-anthropic-s-acceleration\">R&amp;D compute explains much of Anthropic's acceleration</a></li><li><a href=\"https://verified-garbage.dev/posts/announcing-verified-garbage/\">Verified Garbage: An Experimental Formally Verified Cryptography Library</a></li><li><a href=\"https://saybackend.com/blog/code-mode-explained/\">Code Mode Explained: Why AI Agents Write Code Instead of Tool Calls</a></li></ul><h3>TLDR infosec (2026-11-30)</h3><ul><li><a href=\"https://therecord.media/sap-germany-cyberattack-github\">Software giant SAP confirms cyber incident amid reports of source code breach</a></li><li><a href=\"https://malspark.com/blog/malicious-gguf-models-hugging-face/\">GGUF LLM Models with Hidden Malware on Hugging Face Reached 2,400+ Victims</a></li><li><a href=\"https://apnews.com/article/air-force-hacking-cloud-computing-ai-ea8437e0d7d1017838713ef11c984f82\">Hackers infiltrated the Air Force cloud computing system but critical parts not impacted</a></li><li><a href=\"https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca\">When an IP Address Looks Like a Number</a></li><li><a href=\"https://soatok.blog/2026/09/12/the-v8-javascript-runtime-undermined-my-constant-time-javascript-library/\">The V8 JavaScript Runtime Undermined My Constant-Time JavaScript Library</a></li><li><a href=\"https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/\">Adapting to AI Penetration Testing Orchestrators: The Modern Security Model</a></li><li><a href=\"https://github.com/libkrun/libkrun\">libkrun</a></li><li><a href=\"https://github.com/shingrus/1time.io\">1time.io</a></li><li><a href=\"https://github.com/jmmana/sqlguardllm\">sqlguardllm</a></li><li><a href=\"https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/\">New Balance Japan Suffers Breach Exposing 3.7M Customer Records</a></li><li><a href=\"https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer\">Credit card skimming scripts using WebRTC found on popular shopping sites</a></li><li><a href=\"https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449\">Free e-government platform that serves two billion people in ten countries has critical SQL injection bug</a></li><li><a href=\"https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html\">Switzerland Confirms AI-Assisted Cyberattacks Breached Critical Infrastructure Operators</a></li><li><a href=\"https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/\">Google Will Soon Share Android Developers' Addresses Publicly</a></li><li><a href=\"https://www.bbc.com/news/articles/cmlyeqd14d7qo\">DWP confirms cyber attack forced it to take pension and benefits systems offline</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/30/week-progress/\">Week Progress</a></li><li><a href=\"https://openai.com/business/customer-stories/netomi-2026\">Netomi unlocks the agentic web for the enterprise</a></li><li><a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future\">People must remain in control of the future</a></li><li><a href=\"https://openai.com/business/customer-stories/smart-biz-it-dots\">Smart Biz iT builds a cyber coach for small businesses with dots</a></li><li><a href=\"https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/\">[AINews] Situational Awareness: 2 years in to &quot;The Decade Ahead&quot;</a></li><li><a href=\"https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/\">\ud83d\udd2c Your Brain Is Not RAM: Your Personality Is In the Wetware \u2014 Viren Jain, Google Research</a></li><li><a href=\"https://latent.space/p/canva/\">How Canva Competes in the AI Era: Models, Evals &amp; MCP</a></li></ul>",
+   "file": "episodes/2026-12-01.mp3",
+   "bytes": 2979744,
+   "seconds": 744,
+   "published": "2026-12-01T06:00:39.399994-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning, and welcome to AI Morning! It's Tuesday, December first, which means it's technically still the start of the week, but the calendar just flipped a whole month on you anyway.",
+   "closing": "Have a great Tuesday, and stay warm out there. Bye for now.",
+   "picks": {
+    "opening": "Open with a light, wry remark about the day of the week.",
+    "tone": "upbeat and warm",
+    "dynamic": "Group the stories into two or three themes; one host introduces each theme, the other connects it.",
+    "signoff": "Before the goodbye, recap the single thing worth remembering today."
+   }
+  },
+  {
    "date": "2026-11-30",
    "title": "Coding Agents and the Experienced Engineer",
    "summary": "Is coding solved? One well-known developer put that question in a podcast title this weekend, and we're going to argue about it. Calmly argue about it. Good morning, and welcome to AI Morning. It's Monday, November 30th, the last day of the month. I'm Andrew. And I'm Ava. Good morning to you....",
@@ -249,30 +268,11 @@
     "dynamic": "Group the stories into two or three themes; one host introduces each theme, the other connects it.",
     "signoff": "End with one practical thing to try or watch for this week."
    }
-  },
-  {
-   "date": "2026-11-17",
-   "title": "Astra, Sol and a Browser Datasette",
-   "summary": "Good morning, and welcome to AI Morning. Pour yourself something warm and settle in. It's a fairly quiet Tuesday, but there's one big model launch worth talking through. Morning! Quiet suits me fine. Let's start with what it's like outside in Chicago. Today's high is 12 degrees Celsius and the low...",
-   "notes_html": "<p><b>Chicago:</b> high 12\u00b0C, low 0\u00b0C, partly cloudy.</p><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/17/datasette-lite/\">Running the full server-side Datasette Python app in the browser with service workers and Pyodide</a></li><li><a href=\"https://openai.com/index/introducing-gpt-6-2-astra-sol\">Introducing GPT-6.2 Astra and Sol</a></li><li><a href=\"https://openai.com/index/astra-law-6-2\">Astra for Law leads in legal intelligence</a></li><li><a href=\"https://openai.com/index/the-kings-trust-and-openai\">The King\u2019s Trust and OpenAI launch \u00a31m partnership</a></li><li><a href=\"https://openai.com/business/customer-stories/holiday-extras-dots\">At Holiday Extras, dots get to work before anyone asks</a></li><li><a href=\"https://openai.com/index/step-toward-defining-the-standard-model\">A step toward defining the Standard Model on a lattice</a></li></ul>",
-   "file": "episodes/2026-11-17.mp3",
-   "bytes": 3129120,
-   "seconds": 521,
-   "published": "2026-11-17T14:29:20.978379-06:00",
-   "engine": "edge-tts",
-   "opening": "Good morning, and welcome to AI Morning. Pour yourself something warm and settle in. It's a fairly quiet Tuesday, but there's one big model launch worth talking through.",
-   "closing": "Thanks for listening. See you tomorrow on AI Morning.",
-   "picks": {
-    "opening": "Open calm and understated, like a quiet briefing over coffee.",
-    "tone": "curious and enthusiastic",
-    "dynamic": "The hosts trade stories, each one reacting briefly to the other's.",
-    "signoff": "End warmly and briefly."
-   }
   }
  ],
  "tldr_used": {
-  "ai": "2026-11-27",
-  "infosec": "2026-11-27"
+  "ai": "2026-11-30",
+  "infosec": "2026-11-30"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
@@ -284,20 +284,25 @@
   "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
   "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
   "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
+  "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
   "https://latent.space/p/bfl/",
+  "https://latent.space/p/canva/",
   "https://latent.space/p/cloudflare/",
   "https://latent.space/p/formal-verification/",
   "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
   "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
   "https://latent.space/p/linear-scaling/",
   "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
+  "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
   "https://openai.com/business/customer-stories/clay-plugins-openai",
   "https://openai.com/business/customer-stories/hebbia",
   "https://openai.com/business/customer-stories/holiday-extras-dots",
   "https://openai.com/business/customer-stories/ifood",
   "https://openai.com/business/customer-stories/intentful-dots",
+  "https://openai.com/business/customer-stories/netomi-2026",
   "https://openai.com/business/customer-stories/revolut",
   "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+  "https://openai.com/business/customer-stories/smart-biz-it-dots",
   "https://openai.com/business/customer-stories/sumitomo-life",
   "https://openai.com/business/learn/codex-security-plugin-demo",
   "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
@@ -322,6 +327,7 @@
   "https://openai.com/index/managing-frontier-ai-risk",
   "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare",
   "https://openai.com/index/our-first-phase-of-embedded-assessments",
+  "https://openai.com/index/people-must-remain-in-control-of-the-future",
   "https://openai.com/index/perplexity-and-intelligence",
   "https://openai.com/index/research-acceleration-jagged-frontier",
   "https://openai.com/index/science-at-the-frontier",
@@ -374,6 +380,7 @@
   "https://simonwillison.net/2026/Nov/28/datasette-charts/",
   "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
   "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
+  "https://simonwillison.net/2026/Nov/30/week-progress/",
   "https://www.anthropic.com/news/2026-us-midterms",
   "https://www.anthropic.com/news/2026-usage-policy-update",
   "https://www.anthropic.com/news/accenture-embedded-evaluation",
