@@ -1,0 +1,78 @@
+Pacing the Frontier, Agents Run Ransomware
+
+ANDREW: Good morning. It's Wednesday, December second, a little after seven in Chicago. Grab your coffee, there's no rush. This is AI Morning, I'm Andrew.
+AVA: And I'm Ava. It's a good one today. Labs hitting the brakes, open weights from a surprising place, and a ransomware crew that runs its break-ins through a coding agent.
+ANDREW: First, the weather. Chicago gets a high of 10 degrees and a low of 0, with a clear sky this morning turning overcast by the afternoon and staying that way into the evening. There's no chance of rain or snow today, and wind tops out around 17 kilometres per hour.
+AVA: So, Andrew. Somebody actually slowed down?
+ANDREW: Somebody actually slowed down. Anthropic's CEO Dario Amodei published an essay saying they've pushed back pretraining of their next model from November to January. The main reason is to tighten up security and alignment before the run starts.
+AVA: That's two months. Is that a real pause or a scheduling slip with a nice essay on top?
+ANDREW: Fair question. He calls it proactive, not forced. And there's a concrete piece. Anthropic will adopt an experimental 14 day waiting period after training any model that advances the frontier. Only after that wait can it be used on research that improves future models.
+AVA: So the new model can't help build its own successor for two weeks.
+ANDREW: Right. And he wants it written into law, with a longer wait. Something like 60 to 90 days before a much more capable model can help improve future models.
+AVA: Is anyone pushing back on that?
+ANDREW: Yes, and it's a smart critique. A piece from the AI Futures folks argues that pacing tied to safety cases is the wrong tool right now. Their point is that today's evaluations can't reliably show a capable model is safe. And a safety case wouldn't catch risks like stolen model weights at all.
+AVA: So you get paperwork that looks reassuring and doesn't prove much.
+ANDREW: They call it safetywashing. Their alternative is blunter. A stopgap like a six month ban on using new models for AI research and development.
+AVA: Six months versus Amodei's 60 to 90 days. Same idea, different dial.
+ANDREW: Pretty much. And OpenAI put out its own statement the same week. The title is "People must remain in control of the future." They propose evolving limits on how smart superintelligence gets relative to people, plus capability thresholds where safeguards have to be demonstrated.
+AVA: Demonstrated how, though? That's the whole fight.
+ANDREW: Here's the interesting part. OpenAI's chief scientist, Jakub Pachocki, is pushing perplexity, basically pretraining loss, as a shared yardstick across labs. And OpenAI committed to publishing its perplexity numbers over time.
+AVA: Wait, perplexity across labs? Doesn't that depend on the tokenizer?
+ANDREW: That's exactly the main objection. Different tokenizers and training setups make the numbers hard to compare. But the pitch is a common measure that Anthropic, Google and OpenAI could all report against.
+AVA: Okay, I'll believe it when I see three labs publish the same chart. What's next?
+ANDREW: Money. On OpenRouter yesterday, users spent more on Google's models than on Anthropic's for the first time this year. Google was also the top model maker by total spend across the whole platform. And Gemini Neon 4 just landed there.
+AVA: One day isn't a trend. But if you route between models, that's a signal people are actually switching.
+ANDREW: And Google DeepMind is talking about why. There's a long conversation out with Melvin Johnson and Omar Sanseviero on how Gemini 4 learned to do real engineering work. George Hotz also wrote that Gemini 4 Neon beats him at GPU kernels, and that GPT-6.2 Astra writes small blocks of code better than he does.
+AVA: That's quite the confession from George Hotz.
+ANDREW: There's even a wild research result. A program written by Gemini 4 Neon builds over 97 percent of a small language model's weights straight from text statistics. Only a small network is left to train. It beats a standard model of the same size on held out text.
+AVA: Hold on. The model writes code that writes most of another model?
+ANDREW: The initial weights, yes. And the result can learn new facts without retraining. It's small scale, but it's a strange new direction.
+AVA: What about Amazon? The headline I saw says they're the new open weights leader.
+ANDREW: Amazon Ergo, 1.1 trillion parameters, 55 billion active. It's being called the new leader for open weights from a US lab, with a question mark on whether it beats Thinky. I only have the headline on that one, so no benchmarks from me today.
+AVA: Good. No made up numbers before eight in the morning.
+ANDREW: Two developer tool stories. GitHub rebuilt Copilot code review. It now runs several independent AI reviewers on different models, then merges their findings into one review.
+AVA: That's the ensemble trick. Different models have different blind spots.
+ANDREW: Exactly. If your own agent system has one model reviewing its own work, that's worth copying. Second one is a bit chaotic. Cursor is now called Grok Build.
+AVA: Wasn't Grok Build already a thing?
+ANDREW: It was. The old Grok Build is now the Grok Build terminal, and it runs on Cursor's software to coordinate coding agents. The app keeps its features. The practical bit: starting December 7, you tag @Build instead of @Cursor in Slack and GitHub.
+AVA: So if you've got scripts or workflows that mention @Cursor, they break next Monday.
+ANDREW: Worth checking. Then a quick one on privacy. Belfort Labs released Bel-0, a research preview that runs Llama 3.1 8B entirely on encrypted data. The provider never sees the prompt or the answer.
+AVA: That's homomorphic style inference on an 8 billion parameter model? Is it fast?
+ANDREW: The summary doesn't say, and with encrypted compute, speed is usually the catch. But for sensitive data it's a real direction to watch.
+AVA: And something for Python people?
+ANDREW: Astral's type checker, ty, hit 1.0, and they now recommend it for production. It's the default type checker at OpenAI, covering many millions of lines of Python. Migrating gave them a median 24 times speedup and 73 percent less peak memory.
+AVA: Twenty four times faster type checks means you can run them on every agent edit, not just in CI.
+ANDREW: That's the appeal. Also from Amazon, Project C2 mixes large language models with automated reasoning to find rare bugs. They found 800 bugs across 22 popular open source projects and shared fixes with maintainers. Access is opening to select customers. The rest of today's news is in the show notes.
+AVA: Okay, security. And it starts with a scary one.
+ANDREW: It does. Hackers reportedly breached an OSINT system the CIA uses and stole unclassified information. The attack reportedly used ARTEX, an AI pentesting orchestrator. The CIA says no classified data or networks were touched.
+AVA: So an off the shelf AI pentest tool, pointed at an intelligence agency.
+ANDREW: Reportedly, yes. And College Board confirmed a breach too. Attackers got in through a flaw in the professional account signup page, then reset students' passwords over Thanksgiving and viewed names and emails. College Board says AI tools helped the attackers find the flaw.
+AVA: Did they show evidence of that?
+ANDREW: No, they haven't shared any. A vendor that stores financial aid documents like tax returns was breached separately around the same time. Signups and the CSS Profile service are paused. If you know a student, tell them to verify any reset email on College Board's own site first.
+AVA: Now the Rhysida one. This is the one that got me.
+ANDREW: It's fascinating. A Rhysida ransomware affiliate left a staging server exposed. It showed they ran intrusions through OpenCode, an AI coding agent. They used Russian language re-entry prompts, plus task, fact and progress files, so each new session picked up where the last one stopped.
+AVA: That's the same memory pattern people use to build long running agents. They just built it for crime.
+ANDREW: Same architecture, different job. But here's the twist. Every confirmed foothold came from boring gaps. Leaked VPN credentials on gateways without MFA. A default admin password. And a Metabase SQL injection that forged superuser sessions.
+AVA: So the agent wasn't finding magic zero days. It was hustling through the basics.
+ANDREW: Right. Then the operator turned off Defender through Group Policy and deleted Veeam backups before encrypting. CloudSEK tied the server to the breach of a Brazilian court with high confidence.
+AVA: And on the defense side?
+ANDREW: Anthropic says an unreleased internal model found a remote code execution flaw in EDK II's network boot driver. It's rated 9.5 and dates back to 2008. A crafted ICMP error during network boot could overflow a 504 byte buffer before the operating system or Secure Boot loads.
+AVA: Eighteen years, through audits and fuzzing.
+ANDREW: And Google found the same bug on its own around the same time. A fix was merged October 15, but Anthropic expects months before it reaches real machines through silicon vendors, BIOS vendors and hardware makers.
+AVA: What's Datadog doing? I saw "threat packs."
+ANDREW: Datadog built an agentic vulnerability hunting system around threat packs. Each one is a human reviewed Markdown file describing the system, its security invariants, review priorities and compensating controls. The model uses it to validate findings and cut false positives.
+AVA: That's basically a skill file for a security reviewer. Simple and smart.
+ANDREW: Two tools worth a look. IAM Agent Proxy is a credential injection proxy that generates and enforces IAM policies for least privilege on agents. And the FBI launched Countershift, a campaign through March 1 across all 55 field offices to help organizations prepare for AI driven intrusions.
+AVA: Anything outside AI?
+ANDREW: Two quick ones. Jagex, the RuneScape developer, disclosed a breach exposing account emails, hashed passwords and MFA information, but not payment data. Players should reset passwords and MFA tokens. And a fun one from Turkey. Post-quantum TLS made Discord randomly work without a VPN.
+AVA: How does that even happen?
+ANDREW: The post-quantum key share made the first TLS message too big for one packet. One provider's inspection boxes choked on the split and just let traffic through. It worked about 5 percent of the time.
+AVA: Accidental censorship bypass. Cryptographers can add that to their résumés. Okay, try this.
+ANDREW: First one. Astral's Python type checker, ty, just hit version 1.0 and is recommended for production. If you run Python, install ty in one project today and run ty check on the repo. Compare the run time and the errors against your current checker before you switch anything in CI.
+AVA: Second. Datadog's threat pack idea is easy to steal. Write one Markdown file for a single service you care about, with four sections: what the system does, its security invariants, review priorities, and compensating controls. Then hand that file to your Claude code review agent with the diff and see if the false positives drop.
+ANDREW: Third, from the Rhysida ransomware story. The attackers got in through leaked VPN credentials without MFA, a default admin password, and a SQL injection in Metabase. Spend an hour checking that every VPN and admin login enforces MFA, change any default passwords, and patch or firewall any Metabase instance you run. Then confirm your backups can't be deleted by the same admin account an attacker would steal.
+AVA: And a bonus check. If anything of yours tags @Cursor in Slack or GitHub, change it to @Build before December 7.
+ANDREW: Good catch.
+AVA: So, the one thing worth remembering?
+ANDREW: The ransomware crew had an AI agent with memory files driving their attacks, and it still got in through missing MFA and default passwords. Closing those basic gaps today blocks the agent just as well as it blocks a human.
+AVA: Have a lovely Wednesday, and we'll talk tomorrow. Goodbye.

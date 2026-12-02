@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-02",
+   "title": "Pacing the Frontier, Agents Run Ransomware",
+   "summary": "Good morning. It's Wednesday, December second, a little after seven in Chicago. Grab your coffee, there's no rush. This is AI Morning, I'm Andrew. And I'm Ava. It's a good one today. Labs hitting the brakes, open weights from a surprising place, and a ransomware crew that runs its break-ins through...",
+   "notes_html": "<p><b>Chicago:</b> high 10\u00b0C, low 0\u00b0C, overcast.</p><h3>TLDR ai (2026-12-01)</h3><ul><li><a href=\"https://darioamodei.com/post/we-must-pace-the-frontier-part-2\">Dario Amodei Calls to Pace the Frontier</a></li><li><a href=\"https://x.com/OpenRouter/status/2127441848339988867\">Yesterday, OpenRouter users spent more on models from Google than from Anthropic for the first time in 2026</a></li><li><a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future/\">People must remain in control of the future</a></li><li><a href=\"https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/\">Inside GitHub Copilot Code Review</a></li><li><a href=\"https://weights-as-code.pages.dev/\">Initial Weights an LLM Can Write as Code</a></li><li><a href=\"https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the\">Safety-case-based pacing is the wrong way to slow frontier AI right now</a></li><li><a href=\"https://belfortlabs.com/blog/bel-0\">Belfort's Bel-0 Never Sees the Prompt</a></li><li><a href=\"https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss\">Project C2: new AWS technique spots the rare bugs the most advanced models miss</a></li><li><a href=\"https://arxiv.org/abs/2611.33896\">Looped Models are Fast Multi-Token Predictors</a></li><li><a href=\"https://danni763618.typeform.com/to/H1tYViME\">Become a founding member of TLDR's community (2 minute form)</a></li><li><a href=\"https://thezvi.wordpress.com/2026/11/30/openai-shares-perplexity-as-measure-of-intelligence/\">OpenAI Shares Perplexity As Measure of Intelligence</a></li><li><a href=\"https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/\">Cursor has been officially Grok-ified</a></li><li><a href=\"https://tldr.tech/community/t/do-you-own-local-ai-hardware-what-do-you-use-it-for-and-was-it-worth-i\">Do you own local AI hardware? What do you use it for, and was it worth it? (TLDR Community)</a></li><li><a href=\"https://allenai.org/blog/olmicro\">Olmicro: Efficient Hybrid Models</a></li><li><a href=\"https://mistral.ai/news/mistral-multimodal-embed/\">Mistral Multimodal Embed</a></li><li><a href=\"https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html\">AI Is Now Smarter Than George Hotz</a></li><li><a href=\"https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise\">Claude projects now in beta on Team and Enterprise plans</a></li><li><a href=\"https://blog.google/products-and-platforms/products/search/search-services-history-controls\">Google Adds an AI Training Opt-Out for Search History</a></li><li><a href=\"https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work\">AWS Quick's New AI-Native Productivity Tools</a></li></ul><h3>TLDR infosec (2026-12-01)</h3><ul><li><a href=\"https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/\">College Board confirms data breach after unauthorized password changes</a></li><li><a href=\"https://www.polygon.com/runescape-hack-exposes/\">RuneScape Hack Potentially Exposes Millions of Player Account Emails</a></li><li><a href=\"https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/\">Hackers Reportedly Breached CIA Intelligence Analysis System</a></li><li><a href=\"https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks\">Caught in 4K: The Rhysida Files</a></li><li><a href=\"https://piszczek.pl/blog/rsa-break-playbook\">What to Do If RSA Is Broken: A Playbook for the First Hour, Week, Quarter and Year</a></li><li><a href=\"https://www.datadoghq.com/blog/datadogs-agentic-vulnerability-hunting-system/\">How We Built Datadog's Agentic Vulnerability Hunting System</a></li><li><a href=\"https://github.com/freelabz/secator\">Secator</a></li><li><a href=\"https://github.com/engseclabs/iam-agent-proxy\">IAM Agent Proxy</a></li><li><a href=\"https://github.com/cloudflare/kitesurf\">Kitesurf</a></li><li><a href=\"https://xetera.dev/article/post-quantum-crypto-is-breaking-gov-censors\">Post-quantum cryptography is breaking government censors</a></li><li><a href=\"https://www.axios.com/2026/11/30/new-essay-pacing-ai-delay\">Anthropic CEO Delays Model Training, Urges AI Guardrails</a></li><li><a href=\"https://www.anthropic.com/research/server-firmware-vulnerability\">Finding and fixing an 18-year-old vulnerability in server firmware</a></li><li><a href=\"https://www.theblock.co/news/ecosystems/2026-11-29-leading-cryptography-researchers-launch-group-for-disclosing-cryptographic-breaks-447622\">Leading cryptography researchers launch group for disclosing cryptographic breaks</a></li><li><a href=\"https://www.fbi.gov/investigate/cyber/countershift\">FBI Launches Campaign Against AI-Enabled Cyberattacks</a></li><li><a href=\"https://9to5google.com/2026/11/29/google-account-suspensions-sms/\">Google expanding SMS verification to reduce Account suspensions</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/\">Large CSV imports in Datasette (Datasette Advent Day 1)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/1/datasette-2/\">datasette 1.0a46</a></li><li><a href=\"https://simonwillison.net/2026/Dec/1/ty/\">ty 1.0</a></li><li><a href=\"https://simonwillison.net/2026/Dec/1/at-protocol-spaces/\">AT Protocol: The Spaces Public Beta is Now Live</a></li><li><a href=\"https://simonwillison.net/2026/Dec/1/josh-dunsterville/\">Quoting Josh Dunsterville</a></li><li><a href=\"https://openai.com/index/openai-aws-reinvent-2026\">OpenAI and AWS expand partnership at re:Invent</a></li><li><a href=\"https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/\">[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?</a></li><li><a href=\"https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/\">How Gemini 4 Put Google DeepMind Back at the Frontier \u2014 Melvin Johnson &amp; Omar Sanseviero</a></li></ul>",
+   "file": "episodes/2026-12-02.mp3",
+   "bytes": 2902080,
+   "seconds": 725,
+   "published": "2026-12-02T05:50:35.183529-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning. It's Wednesday, December second, a little after seven in Chicago. Grab your coffee, there's no rush. This is AI Morning, I'm Andrew.",
+   "closing": "Have a lovely Wednesday, and we'll talk tomorrow. Goodbye.",
+   "picks": {
+    "opening": "Open calm and understated, like a quiet briefing over coffee.",
+    "tone": "curious and enthusiastic",
+    "dynamic": "Andrew leads the news and Ava asks the questions a smart listener would ask.",
+    "signoff": "Before the goodbye, recap the single thing worth remembering today."
+   }
+  },
+  {
    "date": "2026-12-01",
    "title": "Poisoned Models and Smarter Agent Tools",
    "summary": "Good morning, and welcome to AI Morning! It's Tuesday, December first, which means it's technically still the start of the week, but the calendar just flipped a whole month on you anyway. Tuesday really does have a way of pretending it's Monday. I'm Andrew. And I'm Ava. We've got agent tooling,...",
@@ -249,32 +268,14 @@
     "dynamic": "Ava leads the news and Andrew pushes back where something sounds like hype.",
     "signoff": "End with a light joke and a sign-off."
    }
-  },
-  {
-   "date": "2026-11-18",
-   "title": "Cheaper Frontiers and Poisoned Model Files",
-   "summary": "Good morning, and welcome to AI Morning. Ava, I've been up since five and I'm told it's Wednesday. It's Wednesday. Midweek. The day the inbox stops pretending it's going to get smaller. Very motivational. And a warm hello to you, listening in Chicago. We've got model launches, agents everywhere,...",
-   "notes_html": "<p><b>Chicago:</b> high 15\u00b0C, low 3\u00b0C, overcast.</p><h3>TLDR ai (2026-11-18)</h3><ul><li><a href=\"https://openai.com/index/introducing-gpt-6-2-astra-sol/\">Introducing GPT-6.2 Astra and Sol</a></li><li><a href=\"https://microsoft.ai/news/microsoft-ignite-2026/\">Microsoft's Seven New Models</a></li><li><a href=\"https://replit.com/blog/introducing-replit-missions\">Introducing Replit Missions</a></li><li><a href=\"https://horizon-labs.ai/\">Horizon Labs</a></li><li><a href=\"https://notesbylex.com/weight-space-programming-1990s.html\">Weight-Space Programming builds neural networks like a 1990s researcher</a></li><li><a href=\"https://vercel.com/blog/eve-is-now-generally-available\">Vercel's eve 1.0</a></li><li><a href=\"https://developer.nvidia.com/blog/co-designing-sparse-attention-for-efficient-long-context-inference/\">Co-Designing Sparse Attention for Efficient Long-Context Inference</a></li><li><a href=\"https://danni763618.typeform.com/to/H1tYViME\">Become a founding member of TLDR's AI community (2 minute form)</a></li><li><a href=\"https://runta.com/blog/introducing-frontierharness-eval-v1-1/\">FrontierHarness Eval v1.1</a></li><li><a href=\"https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference\">Cerebras launches disaggregated inference</a></li><li><a href=\"https://blog.redwoodresearch.org/p/how-should-we-define-capabilities\">How should we define \u201ccapabilities activities\u201d for the purpose of pacing?</a></li><li><a href=\"https://commandline.microsoft.com/microsoft-decision-model-ga/\">Microsoft-Decision-1.1 is now generally available for fast, low-cost decision making</a></li><li><a href=\"https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/\">Gemini Can Now Make Calls and Pay Bills</a></li><li><a href=\"https://www.perplexity.ai/hub/blog/introducing-computer-multiagent\">Introducing Computer's Multiagent effort level</a></li><li><a href=\"https://jacobstrauss.bearblog.dev/experiments-in-weight-space-programming/\">Experiments in Weight-Space Programming</a></li></ul><h3>TLDR infosec (2026-11-18)</h3><ul><li><a href=\"https://techcrunch.com/2026/11/16/cyber-giant-infoblox-confirms-security-incident-after-hackers-access-company-information/\">Cyber Giant Infoblox Confirms Security Incident After Hackers Access \u2018company information'</a></li><li><a href=\"https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions\">WPPConnect Compromised: Malicious Releases Steal Secrets and WhatsApp Sessions Through the Project's Own Pipeline</a></li><li><a href=\"https://calif.io/java4shell/\">Java4Shell</a></li><li><a href=\"https://phrack.org/issues/73/backdoor-attacks-against-machine-learning-irl\">Backdoor Attacks Against Machine Learning IRL</a></li><li><a href=\"https://www.reversinglabs.com/blog/threat-researchers-notebook-bubbleloader\">Threat Researcher's Notebook: BubbleLoader</a></li><li><a href=\"https://amibeingpwned.com/blog/how-we-hacked-brazil\">Sign2Shell: How We Hacked Every Major Brazilian Signature Extension</a></li><li><a href=\"https://github.com/tkhq/tk\">tk</a></li><li><a href=\"https://pretxt.ai/\">PreTxt (Product Launch)</a></li><li><a href=\"https://github.com/Balanov/mcp-attest\">mcp-attest</a></li><li><a href=\"https://www.securityweek.com/access-dental-management-data-breach-impacts-over-340000/\">Access Dental Management Data Breach Impacts Over 340,000</a></li><li><a href=\"https://thehackernews.com/2026/11/new-gitdoor-and-graphdoor-backdoors.html\">New GitDoor and GraphDoor Backdoors Turn GitHub and SharePoint Into Covert C2 Channels</a></li><li><a href=\"https://www.attackiq.com/2026/11/17/weighing-cyber-power/\">Weighing Cyber Power: Investigating Iran's State-Sponsored Cyber Capability</a></li><li><a href=\"https://www.theregister.com/security/2026/11/17/japans-fugaku-supercomputer-has-decidedly-un-super-security/5310333\">Japan's Fugaku Supercomputer Has Decidedly Un-Super Security</a></li><li><a href=\"https://therecord.media/nsa-net-disruptions\">NSA Net Classified Network Disrupted</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/18/daniel-stenberg/\">Quoting Daniel Stenberg</a></li><li><a href=\"https://simonwillison.net/2026/Nov/18/psf-end-of-year-fundraiser/\">The PSF end-of-year fundraiser</a></li><li><a href=\"https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/\">External sandboxes for coding agents</a></li><li><a href=\"https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/\">GPT\u20116.2 Astra and GPT\u20116.2 Sol</a></li><li><a href=\"https://openai.com/index/inside-the-codex-sandbox\">Inside the Codex sandbox</a></li><li><a href=\"https://openai.com/index/the-silent-consensus\">The Silent Consensus</a></li><li><a href=\"https://openai.com/index/advancing-chip-design-with-our-models\">Advancing chip design with OpenAI models</a></li><li><a href=\"https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership\">Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT</a></li><li><a href=\"https://openai.com/index/introducing-chatgpt-for-sales\">Introducing ChatGPT for Sales</a></li><li><a href=\"https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/\">[AINews] GPT-6.2 Astra, the #2 Frontier Model is better and 20%-600% cheaper, but has mixed reviews; 6.2 Sol likely main workhorse</a></li></ul>",
-   "file": "episodes/2026-11-18.mp3",
-   "bytes": 5083056,
-   "seconds": 841,
-   "published": "2026-11-18T12:51:44.586749-06:00",
-   "engine": "edge-tts (3 turns via gtts)",
-   "opening": "Good morning, and welcome to AI Morning. Ava, I've been up since five and I'm told it's Wednesday.",
-   "closing": "We'll be back tomorrow. Have a good Wednesday.",
-   "picks": {
-    "opening": "Open with a quick, friendly back-and-forth between the hosts before the weather.",
-    "tone": "dry and witty",
-    "dynamic": "Group the stories into two or three themes; one host introduces each theme, the other connects it.",
-    "signoff": "End with one practical thing to try or watch for this week."
-   }
   }
  ],
  "tldr_used": {
-  "ai": "2026-11-30",
-  "infosec": "2026-11-30"
+  "ai": "2026-12-01",
+  "infosec": "2026-12-01"
  },
  "seen_urls": [
+  "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
   "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
   "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
   "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
@@ -290,6 +291,7 @@
   "https://latent.space/p/cloudflare/",
   "https://latent.space/p/formal-verification/",
   "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
+  "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
   "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
   "https://latent.space/p/linear-scaling/",
   "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
@@ -326,6 +328,7 @@
   "https://openai.com/index/lvmh-media-division-partnership",
   "https://openai.com/index/managing-frontier-ai-risk",
   "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare",
+  "https://openai.com/index/openai-aws-reinvent-2026",
   "https://openai.com/index/our-first-phase-of-embedded-assessments",
   "https://openai.com/index/people-must-remain-in-control-of-the-future",
   "https://openai.com/index/perplexity-and-intelligence",
@@ -337,6 +340,11 @@
   "https://openai.com/index/strengthening-online-child-safety",
   "https://openai.com/index/the-kings-trust-and-openai",
   "https://openai.com/index/the-silent-consensus",
+  "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+  "https://simonwillison.net/2026/Dec/1/datasette-2/",
+  "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+  "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+  "https://simonwillison.net/2026/Dec/1/ty/",
   "https://simonwillison.net/2026/Nov/14/datasette-llm/",
   "https://simonwillison.net/2026/Nov/14/datasette-vega/",
   "https://simonwillison.net/2026/Nov/15/datasette-2/",
