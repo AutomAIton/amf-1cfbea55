@@ -6,7 +6,7 @@ Read this FIRST in every feedback session. Settled items are not re-asked. Items
 ## State
 - **Cadence:** weekly, Thursdays 07:00 (operator switched on 2026-11-26). One session covers every unreviewed episode; the podcast stays daily. Stop the chain only when the operator says so.
 - **Last reviewed episode:** 2026-11-26 ("Swarms, Shields and Agents With Inboxes", VPS-started 06:00 CT, 13 min 14 s)
-- **Next session queued:** 2026-12-03 07:00 (`C:\AI\handoffs\queue\2026-12-03-0700-ai-morning-feedback.md`)
+- **Next session queued:** 2026-12-10 07:00 (`C:\AI\handoffs\queue\2026-12-10-0700-ai-morning-feedback.md`)
 
 ## Settled decisions
 | Date | Decision | Lands in |
