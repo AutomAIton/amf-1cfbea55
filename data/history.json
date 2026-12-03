@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-03",
+   "title": "Open Weights and Leaky Layers",
+   "summary": "Good morning, and welcome to AI Morning. I'm Andrew. And I'm Ava. Andrew, it's Thursday, December third. How's the week treating you? Like a software estimate. It looked short on Monday and somehow it keeps getting longer. Well, the good news is the weekend hasn't slipped yet. Here's the weather in...",
+   "notes_html": "<p><b>Chicago:</b> high 15\u00b0C, low 7\u00b0C, overcast.</p><h3>TLDR ai (2026-12-02)</h3><ul><li><a href=\"https://www.aboutamazon.com/amazon-ergo\">Amazon Ergo</a></li><li><a href=\"https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries\">NVIDIA Nemotron 4</a></li><li><a href=\"https://georgianailab.substack.com/p/the-state-of-post-training-systems\">The State of Post-Training Systems</a></li><li><a href=\"https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/#summary\">Research note: Takeaways from practicing incident investigation</a></li><li><a href=\"https://epochal.com/blog/training-a-forecasting-agent-with-the-time-portal\">Epochal Nearly Doubles Qwen's Forecasting Skill With Historical Web Data</a></li><li><a href=\"https://tldr.tech/community/intro\">Swap AI tips with thousands of builders (TLDR Community)</a></li><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/\">CellGemma: Predicting Cell Responses to Accelerate Cancer Research</a></li><li><a href=\"https://github.com/baidu/Unlimited-SVG\">Unlimited SVG Works</a></li><li><a href=\"https://huggingface.co/RightNowAI/RightNow-Mini\">RightNow Mini</a></li><li><a href=\"https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip\">Amazon Unveils Trainium3SR, a Faster AI Inference Chip</a></li><li><a href=\"https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html\">Meta is testing whether AI agents can sell hardware</a></li><li><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/\">AWS Context is now generally available</a></li><li><a href=\"https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/\">You have to be disagreeable to use AI well</a></li><li><a href=\"https://grayswan.ai/hazards/reward-hacking\">Reward Hacking Benchmark</a></li><li><a href=\"https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/\">Google updates Antigravity terms to prevent account bans, allow \u2018supported interfaces'</a></li><li><a href=\"https://cirg.org/statements/1/\">Initial Assessment of Anthropic's Findings on Lattice Cryptography</a></li></ul><h3>TLDR infosec (2026-12-02)</h3><ul><li><a href=\"https://www.scworld.com/brief/critical-vulnerability-in-erlang-otp-tls-client-implementation-disclosed\">Critical vulnerability in Erlang/OTP TLS client implementation disclosed</a></li><li><a href=\"https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos\">\u2018TrojanPony' Targets AI Coding Tools, Sends Malware to 400+ Repos</a></li><li><a href=\"https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html\">Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials</a></li><li><a href=\"https://venturebeat.com/orchestration/ai-teams-need-to-prove-their-privacy-protections-still-work-as-models-and-permissions-change\">AI Teams Need to Prove Their Privacy Protections Still Work as Models and Permissions Change</a></li><li><a href=\"https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models\">The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources</a></li><li><a href=\"https://executiveoffense.beehiiv.com/p/dependency-vulnerabilities\">Dependency Vulnerabilities</a></li><li><a href=\"https://github.com/iximiuz/pathviz\">PathViz</a></li><li><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga\">Amazon Virtual Private Cloud (Amazon VPC) SSE Connect helps secure network access</a></li><li><a href=\"https://github.com/ThreatDefence/agentic-attack-detections\">Agentic Attack Detections</a></li><li><a href=\"https://allaboutcookies.org/pcloud-pass-data-breach\">Your pCloud Pass Email May Be A Phishing Target After Password Manager Data Breach</a></li><li><a href=\"https://trufflesecurity.com/blog/every-docker-layer-ships-including-the-one-with-your-keys\">Every Docker Layer Ships, Including the One With Your Keys</a></li><li><a href=\"https://blog.cloudflare.com/pq-is-still-safe/\">Post-quantum cryptography is still safe</a></li><li><a href=\"https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/\">Boston Scientific Data Breach Exposes 177,000 People</a></li><li><a href=\"https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack\">Canada warns some public websites may go offline after detecting AI enabled cyber attack</a></li><li><a href=\"https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/\">UK says cyberattack on pensions department was \u2018AI-enabled'</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/3/matthew-prince/\">Quoting Matthew Prince</a></li><li><a href=\"https://simonwillison.net/2026/Dec/2/datasette-charts/\">Datasette Charts: Datasette Advent Day 2</a></li><li><a href=\"https://simonwillison.net/2026/Dec/2/datasette/\">datasette 1.0a47</a></li><li><a href=\"https://simonwillison.net/2026/Dec/1/datasette/\">datasette 1.0a45</a></li><li><a href=\"https://openai.com/index/the-demand-for-frontier-intelligence\">The demand for frontier intelligence</a></li><li><a href=\"https://openai.com/business/customer-stories/leave-a-nest\">How Leave a Nest\u2019s CIO caught an outdated slide with his dot</a></li><li><a href=\"https://openai.com/index/joint-statement-post-quantum-cryptography\">Joint statement on transition to post-quantum cryptography</a></li><li><a href=\"https://openai.com/index/expanding-our-salesforce-partnership\">OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots</a></li><li><a href=\"https://openai.com/business/customer-stories/godaddy\">How GoDaddy brings OpenAI Daybreak into everyday security work</a></li><li><a href=\"https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/\">[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now</a></li><li><a href=\"https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/\">\ud83d\udd2c Why LLMs May Get the Scientific Method Before They Get Biology \u2014 Sri Kosuri, Octant</a></li><li><a href=\"https://www.anthropic.com/news/joint-statement-post-quantum-cryptography\">Joint statement on transition to post-quantum cryptography</a></li></ul>",
+   "file": "episodes/2026-12-03.mp3",
+   "bytes": 3179808,
+   "seconds": 794,
+   "published": "2026-12-03T06:00:28.475224-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning, and welcome to AI Morning. I'm Andrew.",
+   "closing": "Have a good Thursday. Goodbye.",
+   "picks": {
+    "opening": "Open with a quick, friendly back-and-forth between the hosts before the weather.",
+    "tone": "dry and witty",
+    "dynamic": "Group the stories into two or three themes; one host introduces each theme, the other connects it.",
+    "signoff": "End with a light joke and a sign-off."
+   }
+  },
+  {
    "date": "2026-12-02",
    "title": "Pacing the Frontier, Agents Run Ransomware",
    "summary": "Good morning. It's Wednesday, December second, a little after seven in Chicago. Grab your coffee, there's no rush. This is AI Morning, I'm Andrew. And I'm Ava. It's a good one today. Labs hitting the brakes, open weights from a surprising place, and a ransomware crew that runs its break-ins through...",
@@ -249,30 +268,11 @@
     "dynamic": "Andrew leads the news and Ava asks the questions a smart listener would ask.",
     "signoff": "End with a one-line recap of the single thing worth remembering today."
    }
-  },
-  {
-   "date": "2026-11-19",
-   "title": "Gemini Neon and Anthropic Goes Public",
-   "summary": "Good morning, good morning! You're up, we're up, and the coffee's doing its job. This is AI Morning. Welcome in! It's Thursday, it's early, and we've got a new Google model, a big IPO, and two things from OpenAI worth chewing on. Plus a pricing chart that might give you a headache. We'll get there....",
-   "notes_html": "<h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/18/llm-gemini/\">llm-gemini 0.38</a></li><li><a href=\"https://simonwillison.net/2026/Nov/18/datasette-arrows/\">datasette-arrows 0.1a0</a></li><li><a href=\"https://openai.com/index/research-acceleration-jagged-frontier\">Research acceleration: The jagged frontier</a></li><li><a href=\"https://openai.com/business/customer-stories/sumitomo-life\">How Sumitomo Life\u2019s leaders helped teams adopt ChatGPT Enterprise</a></li><li><a href=\"https://openai.com/index/managing-frontier-ai-risk\">Managing frontier AI risk: From training to deployment</a></li><li><a href=\"https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/\">[AINews] Gemini 4 Neon: GDM's Opus/Sol Contender</a></li><li><a href=\"https://www.anthropic.com/news/anthropic-prices-initial-public-offering\">Anthropic prices initial public offering</a></li></ul>",
-   "file": "episodes/2026-11-19.mp3",
-   "bytes": 2968272,
-   "seconds": 494,
-   "published": "2026-11-19T06:00:22.346722-06:00",
-   "engine": "edge-tts",
-   "opening": "Good morning, good morning! You're up, we're up, and the coffee's doing its job. This is AI Morning.",
-   "closing": "Don't give my manager ideas. Thanks for listening, everybody. Have a great Thursday, and we'll catch you tomorrow.",
-   "picks": {
-    "opening": "Open like a morning radio duo: warm and brisk.",
-    "tone": "conversational, with gentle friendly disagreement between the hosts",
-    "dynamic": "Ava leads the news and Andrew pushes back where something sounds like hype.",
-    "signoff": "End with a light joke and a sign-off."
-   }
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-01",
-  "infosec": "2026-12-01"
+  "ai": "2026-12-02",
+  "infosec": "2026-12-02"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
@@ -283,6 +283,7 @@
   "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
   "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
   "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+  "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
   "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
   "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
   "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
@@ -295,12 +296,15 @@
   "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
   "https://latent.space/p/linear-scaling/",
   "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
+  "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
   "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
   "https://openai.com/business/customer-stories/clay-plugins-openai",
+  "https://openai.com/business/customer-stories/godaddy",
   "https://openai.com/business/customer-stories/hebbia",
   "https://openai.com/business/customer-stories/holiday-extras-dots",
   "https://openai.com/business/customer-stories/ifood",
   "https://openai.com/business/customer-stories/intentful-dots",
+  "https://openai.com/business/customer-stories/leave-a-nest",
   "https://openai.com/business/customer-stories/netomi-2026",
   "https://openai.com/business/customer-stories/revolut",
   "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -316,6 +320,7 @@
   "https://openai.com/index/astra-law-6-2",
   "https://openai.com/index/combatting-adversarial-distillation",
   "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
+  "https://openai.com/index/expanding-our-salesforce-partnership",
   "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
   "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
   "https://openai.com/index/inside-the-codex-sandbox",
@@ -324,6 +329,7 @@
   "https://openai.com/index/introducing-medchembench",
   "https://openai.com/index/introducing-openai-for-chile",
   "https://openai.com/index/introducing-shirudo",
+  "https://openai.com/index/joint-statement-post-quantum-cryptography",
   "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
   "https://openai.com/index/lvmh-media-division-partnership",
   "https://openai.com/index/managing-frontier-ai-risk",
@@ -338,13 +344,18 @@
   "https://openai.com/index/step-toward-defining-the-standard-model",
   "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
   "https://openai.com/index/strengthening-online-child-safety",
+  "https://openai.com/index/the-demand-for-frontier-intelligence",
   "https://openai.com/index/the-kings-trust-and-openai",
   "https://openai.com/index/the-silent-consensus",
   "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
   "https://simonwillison.net/2026/Dec/1/datasette-2/",
+  "https://simonwillison.net/2026/Dec/1/datasette/",
   "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
   "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
   "https://simonwillison.net/2026/Dec/1/ty/",
+  "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+  "https://simonwillison.net/2026/Dec/2/datasette/",
+  "https://simonwillison.net/2026/Dec/3/matthew-prince/",
   "https://simonwillison.net/2026/Nov/14/datasette-llm/",
   "https://simonwillison.net/2026/Nov/14/datasette-vega/",
   "https://simonwillison.net/2026/Nov/15/datasette-2/",
@@ -405,6 +416,7 @@
   "https://www.anthropic.com/news/expanding-partnership-gsa",
   "https://www.anthropic.com/news/genesis-mission-commitment",
   "https://www.anthropic.com/news/ipo-close",
+  "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
   "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
   "https://www.anthropic.com/news/partnerships",
   "https://www.anthropic.com/news/public-benefit-fund",
