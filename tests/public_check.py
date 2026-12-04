@@ -46,3 +46,39 @@ _src = open(g.__file__, encoding="utf-8").read()
 assert "edge_tts" not in _src and "gtts" not in _src.lower()
 _req = (Path(g.__file__).parent / "requirements.txt").read_text(encoding="utf-8")
 assert "edge-tts" not in _req and "gTTS" not in _req
+
+# Task 3: feed owner email, disclosure, stylesheet, 30 episodes, public cut-over date
+assert g.KEEP_EPISODES == 30
+_saved = (g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.NEW_FEED_URL, g.BASE_URL)
+with tempfile.TemporaryDirectory() as _d:
+    g.DOCS = Path(_d); g.EPISODES = g.DOCS / "episodes"; g.EPISODES.mkdir()
+    g.BASE_URL = "https://x.test/ai-morning"; g.PUBLIC_FROM = "2026-12-05"; g.NEW_FEED_URL = ""
+    _h = {"episodes": []}
+    for _day in ("2026-12-03", "2026-12-05", "2026-12-06"):
+        (g.EPISODES / f"{_day}.mp3").write_bytes(b"x")
+        _h["episodes"].append({"date": _day, "title": f"T {_day}", "summary": "S", "notes_html": "<p>n</p>",
+                               "file": f"episodes/{_day}.mp3", "bytes": 1, "seconds": 600,
+                               "published": f"{_day}T07:00:00-06:00"})
+    assert [e["date"] for e in g.public_episodes(_h)] == ["2026-12-06", "2026-12-05"]
+    g.prune(_h)
+    assert not (g.EPISODES / "2026-12-03.mp3").exists()
+    assert (g.EPISODES / "2026-12-05.mp3").exists() and (g.EPISODES / "2026-12-06.mp3").exists()
+    assert len(_h["episodes"]) == 3  # history entry kept for opening/ending de-duplication
+    g.build_feed(_h)
+    _feed = (g.DOCS / "feed.xml").read_text(encoding="utf-8")
+    assert _feed.startswith("<?xml version='1.0' encoding='utf-8'?>\n<?xml-stylesheet type=\"text/xsl\" href=\"feed.xsl\"?>"), _feed[:120]
+    assert "<itunes:email>aimorning.podcast@proton.me</itunes:email>" in _feed
+    assert _feed.index("<itunes:owner>") < _feed.index("<itunes:email>") < _feed.index("</itunes:owner>")
+    assert "<itunes:block>Yes</itunes:block>" in _feed and "2026-12-03" not in _feed
+    from xml.etree import ElementTree as _ET  # noqa: E402
+    _items = _ET.fromstring(_feed.split("\n", 2)[2]).find("channel").findall("item")
+    _CT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+    assert len(_items) == 2
+    assert all(i.find("description").text.endswith(g.TEXT_DISCLOSURE) for i in _items)
+    assert all(g.TEXT_DISCLOSURE in i.find(_CT).text for i in _items)
+    assert "new-feed-url" not in _feed
+    g.NEW_FEED_URL = "https://x.test/ai-morning/feed.xml"
+    g.build_feed(_h)
+    assert "<itunes:new-feed-url>https://x.test/ai-morning/feed.xml</itunes:new-feed-url>" in (g.DOCS / "feed.xml").read_text(encoding="utf-8")
+g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.NEW_FEED_URL, g.BASE_URL = _saved
+assert (Path(g.__file__).parent / "docs" / "feed.xsl").exists() and (Path(g.__file__).parent / "docs" / ".nojekyll").exists()

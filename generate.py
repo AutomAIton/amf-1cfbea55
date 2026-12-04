@@ -70,7 +70,11 @@ MAX_DROPPED_TURNS = 2  # a turn Google cannot voice is left out; more than this 
 WPM = int(env("WORDS_PER_MINUTE", "165"))
 TARGET_MINUTES = int(env("TARGET_MINUTES", "11"))
 MAX_MINUTES = int(env("MAX_MINUTES", "15"))  # hard stop: the listener does not want more
-KEEP_EPISODES = int(env("KEEP_EPISODES", "14"))
+KEEP_EPISODES = int(env("KEEP_EPISODES", "30"))  # about a month of shared links stay alive
+# First episode of the public show (YYYY-MM-DD). Older episodes were personalised (city weather), so they never
+# appear in the feed or the page, and their audio files are deleted. Empty = every kept episode.
+PUBLIC_FROM = env("PUBLIC_FROM", "")
+NEW_FEED_URL = env("NEW_FEED_URL", "")  # set only while moving subscribers from the old feed address
 BASE_URL = env("BASE_URL", "").rstrip("/")
 FEED_LOOKBACK_HOURS = int(env("FEED_LOOKBACK_HOURS", "72"))
 PER_FEED_MAX = int(env("PER_FEED_MAX", "5"))
@@ -597,6 +601,12 @@ def show_notes(tldr, blogs, guard=R.NO_GUARD):
     return "".join(out)
 
 
+def public_episodes(history):
+    """Episodes on the public feed and page: newest first, on or after PUBLIC_FROM, at most KEEP_EPISODES."""
+    eps = sorted(history["episodes"], key=lambda e: e["date"], reverse=True)
+    return [e for e in eps if e["date"] >= PUBLIC_FROM][:KEEP_EPISODES]
+
+
 def build_feed(history):
     IT, CT, AT = ("http://www.itunes.com/dtds/podcast-1.0.dtd", "http://purl.org/rss/1.0/modules/content/",
                   "http://www.w3.org/2005/Atom")
@@ -616,32 +626,43 @@ def build_feed(history):
     add(ch, "description", SHOW_DESCRIPTION)
     add(ch, "language", "en-us")
     add(ch, f"{{{AT}}}link", href=f"{BASE_URL}/feed.xml", rel="self", type="application/rss+xml")
+    if NEW_FEED_URL:
+        add(ch, f"{{{IT}}}new-feed-url", NEW_FEED_URL)
     add(ch, f"{{{IT}}}author", SHOW_TITLE)
+    owner = add(ch, f"{{{IT}}}owner")
+    add(owner, f"{{{IT}}}name", SHOW_TITLE)
+    add(owner, f"{{{IT}}}email", CONTACT_EMAIL)
     add(ch, f"{{{IT}}}image", href=f"{BASE_URL}/cover.png")
     add(ch, f"{{{IT}}}explicit", "false")
-    add(ch, f"{{{IT}}}block", "Yes")  # private show: stay out of podcast directories
+    add(ch, f"{{{IT}}}block", "Yes")  # unlisted until the operator approves the directory listings (Phase B)
     add(ch, f"{{{IT}}}category", text="Technology")
-    for ep in sorted(history["episodes"], key=lambda e: e["date"], reverse=True)[:KEEP_EPISODES]:
+    for ep in public_episodes(history):
         item = add(ch, "item")
         add(item, "title", f"{ep['date']}: {ep['title']}")
-        add(item, "description", ep["summary"])
-        add(item, f"{{{CT}}}encoded", ep["notes_html"])
+        add(item, "description", f"{ep['summary']} {TEXT_DISCLOSURE}")
+        add(item, f"{{{CT}}}encoded", ep["notes_html"] + f"<p><i>{esc(TEXT_DISCLOSURE)}</i></p>")
         add(item, "pubDate", format_datetime(datetime.fromisoformat(ep["published"])))
         add(item, "guid", f"ai-morning-{ep['date']}", isPermaLink="false")
         add(item, "enclosure", url=f"{BASE_URL}/{ep['file']}", length=str(ep["bytes"]), type="audio/mpeg")
         add(item, f"{{{IT}}}duration", str(ep["seconds"]))
         add(item, f"{{{IT}}}explicit", "false")
-    tree = ET.ElementTree(rss)
-    ET.indent(tree)
+    ET.indent(rss)
+    body = ET.tostring(rss, encoding="unicode")
     DOCS.mkdir(exist_ok=True)
-    tree.write(DOCS / "feed.xml", encoding="utf-8", xml_declaration=True)
+    # The stylesheet makes a shared feed link readable in a browser; podcast apps ignore it.
+    (DOCS / "feed.xml").write_text("<?xml version='1.0' encoding='utf-8'?>\n"
+                                   '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n' + body + "\n",
+                                   encoding="utf-8")
 
 
 def prune(history):
+    """Keep KEEP_EPISODES in history; delete every audio file that is not on the public feed."""
     history["episodes"].sort(key=lambda e: e["date"], reverse=True)
-    for old in history["episodes"][KEEP_EPISODES:]:
-        (DOCS / old["file"]).unlink(missing_ok=True)
     history["episodes"] = history["episodes"][:KEEP_EPISODES]
+    keep = {e["file"] for e in public_episodes(history)}
+    for mp3 in EPISODES.glob("*.mp3"):
+        if f"episodes/{mp3.name}" not in keep:
+            mp3.unlink()
 
 
 # --------------------------------------------------------------------------
