@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-for k in ("VOICE_A", "TARGET_MINUTES", "MAX_MINUTES", "WORDS_PER_MINUTE"):
+for k in ("TARGET_MINUTES", "MAX_MINUTES", "WORDS_PER_MINUTE"):
     os.environ.pop(k, None)
 os.environ["TARGET_MINUTES"] = ""  # CI passes an empty repo variable; must fall back to the default
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -46,9 +46,7 @@ assert g.drop_leaks(leaky, ctx) == [("AVA", "Nice and clean.")]
 assert g.drop_leaks(leaky, "") == leaky
 assert "never repeat this description" not in g.SYSTEM_PROMPT  # only present when LISTENER_CONTEXT is set
 assert "must never repeat this description" in open(Path(g.__file__), encoding="utf-8").read()
-# Voices: both hosts have a neural backup before gTTS (2026-11-18)
-assert all(len(c) >= 3 for c in g.EDGE_CHAIN.values()) and "en-US-AriaNeural" in g.EDGE_CHAIN[g.VOICE_B]
-assert not any("Andrew" in v for c in g.EDGE_CHAIN.values() for v in c)
+# Voices: Chirp only since 2026-12-04 (edge-tts/gTTS fallbacks removed): see public_check.py
 # 2026-11-22: Google Chirp 3 HD is the primary voice when a key is set; two distinct Chirp voices
 assert g.GOOGLE_VOICE_A.startswith("en-US-Chirp3-HD-") and g.GOOGLE_VOICE_B.startswith("en-US-Chirp3-HD-") and g.GOOGLE_VOICE_A != g.GOOGLE_VOICE_B
 assert (g.GOOGLE_VOICE_A, g.GOOGLE_VOICE_B) == ("en-US-Chirp3-HD-Charon", "en-US-Chirp3-HD-Aoede")  # listener pick 2026-11-22

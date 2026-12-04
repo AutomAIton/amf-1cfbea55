@@ -4,14 +4,13 @@
 Pipeline (same shape as the TLDL design this was modelled on):
   1. gather: TLDR AI + InfoSec, AI engineering blogs, AI security blogs
   2. one Claude API call writes a two-host script
-  3. free neural TTS (edge-tts) voices each host; gTTS is the emergency fallback
+  3. Google Cloud TTS (Chirp 3 HD) voices each host
   4. MP3 + RSS feed are committed to docs/ and served by GitHub Pages
 
 Debug without spending API credit:  python generate.py --sources-only
 Script only (costs one API call):    python generate.py --force --no-audio
 """
 import argparse
-import asyncio
 import json
 import os
 import random
@@ -59,19 +58,13 @@ LISTENER_ROSTER = env("LISTENER_ROSTER", "")
 TLDR_TOPICS = [t.strip() for t in env("TLDR_TOPICS", "ai,infosec").split(",") if t.strip()]
 MODEL = env("CLAUDE_MODEL", "claude-opus-5-5")
 EFFORT = env("CLAUDE_EFFORT", "medium")
-# Voices. Primary: Google Cloud Chirp 3 HD (free tier 1M characters a month; listener chose Google on 2026-11-22
-# after Microsoft's edge-tts voices dropped turns to the robotic gTTS voice). Used only when GOOGLE_TTS_API_KEY is set.
+# Voices: Google Cloud Chirp 3 HD only (listener's pick 2026-11-22; free tier 1M characters a month).
+# The free unofficial fallback voices were removed on 2026-12-04: they use unofficial endpoints with no right to publish.
 HOST_A, HOST_B = "Andrew", "Ava"
 GOOGLE_TTS_KEY = env("GOOGLE_TTS_API_KEY", "")
 GOOGLE_VOICE_A = env("GOOGLE_VOICE_A", "en-US-Chirp3-HD-Charon")
 GOOGLE_VOICE_B = env("GOOGLE_VOICE_B", "en-US-Chirp3-HD-Aoede")
-# Fallback: Microsoft neural voices via edge-tts. Andrew's voices (both) refuse some text, e.g. the word "Muru"
-# (NoAudioReceived on 2026-11-22), so Andrew is replaced by Brian; each host has a chain of neural voices before gTTS.
-VOICE_A = env("VOICE_A", "en-US-BrianMultilingualNeural")
-VOICE_B = env("VOICE_B", "en-US-AvaNeural")
-EDGE_CHAIN = {VOICE_A: [VOICE_A, "en-US-BrianNeural", "en-US-ChristopherNeural"],
-              VOICE_B: [VOICE_B, "en-US-AriaNeural", "en-US-JennyNeural"]}
-RATE = env("TTS_RATE", "+0%")
+MAX_DROPPED_TURNS = 2  # a turn Google cannot voice is left out; more than this fails the run (nothing published)
 # Length is set in real listening minutes. WPM is the measured pace of these voices
 # (11-17: 1,793 words in 10:59 = 163 wpm; 1,444 words in 8:25 = 171 wpm).
 WPM = int(env("WORDS_PER_MINUTE", "165"))
@@ -485,11 +478,6 @@ def parse_turns(body):
 # --------------------------------------------------------------------------
 # Audio: each turn voiced separately, MP3 segments joined end to end
 # --------------------------------------------------------------------------
-def _gtts_one(who, said, path):
-    from gtts import gTTS
-    gTTS(said, lang="en", tld="com" if who == HOST_A.upper() else "co.uk").save(str(path))
-
-
 GOOGLE_CHARS = 0  # characters Google actually voiced this run (billing unit)
 
 
@@ -519,49 +507,24 @@ def _google_one(who, said, path, attempts=3):
     raise RuntimeError(f"google tts: {last}")
 
 
-async def _edge_one(who, said, path, i):
-    """One turn from the host's chain of edge-tts voices (2 tries each). True if a voice produced audio."""
-    import edge_tts
-    voice = VOICE_A if who == HOST_A.upper() else VOICE_B
-    for use in EDGE_CHAIN.get(voice, [voice]):
-        for attempt in range(2):
-            try:
-                await edge_tts.Communicate(said, use, rate=RATE).save(str(path))
-                if path.exists() and path.stat().st_size > 1000:
-                    return True
-            except Exception as exc:  # noqa: BLE001
-                log(f"edge-tts turn {i} {use} attempt {attempt + 1}: {type(exc).__name__}")
-            await asyncio.sleep(1 + attempt)
-    return False
-
-
-async def _edge_all(turns, folder):
-    """Voice every turn: Google Chirp when a key is set, else (or on failure) the edge-tts voice chain,
-    and gTTS only for a turn that still fails. Returns (paths, google turns, edge turns, gTTS turns).
-    Raises if the voices are failing wholesale."""
-    paths, n_google, n_edge, n_gtts = [], 0, 0, 0
+def voice_all(turns, folder, one=None):
+    """Voice every turn with Google Chirp. A turn that still fails after retries is dropped and logged;
+    more than MAX_DROPPED_TURNS failures raise, so a broken episode is never published.
+    Returns (paths, dropped)."""
+    one = one or _google_one
+    paths, dropped = [], 0
     for i, (who, said) in enumerate(turns):
         p = folder / f"{i:04d}.mp3"
-        done = False
-        if GOOGLE_TTS_KEY:
-            try:
-                _google_one(who, said, p)
-                n_google += 1
-                done = True
-            except Exception as exc:  # noqa: BLE001
-                log(f"google tts turn {i} ({who.title()}): {exc}")
-        if not done:
-            if await _edge_one(who, said, p, i):
-                n_edge += 1
-            else:
-                n_gtts += 1
-                log(f"gTTS fallback: turn {i} ({who.title()})")
-                if n_gtts > max(3, len(turns) // 5):
-                    raise RuntimeError("voices are failing on most turns")
-                _gtts_one(who, said, p)
+        try:
+            one(who, said, p)
+        except Exception as exc:  # noqa: BLE001
+            dropped += 1
+            log(f"turn {i} ({who.title()}) not voiced: {type(exc).__name__}")
+            if dropped > MAX_DROPPED_TURNS:
+                raise RuntimeError(f"voices failed on {dropped} turns") from exc
+            continue
         paths.append(p)
-        await asyncio.sleep(0.3)
-    return paths, n_google, n_edge, n_gtts
+    return paths, dropped
 
 
 TTS_FREE_MONTHLY_CHARS = 1_000_000  # Google Chirp 3 HD free tier per month (checked 2026-11-22)
@@ -586,28 +549,15 @@ def log_tts_usage(day, engine):
 
 def synthesize(turns, out_path):
     from mutagen.mp3 import MP3
+    if not GOOGLE_TTS_KEY:
+        sys.exit("GOOGLE_TTS_API_KEY is not set.")
     with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp)
-        try:
-            parts, n_google, n_edge, n_gtts = asyncio.run(_edge_all(turns, folder))
-            engine = "google-chirp" if n_google else "edge-tts"
-            if n_google and n_edge:
-                engine += f" ({n_edge} turns via edge-tts)"
-            if n_gtts:
-                engine += f" ({n_gtts} turns via gtts)"
-        except Exception as exc:  # noqa: BLE001
-            log(f"edge-tts unavailable ({exc}); voicing the whole episode with gTTS")
-            parts = []
-            for i, (who, said) in enumerate(turns):
-                p = folder / f"g{i:04d}.mp3"
-                _gtts_one(who, said, p)
-                parts.append(p)
-            engine = "gtts"
+        parts, dropped = voice_all(turns, Path(tmp))
         seconds = sum(MP3(str(p)).info.length for p in parts)
         with open(out_path, "wb") as fh:
             for p in parts:
                 fh.write(p.read_bytes())
-    return engine, int(seconds)
+    return "google-chirp" + (f" ({dropped} turns dropped)" if dropped else ""), int(seconds)
 
 
 # --------------------------------------------------------------------------

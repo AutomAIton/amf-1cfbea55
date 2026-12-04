@@ -19,3 +19,30 @@ prompt = g.build_prompt(g.datetime(2026, 12, 5, tzinfo=g.TZ), {}, {"engineering"
                         {"opening": "o", "tone": "t", "dynamic": "d", "signoff": "s"}, {"episodes": []})
 assert "WEATHER" not in prompt and "Central" not in prompt
 assert not any("weather" in o.lower() for o in g.OPENINGS)
+
+# Task 2: Google Chirp only; up to 2 failed turns are dropped, more fails the run
+import tempfile  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+
+def _fake(fail):
+    def one(who, said, path):
+        if said in fail:
+            raise RuntimeError("boom")
+        Path(path).write_bytes(b"x" * 2000)
+    return one
+
+
+_turns = [("ANDREW", str(i)) for i in range(10)]
+with tempfile.TemporaryDirectory() as _d:
+    _paths, _dropped = g.voice_all(_turns, Path(_d), one=_fake({"3", "7"}))
+    assert len(_paths) == 8 and _dropped == 2, (_paths, _dropped)
+    try:
+        g.voice_all(_turns, Path(_d), one=_fake({"1", "2", "3"}))
+        raise AssertionError("three failed turns must fail the run")
+    except RuntimeError as exc:
+        assert "voices failed" in str(exc)
+_src = open(g.__file__, encoding="utf-8").read()
+assert "edge_tts" not in _src and "gtts" not in _src.lower()
+_req = (Path(g.__file__).parent / "requirements.txt").read_text(encoding="utf-8")
+assert "edge-tts" not in _req and "gTTS" not in _req
