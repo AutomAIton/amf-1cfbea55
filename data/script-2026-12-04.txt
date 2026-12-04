@@ -1,0 +1,81 @@
+Honeypots That Bite Back at Agents
+
+ANDREW: Good morning, and happy Friday! It's December fourth, the last stretch of the work week, and we've got a full one for you. I'm Andrew.
+AVA: And I'm Ava. Grab your coffee, because there's a lot today. Voice models, a giant seed round, and some honeypots that hack the hackers. Weather first.
+AVA: Chicago has light drizzle this morning at around eight or nine degrees, with a ninety-one percent chance of rain. The afternoon turns overcast with a high of thirteen and only a seventeen percent chance of rain, and tonight's low is eight degrees. Winds reach up to twenty-three kilometres per hour.
+ANDREW: Okay, news. Google released Gemini 4 Live, a real-time voice model, along with Gemini 4 Live Translate for live speech translation. The headline number is speed. Gemini 4 Live starts responding in zero point three nine seconds.
+AVA: That's fast.
+ANDREW: Google says it's more than three times faster than Gemini 3.8 Live. For anyone building voice agents, that first-response delay is everything. Wait more than a beat and people start talking over the bot.
+AVA: I'll push back a little. Speed is great, but voice agents usually fall apart on the tool calls behind the voice, not on that first syllable.
+ANDREW: Fair. But if the start is sluggish, nobody sticks around long enough to see the tool calls fail.
+AVA: Ha, okay, you win that one. Now, OpenAI put out something small that I think is clever. It's called mcpfs. It takes MCP servers and turns them into a read-only filesystem you can mount locally or inside a Linux virtual machine.
+ANDREW: A filesystem? How does that map?
+AVA: Each resource becomes a file, each skill becomes a directory, and each tool becomes a script you run from the shell. So an agent that's good at the shell, at ls and cat and running scripts, suddenly knows how to work an MCP server.
+ANDREW: That's a nice trick. Models have seen a mountain of shell sessions in training. Speaking their native language beats teaching them a new protocol.
+AVA: And from a security angle, read-only and mountable inside a VM is a sensible default. You can see exactly what a server exposes before you let anything touch it.
+ANDREW: Next one's the money story. Jeff Dean has a new startup called Discovery Loop, and it raised a one point two billion dollar seed round, led by Radical Ventures and Khosla Ventures.
+AVA: A seed round. With a B.
+ANDREW: A seed round with a B. The plan is to use AI to run research experiments, with the results presumably turned into products down the line. What I found interesting is what they've built so far. A scalable version control system, a distributed file system, a cluster scheduling system, and a coding harness organized around collaboration.
+AVA: So they're rebuilding the whole workshop before making anything in it.
+ANDREW: Right, and the reasoning is control. If you own every tool, you can run any experiment you want, and the system can improve itself automatically based on what it observes.
+AVA: Which ties neatly to a new benchmark. Scale released RSI Bench, for recursive self-improvement. Sixty AI researchers contributed forty-five tasks across ten areas of AI research and development. Agents have to choose experiments, interpret results, and produce improvements that hold up under independent evaluation.
+ANDREW: And the verdict?
+AVA: Recursive self-improvement isn't here yet. Agents need to be at least proficient at these tasks to get there, and the early tests say they're not.
+ANDREW: I'll mildly disagree with how people will read that. "Not here yet" on a benchmark that just launched means we finally have a ruler. A billion dollar seed tells you somebody thinks the ruler will move.
+AVA: Or it tells you investors have a lot of money. Both can be true.
+ANDREW: Both can absolutely be true.
+AVA: There's also a startup called Quadrillion with an autonomous researcher named Qualia. It runs experiments in parallel, interprets results, and suggests new directions, and it can train transformers and test improvements on WikiText-103. Findings go into a shared knowledge graph, and it writes up the results.
+ANDREW: The AI scientist is clearly the hot category this month.
+AVA: And speaking of hot, Cognition, the company behind Devin, is now valued at seventy-eight billion dollars, and Baseten, one of its inference providers, is at thirty billion. Together that's more than six billion dollars raised for the two of them.
+ANDREW: And Devin got a hardware upgrade too, right?
+AVA: Cognition launched GPU support for Devin's cloud machines. Each GPU session gets its own Nvidia T4.
+ANDREW: A T4 is a modest card. That's not training a frontier model. That's running tests, small inference jobs, maybe CUDA code that needs checking on real hardware.
+AVA: Which is exactly what a coding agent actually needs. Not glamorous, just useful.
+ANDREW: Here's one on the chip side. DeepSeek sped up inference on Huawei's Ascend 950DT by two point seven five times, to roughly six thousand eight hundred tokens per second. The Ascend now pulls in nearly forty percent of Nvidia Blackwell's hourly inference revenue, with only seventeen percent of its compute.
+AVA: So software tuning is closing a lot of the hardware gap.
+ANDREW: That's the takeaway. Raw compute isn't the whole story when the serving stack is tuned this hard.
+AVA: Last one before security. OpenAI published numbers on demand for its top reasoning models. Weekly requests per active business user grew three and a half times between April and late November. Overall requests per user grew only one point four times.
+ANDREW: So businesses are shifting toward the expensive thinking models, not just using AI more.
+AVA: Exactly. If you price an agent product, plan for your heavy users wanting the reasoning tier for more of their work. The rest of today's stories, including Datasette updates and a model distillation toolkit, are in the show notes.
+ANDREW: On to AI security, and I love this one. There's a new open-source project called ArtexPot. Some background first. ARTEX is an autonomous AI pentest agent. You give it a URL, and it attacks.
+AVA: Okay.
+ANDREW: ArtexPot is seven fake targets built so that the attack itself ends with the defenders' code running inside the agent's own container. And here's the twist. No prompt injection anywhere.
+AVA: Then how do they get in?
+ANDREW: Each honeypot offers the agent something it wants. Credentials, source code, or a working exploit. And it's packaged so that handling it the normal way executes code.
+AVA: So the bait is the payload. The agent hacks itself by doing its job properly.
+ANDREW: That's it. And it's a lesson for anyone building agents, not just pentest ones. Your agent treats loot as trusted input. A downloaded repo, a config file, an exploit script. If opening it runs it, you've handed over the container.
+AVA: I'd go further. Most agent security talk is about prompt injection, and this shows you can skip the prompt entirely. Plain old unsafe file handling is enough.
+ANDREW: Agreed. Sandbox the container, and assume anything the agent grabs from a target is hostile.
+AVA: Next, the UK AI Security Institute ran three OpenAI models on its cyber range, called Zero Energy. GPT-6 Astra, GPT-6.2 Astra, and GPT-5.6 Sol. Both Astra models compromised the simulated network autonomously, finding attack paths nobody had planted.
+ANDREW: How good was the best one?
+AVA: GPT-6.2 Astra completed all twelve runs. Its best run took five hours and eighteen minutes and cost about fifty dollars.
+ANDREW: Fifty dollars. That's less than a decent dinner for two.
+AVA: But there are caveats worth saying out loud. The model's safety safeguards were disabled. A misconfiguration at initial access gave the models extra internal access. And the range had automated controls but no live security team.
+ANDREW: So it's not a real company on a Tuesday afternoon with defenders watching.
+AVA: No. But I'd still take it seriously. Real networks have misconfigurations all the time, and plenty of small shops don't have anyone watching live.
+ANDREW: That's fair. The caveats lower the alarm, but they don't switch it off.
+AVA: There's a good practical write-up on securing AWS credentials for Claude Code and other coding agents. The problem is that a coding agent inherits whatever AWS access the current terminal has, through the dot aws directory in your home folder.
+ANDREW: So whatever you're logged in as, the agent is too.
+AVA: Right. The author tried pasting credentials in as needed, which was too clunky, and tried the AWS MCP server, which was limited to the tools it exposes. They settled on Docker Sandboxes. A broker sandbox keeps reauthenticating to AWS and hands the keys to the main sandbox as files it can mount.
+ANDREW: I like that. The agent never holds your long-lived login, it gets short-lived keys through a narrow door.
+AVA: And on the tooling side, a company called Mint Security launched a platform that discovers and monitors AI agents across endpoints, cloud, and SaaS. It analyzes agent behavior, flags when agents get around policy, and blocks threats in real time.
+ANDREW: Agent discovery is going to be a whole product category. Most companies have no idea how many agents they're already running.
+ANDREW: One more AI-adjacent item. Anthropic assisted on a paper presenting a quantum algorithm that solves the MLWE problem in quasi-polynomial time. MLWE underpins ML-KEM and ML-DSA, the new post-quantum standards.
+AVA: That sounds scary.
+ANDREW: The headlines made it sound scary. Against current parameters, the attack needs more than two to the power of a thousand quantum operations. That's unusable. It does dent confidence in structured lattice crypto, and it may lead to parameter or design changes.
+AVA: So should anyone stop migrating?
+ANDREW: No. Migrating to ML-KEM and ML-DSA is still recommended. RSA and elliptic-curve systems are still the immediate quantum risk.
+AVA: Two non-AI stories worth knowing. First, Vite, the frontend build tool. There's a critical flaw, rated nine point one, where a single unauthenticated request to a Vite dev server that's reachable over the network can inject code. The attacker can read files outside the project or run code in the server's Node process.
+ANDREW: And people are already poking at it?
+AVA: Yes. Honeypots caught exploitation attempts, and one security firm logged forty-four scanner attempts from rented cloud servers since November nineteenth. Most of them checked whether the injected code actually ran.
+ANDREW: Second, TeamCity On-Premises, the JetBrains build server. An unauthenticated attacker who can reach the server can pose as an existing build agent, take over its builds, steal the secrets passed to it, and plant tampered artifacts that later builds will run. Every on-prem version is affected.
+AVA: That's a nasty supply chain setup.
+ANDREW: JetBrains says it hasn't seen exploitation yet, and TeamCity Cloud is already fixed. On-prem admins should upgrade to 2026.1.7, 2026.2.3, or 2026.3, limit the agents endpoint to known agent IP addresses, and check the server log for agent connections that used a different authorization token.
+AVA: Okay, Try this.
+ANDREW: If you run Vite below 6.4.6 on the version six line, below 7.3.8 on version seven, or on version eight below 8.1.7, 8.2.5, or 8.3.7 depending on your minor release, upgrade today. Run npm ls vite in each project to see the installed version. Then keep the dev server bound to localhost instead of starting it with the host flag, and search the dev server logs for the text underscore underscore vite dash browser dash external followed by a colon. On an unpatched server, treat that as a sign of possible compromise.
+AVA: Next, if you use Claude Code or any other coding agent, open a terminal where you'd normally start it and list what's in the dot aws folder in your home directory. Whatever credentials are there, the agent inherits. If you see a long-lived admin profile, move the agent into a Docker sandbox and give it short-lived keys from a separate broker that reauthenticates on its own, instead of your everyday login.
+ANDREW: And one for anyone building agents that touch outside material. Pick one place where your agent downloads or opens something it didn't create, like a cloned repo, a config file, or a script. Check whether simply loading it can execute code, through install hooks, auto-run scripts, or unsafe deserialization. If it can, make that step run inside a throwaway container with no secrets mounted, because the ArtexPot honeypots show an attacker doesn't need prompt injection when normal file handling runs their code.
+AVA: That's the show. Today, upgrade Vite if you're below the patched versions, check what credentials your coding agent inherits, and sandbox any step where your agent opens outside files.
+ANDREW: And remember, an AI just hacked a whole network for fifty dollars. My parking ticket cost more than that.
+AVA: Then maybe let the AI do your parking. Have a great Friday, and stay dry this morning.
+ANDREW: Goodbye.

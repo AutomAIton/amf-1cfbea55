@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-04",
+   "title": "Honeypots That Bite Back at Agents",
+   "summary": "Good morning, and happy Friday! It's December fourth, the last stretch of the work week, and we've got a full one for you. I'm Andrew. And I'm Ava. Grab your coffee, because there's a lot today. Voice models, a giant seed round, and some honeypots that hack the hackers. Weather first. Chicago has...",
+   "notes_html": "<p><b>Chicago:</b> high 13\u00b0C, low 8\u00b0C, rain.</p><h3>TLDR ai (2026-12-03)</h3><ul><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/\">Gemini 4 Live and Gemini 4 Live Translate</a></li><li><a href=\"https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/\">Jeff Dean's new startup Discovery Loop raises whopping $1.2B seed</a></li><li><a href=\"https://tldr.tech/community/intro\">Join 4,700 builders in TLDR Community (&amp;lt;1 minute)</a></li><li><a href=\"https://www.arcee.ai/tools/distillkit\">DistillKit</a></li><li><a href=\"https://labs.scale.com/blog/rsi-bench\">Introducing RSI Bench: Measuring Whether AI Agents Can Improve Themselves</a></li><li><a href=\"https://github.com/openai/mcpfs\">OpenAI's mcpfs</a></li><li><a href=\"https://openai.com/index/the-demand-for-frontier-intelligence/\">The demand for frontier intelligence</a></li><li><a href=\"https://quadrillion.ai/qualia\">Quadrillion's Qualia Runs Research Experiments in Parallel</a></li><li><a href=\"https://x.com/ycombinator/status/2128185788890591552\">The Case for Training and Owning Your Own AI Models (49 minute video)</a></li><li><a href=\"https://bair.berkeley.edu/blog/2026/12/02/fcs2/\">Delete the Paper, Beat the Authors: FrontierCS 2</a></li><li><a href=\"https://devin.ai/blog/devin-gets-a-gpu\">Devin Gets a GPU</a></li><li><a href=\"https://wccftech.com/deepseek-speeds-up-huaweis-ascend-950dt-by-2-75x-to-6800-tokens-sec-while-generating-40-of-nvidia-blackwells-hourly-revenue-with-only-17-of-its-flops/\">DeepSeek Speeds Up Huawei's Ascend 950DT By 2.75x To ~6,800 Tokens/Sec While Generating ~40% of NVIDIA Blackwell's Hourly Revenue With Only 17% Of Its FLOPS</a></li></ul><h3>TLDR infosec (2026-12-03)</h3><ul><li><a href=\"https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/\">Critical Security Issue Affecting TeamCity On-Premises (CVE-2026-136858): Update to 2026.1.7, 2026.2.3, or 2026.3 Now</a></li><li><a href=\"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html\">Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution</a></li><li><a href=\"https://www.dugganusa.com/post/vite-cve-2026-140097-dev-server-rce\">Vite CVE-2026-140097: One Request to an Exposed Dev Server Runs Code. VulnCheck's Canaries Saw It Exploited, Our Edge Caught 44 Tries. Upgrade to 6.4.6, 7.3.8 or 8.x, Then Take It Off the Network</a></li><li><a href=\"https://aws.amazon.com/blogs/security/beyond-dkim-key-rotation-understanding-email-replay-attacks/\">Beyond DKIM Key Rotation: Understanding Email Replay Attacks</a></li><li><a href=\"https://blog.checkpoint.com/security/a-fake-adobe-update-can-give-attackers-a-genuine-remote-connection\">A Fake Adobe Update Can Give Attackers a Genuine Remote Connection</a></li><li><a href=\"https://cloudonaut.io/secure-aws-credentials-for-claude-code-and-coding-agents/\">Secure AWS Credentials for Claude Code and Other Coding Agents</a></li><li><a href=\"https://www.mint.security/\">Mint Security (Product Launch)</a></li><li><a href=\"https://github.com/NebuSec/ArtexPot\">ArtexPot</a></li><li><a href=\"https://github.com/valeria-org/architectura\">Architectura</a></li><li><a href=\"https://blog.gitguardian.com/jamf-pro-credentials-leaked/\">Leaked Jamf Pro Credentials: 35 valid MDM credentials to 41,000 Macs, two with wipe rights</a></li><li><a href=\"https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/\">Forget the hyperbole. Here's what Anthropic's encryption paper really means.</a></li><li><a href=\"https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838\">OpenAI's latest models compromised a network simulation without human help or a built-in flaw</a></li><li><a href=\"https://cybernews.com/security/lifestance-data-leak-claims/\">Hackers claim to leak 2.1 million US mental health patients' data</a></li><li><a href=\"https://www.hackster.io/news/raspberry-pi-moves-to-a-daily-os-build-cycle-to-better-protect-its-users-from-attack-0d59e8a68741\">Raspberry Pi Moves to a Daily OS Build Cycle to Better Protect Its Users From Attack</a></li><li><a href=\"https://www.hipaajournal.com/proliance-surgeons-data-breach/\">Proliance Surgeons Discloses Cybersecurity Incident Affecting 1.69M Patients</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/\">Creating tables and data entry in Datasette (Datasette Advent Day 3)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/3/datasette-graphql/\">datasette-graphql 3.1a0</a></li><li><a href=\"https://openai.com/business/customer-stories/intuit\">Intuit and OpenAI build NightFalcon to secure complex workflows</a></li><li><a href=\"https://openai.com/index/how-we-measure-alignment\">How we measure alignment</a></li><li><a href=\"https://openai.com/business/customer-stories/pillsbury\">Pillsbury is rethinking access to its collective legal knowledge</a></li><li><a href=\"https://openai.com/business/customer-stories/momentic\">Momentic builds software tests that adapt as products change</a></li><li><a href=\"https://openai.com/index/bringing-dots-to-more-people-in-chatgpt\">Bringing dots to more people in ChatGPT</a></li><li><a href=\"https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/\">[AINews] Bots drive Cognition to $78B, Baseten at $30B \u2014 Bots are Hot!</a></li><li><a href=\"https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/\">Deep Dive on Grok Bot 1.0 \u2014 Lauren Tan &amp; Matt Palmer, SpaceXSI</a></li></ul>",
+   "file": "episodes/2026-12-04.mp3",
+   "bytes": 3161472,
+   "seconds": 790,
+   "published": "2026-12-04T05:04:03.473074-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning, and happy Friday! It's December fourth, the last stretch of the work week, and we've got a full one for you. I'm Andrew.",
+   "closing": "Goodbye.",
+   "picks": {
+    "opening": "Open like a morning radio duo: warm and brisk.",
+    "tone": "conversational, with gentle friendly disagreement between the hosts",
+    "dynamic": "The hosts trade stories, each one reacting briefly to the other's.",
+    "signoff": "End with a light joke and a sign-off."
+   }
+  },
+  {
    "date": "2026-12-03",
    "title": "Open Weights and Leaky Layers",
    "summary": "Good morning, and welcome to AI Morning. I'm Andrew. And I'm Ava. Andrew, it's Thursday, December third. How's the week treating you? Like a software estimate. It looked short on Monday and somehow it keeps getting longer. Well, the good news is the weekend hasn't slipped yet. Here's the weather in...",
@@ -249,34 +268,16 @@
     "dynamic": "Group the stories into two or three themes; one host introduces each theme, the other connects it.",
     "signoff": "End with a one-line recap of the single thing worth remembering today."
    }
-  },
-  {
-   "date": "2026-11-20",
-   "title": "Poisoned Packages and Backdoored Models",
-   "summary": "Microsoft's own agent framework shipped a credential stealer on PyPI this week, from the official account. That's a rough way to start a Friday. Good morning, and welcome to AI Morning. It's Friday, November twentieth. I'm Ava. And I'm Andrew. Good morning to you. We've got a big IPO, a new Gemini...",
-   "notes_html": "<p><b>Chicago:</b> high 19\u00b0C, low 4\u00b0C, overcast.</p><h3>TLDR ai (2026-11-19)</h3><ul><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/\">Gemini 4 Neon</a></li><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/\">Genie 4</a></li><li><a href=\"https://kernel.dev/blog/why-is-gemini-4-carbon-taking-so-long/\">Why is Gemini 4 Carbon taking so long?</a></li><li><a href=\"https://asubedi.com.np/blog/why-antigravity-eats-weekly-quota-fast/\">Why Antigravity Eats Weekly Quota Fast - and What I Measured</a></li><li><a href=\"https://www.edgee.ai/blog/posts/switching-llms-mid-conversation-is-a-ski-rental-problem\">Switching LLMs mid-conversation is a ski-rental problem</a></li><li><a href=\"https://openai.com/index/advancing-chip-design-with-our-models/\">Advancing chip design with OpenAI models</a></li><li><a href=\"https://danni763618.typeform.com/to/H1tYViME\">Become a founding member of TLDR's AI community (2 minute form)</a></li><li><a href=\"https://openai.com/index/research-acceleration-jagged-frontier/\">An update on the state of research acceleration at OpenAI</a></li><li><a href=\"https://www.perplexity.ai/hub/blog/context-api-extracts-full-context-from-any-web-page\">Context API extracts full context from any web page</a></li><li><a href=\"https://www.primeintellect.ai/blog/introducing-model-factory\">Introducing Model Factory</a></li><li><a href=\"https://thezvi.substack.com/p/quickly-theres-no-time\">Quickly, There's No Time</a></li><li><a href=\"https://www.hyperdimensional.co/p/the-silent-consensus\">The Silent Consensus</a></li><li><a href=\"https://openai.com/index/inside-the-codex-sandbox/\">Inside the Codex sandbox</a></li><li><a href=\"https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/\">How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models</a></li><li><a href=\"https://resolve.ai/news/introduces-SRE-1-model-and-primary-on-call\">ResolveAI Introduces SRE-1, the Most Accurate Model for Production at Every Budget</a></li><li><a href=\"https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth\">Anthropic's compute spending is increasing by 4x per year, outpacing OpenAI's 3x</a></li><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/\">Introducing Stitch Loop: A new way to build and evolve products</a></li></ul><h3>TLDR infosec (2026-11-19)</h3><ul><li><a href=\"https://opensourcemalware.com/blog/agent-framework-pypi-compromised\">Official Microsoft agent-framework PyPI Package Compromised</a></li><li><a href=\"https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities\">Unauthenticated Remote Code Execution in NGINX</a></li><li><a href=\"https://arstechnica.com/security/2026/11/malicious-code-delivered-through-optimizely-hits-visitors-to-hundreds-of-sites/\">Hundreds of Websites Deliver Potent Malware Cocktail to Unsuspecting Visitors</a></li><li><a href=\"https://pgaleone.eu/ai/2026/11/14/backdooring-llms-and-trust/\">Backdooring LLMs - Do You Trust Your AI Provider?</a></li><li><a href=\"https://phrack.org/issues/73/abusing-the-windows-smart-card-minidriver-architecture_md\">Abusing the Windows Smart Card Minidriver Architecture</a></li><li><a href=\"https://github.com/Arcanum-Sec/SpikeStrip\">SpikeStrip</a></li><li><a href=\"https://github.com/crypt0p3g/pass-the-device\">Pass-the-Device</a></li><li><a href=\"https://daylight.ai/\">Daylight (Product Launch)</a></li><li><a href=\"https://www.chainguard.dev/unchained/chainguard-is-now-self-serve-and-free-to-start\">Chainguard Is Now Self-Serve and Free to Start</a></li><li><a href=\"https://escape.tech/blog/escape-research-found-a-scope-bypass-that-made-gitea-s-restricted-tokens-full-admins-it-s-now-cve-2026-117635/\">Escape Research Found a Scope Bypass that Made Gitea's Restricted Tokens Full Admins</a></li><li><a href=\"https://thehackernews.com/2026/11/hackers-exploiting-critical-puppet-rce.html\">Hackers Exploiting Critical Puppet RCE Flaw Affecting Enterprise Management Servers</a></li><li><a href=\"https://aws.amazon.com/about-aws/whats-new/2026/11/security-hub-gcp/\">AWS Security Hub Extends Unified Security Management to Google Cloud Platform</a></li><li><a href=\"https://owasp.org/news/owasp-top-10-neocloud\">OWASP Top 10 Neocloud &amp; AI Data Center Security Risks: Securing the Layer AI Runs On</a></li><li><a href=\"https://cyberscoop.com/cisa-100-critical-infrastructure-companies-fed-talks/\">How CISA is Prioritizing Companies for Talks About Security Improvements</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/\">Token fraud is here and it\u2019s BAD (YouTube)</a></li><li><a href=\"https://simonwillison.net/2026/Nov/19/postgresql-19/\">PostgreSQL 19 Released</a></li><li><a href=\"https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast\">How OpenAI\u2019s Performance Factory keeps ChatGPT fast</a></li><li><a href=\"https://openai.com/business/learn/deploying-daybreak-red\">Deploying Daybreak Red</a></li><li><a href=\"https://openai.com/business/learn/pr-scans-demo\">See PR scans in action</a></li><li><a href=\"https://openai.com/business/learn/codex-security-plugin-demo\">Explore the Codex Security Plugin</a></li><li><a href=\"https://openai.com/business/learn/daybreak-blue-onboarding-demo\">Get started with Daybreak Blue</a></li><li><a href=\"https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/\">[AINews] Anthropic successfully completes largest IPO in history, valued at $1.5T</a></li><li><a href=\"https://latent.space/p/linear-scaling/\">Scaling Linear\u2019s GTM to $100M ARR \u2014 Cristina Cordova, COO</a></li></ul>",
-   "file": "episodes/2026-11-20.mp3",
-   "bytes": 4592160,
-   "seconds": 765,
-   "published": "2026-11-20T06:00:19.582360-06:00",
-   "engine": "edge-tts",
-   "opening": "Microsoft's own agent framework shipped a credential stealer on PyPI this week, from the official account.",
-   "closing": "Enjoy the sunshine this afternoon. See you Monday.",
-   "picks": {
-    "opening": "Open by teasing the most interesting story in one line, then say good morning properly.",
-    "tone": "calm and focused",
-    "dynamic": "Andrew leads the news and Ava asks the questions a smart listener would ask.",
-    "signoff": "End with a one-line recap of the single thing worth remembering today."
-   }
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-02",
-  "infosec": "2026-12-02"
+  "ai": "2026-12-03",
+  "infosec": "2026-12-03"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
   "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
+  "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
   "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
   "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
   "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
@@ -290,6 +291,7 @@
   "https://latent.space/p/bfl/",
   "https://latent.space/p/canva/",
   "https://latent.space/p/cloudflare/",
+  "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
   "https://latent.space/p/formal-verification/",
   "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
   "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
@@ -304,8 +306,11 @@
   "https://openai.com/business/customer-stories/holiday-extras-dots",
   "https://openai.com/business/customer-stories/ifood",
   "https://openai.com/business/customer-stories/intentful-dots",
+  "https://openai.com/business/customer-stories/intuit",
   "https://openai.com/business/customer-stories/leave-a-nest",
+  "https://openai.com/business/customer-stories/momentic",
   "https://openai.com/business/customer-stories/netomi-2026",
+  "https://openai.com/business/customer-stories/pillsbury",
   "https://openai.com/business/customer-stories/revolut",
   "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
   "https://openai.com/business/customer-stories/smart-biz-it-dots",
@@ -318,11 +323,13 @@
   "https://openai.com/index/advancing-chip-design-with-our-models",
   "https://openai.com/index/advancing-computer-use-for-healthcare-teams",
   "https://openai.com/index/astra-law-6-2",
+  "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
   "https://openai.com/index/combatting-adversarial-distillation",
   "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
   "https://openai.com/index/expanding-our-salesforce-partnership",
   "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
   "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+  "https://openai.com/index/how-we-measure-alignment",
   "https://openai.com/index/inside-the-codex-sandbox",
   "https://openai.com/index/introducing-chatgpt-for-sales",
   "https://openai.com/index/introducing-gpt-6-2-astra-sol",
@@ -355,6 +362,8 @@
   "https://simonwillison.net/2026/Dec/1/ty/",
   "https://simonwillison.net/2026/Dec/2/datasette-charts/",
   "https://simonwillison.net/2026/Dec/2/datasette/",
+  "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
+  "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
   "https://simonwillison.net/2026/Dec/3/matthew-prince/",
   "https://simonwillison.net/2026/Nov/14/datasette-llm/",
   "https://simonwillison.net/2026/Nov/14/datasette-vega/",
