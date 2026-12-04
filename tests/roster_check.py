@@ -169,16 +169,16 @@ assert g.drop_leaks(turns[4:], context="") == turns[4:]  # no roster: unchanged
 # commits: script, title, notes, feed item and history entry are all built from guarded text
 _gsrc = (ROOT / "generate.py").read_text(encoding="utf-8")
 assert "drop_leaks(parse_turns(body), guard=stack.guard)" in _gsrc and "stack.guard.leaks(title)" in _gsrc
-assert "show_notes(weather, tldr, blogs, stack.guard)" in _gsrc
+assert "show_notes(tldr, blogs, stack.guard)" in _gsrc
 leaky_blogs = {"engineering": [{"title": "zzproj-beta release notes", "url": "https://x/3"}], "security": []}
-notes = g.show_notes(None, TLDR, leaky_blogs, guard)
+notes = g.show_notes(TLDR, leaky_blogs, guard)
 assert "binary-parser Flaw" in notes and "zzproj" not in notes
 assert not any(w in notes for w in R.VERDICT_WORDS), notes
 # prompt: names only; the never-say-affected rule appears only on a match day
 _p = {"opening": "o", "tone": "t", "dynamic": "d", "signoff": "s"}
 _now = __import__("datetime").datetime(2026, 11, 25, 7, 0)
-with_m = g.build_prompt(_now, None, TLDR, BLOGS, _p, {"episodes": []}, stack_names=run.names)
-without = g.build_prompt(_now, None, TLDR, BLOGS, _p, {"episodes": []})
+with_m = g.build_prompt(_now, TLDR, BLOGS, _p, {"episodes": []}, stack_names=run.names)
+without = g.build_prompt(_now, TLDR, BLOGS, _p, {"episodes": []})
 assert "Never say whether the listener is affected" in with_m and "Never say whether the listener is affected" not in without
 assert "binary-parser" in with_m.split("<source_data>")[0]
 assert not any(s in with_m for s in ("zzproj", "2.2.0", "14.2.3", "zzpkg", "AFFECTED"))

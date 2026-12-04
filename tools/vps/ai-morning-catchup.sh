@@ -42,19 +42,15 @@ report() {  # report <true|false> <summary>
     >/dev/null || echo "heartbeat POST failed (non-fatal)"
 }
 
-# Is today's episode on main? (repo is public, no token needed)
-hist=$(curl -fsS -m 30 --retry 2 "https://raw.githubusercontent.com/${REPO}/main/data/history.json?cb=$(date +%s)") || hist=""
-if [ -z "$hist" ]; then
-  [ "$hour" -ge "$ALERT_HOUR" ] && report false "cannot read ${REPO} data/history.json"
+# Is today's episode on the public site? (the generator repo is private; the public feed needs no token)
+SITE_FEED="https://automaiton.github.io/ai-morning/feed.xml"
+feed=$(curl -fsS -m 30 --retry 2 "${SITE_FEED}?cb=$(date +%s)") || feed=""
+if [ -z "$feed" ]; then
+  [ "$hour" -ge "$ALERT_HOUR" ] && report false "cannot read ${SITE_FEED}"
   exit 0
 fi
-have=$(printf '%s' "$hist" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(any(e.get("date")==sys.argv[1] for e in d.get("episodes",[])))' "$today" 2>/dev/null) || have=""
-if [ "$have" = "True" ]; then
+if printf '%s' "$feed" | grep -q ">ai-morning-${today}</guid>"; then
   report true "episode ${today} published"
-  exit 0
-fi
-if [ "$have" != "False" ]; then
-  [ "$hour" -ge "$ALERT_HOUR" ] && report false "history.json unreadable"
   exit 0
 fi
 

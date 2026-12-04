@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 
 feedback/voice-samples/
+.superpowers/
+.gstack/
