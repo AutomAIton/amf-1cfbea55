@@ -58,7 +58,7 @@ Read this FIRST in every feedback session. Settled items are not re-asked. Items
 | 2026-12-03 | 11-27 to 12-03 all good: length right (two just under 10 min were fine), all stories interesting, nothing wrong, no source changes | SYSTEM_PROMPT, TARGET_MINUTES, FEEDS (unchanged) |
 
 ## Verify next session (trials)
-- OPEN (operator, 2026-12-03): "ready to make the podcast available for public". Queued as a planning job; the feed stays as is until the operator approves a plan.
+- OPEN (operator, 2026-12-03): "ready to make the podcast available for public". Plan approved 2026-12-04 (kept outside this repo): landing page + directory listings, one show with the weather dropped and Try this unchanged, a new clean public site repo with this repo going private. Phase A build queued (`C:\AI\handoffs\queue\2026-12-05-0900-ai-morning-public-phase-a.md`); the feed stays blocked until Gate A passes.
 - OPEN: TLDR issues seem to publish after 06:00 CT (11-19). Operator approved no start-time change; revisit only if security/news stay thin.
 - FUTURE IDEA (operator, 2026-11-18): another TTS service if voices stay stiff (Google Chirp verified good 2026-11-23).
 - Note: the gitleaks pre-commit hook lives in this repo's .git/hooks (untracked; reinstall on a fresh clone).
