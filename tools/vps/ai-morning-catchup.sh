@@ -42,6 +42,13 @@ report() {  # report <true|false> <summary>
     >/dev/null || echo "heartbeat POST failed (non-fatal)"
 }
 
+# The public feed starts on PUBLIC_FROM (2026-12-05); before that it has no episodes, which is not a failure.
+PUBLIC_FROM="2026-12-05"
+if [[ "$today" < "$PUBLIC_FROM" ]]; then
+  report true "before the public launch (${PUBLIC_FROM})"
+  exit 0
+fi
+
 # Is today's episode on the public site? (the generator repo is private; the public feed needs no token)
 SITE_FEED="https://automaiton.github.io/ai-morning/feed.xml"
 feed=$(curl -fsS -m 30 --retry 2 "${SITE_FEED}?cb=$(date +%s)") || feed=""
