@@ -56,6 +56,11 @@ Read this FIRST in every feedback session. Settled items are not re-asked. Items
 | 2026-11-26 | Dependency roster built: exact installed packages per private project (secret `LISTENER_ROSTER`, refreshed by the AIOS morning run) matched daily against the stories; per-project verdicts go privately by Telegram; the episode stays generic ("if you run X below Y") and never says whether the listener is affected | `roster.py`, `tools/roster/`, `stack_news_rule`, `tests/roster_check.py` |
 | 2026-12-03 | Stack check trial verified: checks arrived, verdicts right, no Try this hinted where anything is installed | `roster.py` (unchanged) |
 | 2026-12-03 | 11-27 to 12-03 all good: length right (two just under 10 min were fine), all stories interesting, nothing wrong, no source changes | SYSTEM_PROMPT, TARGET_MINUTES, FEEDS (unchanged) |
+| 2026-12-04 | Going public: one show, weather segment dropped, Try this steering kept; addressed to listeners in general, no city | SYSTEM_PROMPT, `tests/public_check.py` |
+| 2026-12-04 | AI disclosure: spoken near the top and in the show and episode notes (Apple guideline 1.11); never claims human review | `SPOKEN_DISCLOSURE`, `TEXT_DISCLOSURE`, `ensure_disclosure` |
+| 2026-12-04 | Voices: Google Chirp only; the free unofficial fallback voices are removed (no right to publish). Replaces the 11-18 and 11-22 fallback decisions | `voice_all`, `MAX_DROPPED_TURNS` |
+| 2026-12-04 | Keep 30 episodes (about a month of shared links); contact and corrections address `aimorning.podcast@proton.me` (public, in the feed) | `KEEP_EPISODES`, `CONTACT_EMAIL` |
+| 2026-12-04 | New public site repo `AutomAIton/ai-morning` with a landing page; this repo becomes the private generator after a 7-day feed move | `landing.py`, `daily.yml` mirror steps |
 
 ## Verify next session (trials)
 - OPEN (operator, 2026-12-03): "ready to make the podcast available for public". Plan approved 2026-12-04 (kept outside this repo): landing page + directory listings, one show with the weather dropped and Try this unchanged, a new clean public site repo with this repo going private. Phase A build queued (`C:\AI\handoffs\queue\2026-12-05-0900-ai-morning-public-phase-a.md`); the feed stays blocked until Gate A passes.

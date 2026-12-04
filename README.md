@@ -1,27 +1,41 @@
 # AI Morning
 
-A private daily two-host podcast on AI. Every morning GitHub Actions:
+A public daily two-host podcast on AI, written by AI (Claude) and read by synthetic voices (Google Cloud TTS).
+This repo is the **generator**. The public site (landing page, feed, audio) lives in
+[`AutomAIton/ai-morning`](https://github.com/AutomAIton/ai-morning), served by GitHub Pages at
+https://automaiton.github.io/ai-morning/.
 
-1. gathers the Chicago weather (Open-Meteo), TLDR AI and TLDR InfoSec, new posts from AI engineering
-   blogs (Simon Willison, OpenAI, Anthropic, Latent Space) and AI security blogs (Embrace The Red,
-   Simon Willison's prompt-injection tag);
-2. makes one Claude API call that writes a ~10-minute script for two hosts, Andrew and Ava;
-3. voices each line with Google Cloud Chirp 3 HD when GOOGLE_TTS_API_KEY is set, else Microsoft neural voices (edge-tts); a chain of neural voices then gTTS covers any line that fails;
-4. commits the MP3 and `docs/feed.xml`, which GitHub Pages serves to Apple Podcasts.
+Every morning GitHub Actions:
 
-Design modelled on a personal "TLDL" podcast pipeline; code written fresh.
+1. gathers TLDR AI and TLDR InfoSec, new posts from AI engineering blogs (Simon Willison, OpenAI, Anthropic,
+   Latent Space) and AI security blogs (Embrace The Red, Simon Willison's prompt-injection tag);
+2. makes one Claude API call that writes a ~11-minute script for two hosts, Andrew and Ava, with a spoken
+   AI disclosure near the top;
+3. voices each line with Google Cloud Chirp 3 HD (no fallback voices: a turn Google cannot voice is dropped,
+   and more than two failed turns fail the run);
+4. writes `docs/feed.xml`, `docs/index.html` (landing page) and the MP3 into `docs/`, commits them here, then
+   mirrors `docs/` into the public site repo.
 
 ## Settings
 
-Secrets: `ANTHROPIC_API_KEY`. Variables: `BASE_URL` (the Pages URL, no trailing slash) and, optionally,
-`LISTENER_NAME`, `CLAUDE_MODEL` (default `claude-opus-5-5`), `TARGET_MINUTES` (11 real minutes; hard stop `MAX_MINUTES` 15 in generate.py), `TLDR_TOPICS` (`ai,infosec`).
+Secrets: `ANTHROPIC_API_KEY`, `GOOGLE_TTS_API_KEY`, `SITE_DEPLOY_KEY` (write deploy key of the site repo),
+plus the private `LISTENER_CONTEXT`, `LISTENER_STACK`, `LISTENER_ROSTER` and the Telegram pair.
+
+Variables:
+- `BASE_URL`: the public site URL, no trailing slash.
+- `PUBLIC_FROM`: the date of the first public episode (YYYY-MM-DD). Required; older, personalised episodes never
+  reach the feed or page.
+- `NEW_FEED_URL`: set only while moving subscribers from an old feed address.
+- `APPLE_URL`, `SPOTIFY_URL`: directory links shown on the page once listed.
+- Optional: `CONTACT_EMAIL` (default the show's address), `CLAUDE_MODEL`, `TARGET_MINUTES`, `TLDR_TOPICS`.
+
 Feeds are the `FEEDS` list at the top of `generate.py`.
 
 ## Listener feedback
 
-`feedback/` holds the loop: `SESSION.md` (the interview procedure, which queues the next session),
-`LOG.md` (settled decisions, read first), one `<date>-session.md` per interview. `python tests/selfcheck.py`
-checks that the settled decisions are still in `generate.py`.
+`feedback/` holds the loop: `SESSION.md` (the interview procedure, which queues the next session), `LOG.md`
+(settled decisions, read first), one `<date>-session.md` per interview. `python tests/selfcheck.py` checks that
+the settled decisions are still in the code.
 
 ## Run by hand
 
@@ -35,10 +49,13 @@ Actions > Daily episode > Run workflow (tick "Rebuild") rebuilds today's episode
 
 ## Notes
 
-- The repo is public, so the feed and audio are public to anyone with the URL. Only public news goes in.
-  The feed is marked `itunes:block` so it stays out of podcast directories.
-- Scraped text is passed to Claude as untrusted data inside `<source_data>`; the model has no tools.
-- If Claude declines (a security story can trip a safety filter) the request falls back to another
-  model; if that also declines, the episode is rebuilt without the security segment.
-- Only the last 14 episodes are kept.
-- A failed run emails the repo owner (GitHub's default). No episode in the feed by 7:30 AM = check Actions.
+- The site is public and the feed is `itunes:block` until the directory listings are approved.
+- The episode stays generic about the listener: private context, stack and roster only steer the Try this
+  segment, and `drop_leaks` / the roster guard drop any turn that would reveal them.
+- Scraped text is passed to Claude as untrusted data inside `<source_data>`; the model has no tools. Show-note
+  links are kept only when they are http(s).
+- If Claude declines (a security story can trip a safety filter) the request falls back to another model; if
+  that also declines, the episode is rebuilt without the security segment.
+- The last 30 episodes are kept.
+- A failed run emails the repo owner. The VPS watchdog (`tools/vps/ai-morning-catchup.sh`) starts a missed
+  build and alerts at 09:00 Central if the public feed has no episode for today.
