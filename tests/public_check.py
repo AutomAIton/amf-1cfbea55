@@ -159,15 +159,65 @@ with tempfile.TemporaryDirectory() as _d, tempfile.TemporaryDirectory() as _out:
     g.build_feed(_h); g.build_index(_h)
     _o = Path(_out); (_o / ".git").mkdir(); (_o / ".git" / "HEAD").write_text("x", encoding="utf-8")
     (_o / "stale.html").write_text("x", encoding="utf-8")
-    g.stage_site(_o)
+    g.stage_site(_o, history=_h)
     _got = sorted(str(p.relative_to(_o)).replace("\\", "/") for p in _o.rglob("*") if p.is_file())
     assert _got == [".git/HEAD", ".nojekyll", "cover.png", "episodes/2026-12-05.mp3", "feed.xml", "feed.xsl",
                     "index.html"], _got
     g.PUBLIC_FROM = ""
     try:
-        g.stage_site(_o); raise AssertionError("stage_site must refuse without PUBLIC_FROM")
+        g.stage_site(_o, history=_h); raise AssertionError("stage_site must refuse without PUBLIC_FROM")
     except SystemExit:
         pass
 g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL = _saved
 assert "python generate.py --stage-site site" in _wf_now if (_wf_now := (Path(g.__file__).parent / ".github/workflows/daily.yml").read_text(encoding="utf-8")) else False
 assert "rsync" not in _wf_now
+
+# Final review fixes
+# C1: stage_site rebuilds feed + page from history itself, so a stale old-style docs/feed.xml never ships
+_saved = (g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL)
+with tempfile.TemporaryDirectory() as _d, tempfile.TemporaryDirectory() as _out:
+    g.DOCS = Path(_d); g.EPISODES = g.DOCS / "episodes"; g.EPISODES.mkdir()
+    g.BASE_URL = "https://x.test/ai-morning"; g.PUBLIC_FROM = "2026-12-05"
+    (g.DOCS / "feed.xml").write_text("<rss><channel><description>Chicago weather</description><item><enclosure "
+                                     'url="https://x.test/ai-morning/episodes/2026-12-04.mp3"/></item></channel></rss>',
+                                     encoding="utf-8")
+    (g.EPISODES / "2026-12-04.mp3").write_bytes(b"x")
+    _old = {"episodes": [{"date": "2026-12-04", "title": "Old", "summary": "Chicago", "notes_html": "<p>Chicago</p>",
+                          "file": "episodes/2026-12-04.mp3", "bytes": 1, "seconds": 600,
+                          "published": "2026-12-04T07:00:00-06:00"}]}
+    g.stage_site(Path(_out), history=_old)
+    _staged = sorted(p.name for p in Path(_out).rglob("*") if p.is_file())
+    assert "2026-12-04.mp3" not in _staged, _staged
+    assert "Chicago" not in (Path(_out) / "feed.xml").read_text(encoding="utf-8")
+    assert "Chicago" not in (Path(_out) / "index.html").read_text(encoding="utf-8")
+g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL = _saved
+# I1: settings are checked before the paid Claude call
+_saved = (g.PUBLIC_FROM, g.BASE_URL, g.GOOGLE_TTS_KEY)
+g.PUBLIC_FROM, g.BASE_URL, g.GOOGLE_TTS_KEY = "2026-12-05", "https://x.test", "k"
+assert g.preflight() is None
+for _attr, _val in (("PUBLIC_FROM", ""), ("BASE_URL", ""), ("GOOGLE_TTS_KEY", "")):
+    _keep = getattr(g, _attr); setattr(g, _attr, _val)
+    assert g.preflight(), _attr
+    setattr(g, _attr, _keep)
+g.PUBLIC_FROM, g.BASE_URL, g.GOOGLE_TTS_KEY = _saved
+_main = open(g.__file__, encoding="utf-8").read()
+assert _main.index("preflight()", _main.index("def main(")) < _main.index("write_script(build_prompt", _main.index("def main("))
+# I2: a failed disclosure turn is never dropped silently
+with tempfile.TemporaryDirectory() as _d:
+    _t = [("ANDREW", "Hi."), ("AVA", g.SPOKEN_DISCLOSURE), ("ANDREW", "News.")]
+    try:
+        g.voice_all(_t, Path(_d), one=_fake({g.SPOKEN_DISCLOSURE}))
+        raise AssertionError("disclosure turn failure must fail the run")
+    except RuntimeError as exc:
+        assert "disclosure" in str(exc)
+# I3: the mirror publishes what the private repo has on origin/main, not an unpushed local commit
+_wf2 = (Path(g.__file__).parent / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+assert "git checkout origin/main -- docs data" in _wf2
+# Openings from before the public show (they can name the city) are not fed back to the model
+_saved_pf = g.PUBLIC_FROM; g.PUBLIC_FROM = "2026-12-05"
+_hist = {"episodes": [{"date": "2026-12-04", "opening": "A little after seven in Chicago", "closing": "Bye Chicago"},
+                      {"date": "2026-12-05", "opening": "Morning all", "closing": "Bye"}]}
+_pr = g.build_prompt(g.datetime(2026, 12, 6, tzinfo=g.TZ), {}, {"engineering": [], "security": []},
+                     {"opening": "o", "tone": "t", "dynamic": "d", "signoff": "s"}, _hist)
+assert "Chicago" not in _pr and "Morning all" in _pr
+g.PUBLIC_FROM = _saved_pf

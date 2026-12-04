@@ -381,7 +381,8 @@ def stack_news_rule(names):
 
 
 def build_prompt(now, tldr, blogs, picks, history, drop_security=False, stack_names=()):
-    recent = history.get("episodes", [])[:7]
+    # Only public-era episodes: older openings can name the listener's city.
+    recent = [e for e in history.get("episodes", []) if e.get("date", "") >= PUBLIC_FROM][:7]
     security = {"tldr_infosec": {k: v for k, v in tldr.items() if k == "infosec"}, "blogs": blogs["security"]}
     news = {"tldr": {k: v for k, v in tldr.items() if k != "infosec"}, "blogs": blogs["engineering"]}
     sections = [
@@ -525,6 +526,8 @@ def voice_all(turns, folder, one=None):
         try:
             one(who, said, p)
         except Exception as exc:  # noqa: BLE001
+            if "written by ai" in said.lower():
+                raise RuntimeError("the spoken AI disclosure could not be voiced") from exc
             dropped += 1
             log(f"turn {i} ({who.title()}) not voiced: {type(exc).__name__}")
             if dropped > MAX_DROPPED_TURNS:
@@ -677,12 +680,14 @@ def rebuild_site(history):
     build_index(history)
 
 
-def stage_site(dest):
+def stage_site(dest, history=None):
     """Make dest (a checkout of the public site repo) hold exactly the public files: SITE_FILES plus the audio of
     the public episodes. Everything else in dest except .git is removed. Refuses without a valid PUBLIC_FROM."""
     import shutil
     if not public_episodes({"episodes": [{"date": "9999-12-31"}]}):
         sys.exit("PUBLIC_FROM is not set; refusing to publish the site.")
+    # Rebuild the feed and page from history first, so a stale docs/ written by older code never ships.
+    rebuild_site(history if history is not None else load_history())
     # The audio to publish is exactly what our own feed lists (the feed already applies PUBLIC_FROM).
     from defusedxml.ElementTree import parse as safe_parse
     feed = safe_parse(DOCS / "feed.xml").getroot()
@@ -718,6 +723,17 @@ def prune(history):
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
+def preflight():
+    """Settings a publishing run needs, checked before any paid API call. Returns an error message or None."""
+    if not BASE_URL:
+        return "BASE_URL is not set."
+    if not public_episodes({"episodes": [{"date": "9999-12-31"}]}):
+        return "PUBLIC_FROM must be set to the first public episode date (YYYY-MM-DD)."
+    if not GOOGLE_TTS_KEY:
+        return "GOOGLE_TTS_API_KEY is not set."
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="build even if today's episode exists")
@@ -749,6 +765,8 @@ def main():
             log("Too early in Central time (daylight-saving double cron). Skipping.")
             return
 
+    if not (args.sources_only or args.no_audio) and (problem := preflight()):
+        sys.exit(problem)
     tldr = fetch_tldr(now, history)
     blogs, status = fetch_blogs(now, history)
     log("Sources: " + json.dumps({**{k: v.get("status") for k, v in tldr.items()}, **status}))
@@ -786,10 +804,6 @@ def main():
     if args.no_audio:
         print(script_text)
         return  # no Telegram on a script-only test run
-    if not BASE_URL:
-        sys.exit("BASE_URL is not set.")
-    if not public_episodes({"episodes": [{"date": "9999-12-31"}]}):
-        sys.exit("PUBLIC_FROM must be set to the first public episode date (YYYY-MM-DD).")
 
     EPISODES.mkdir(parents=True, exist_ok=True)
     mp3 = EPISODES / f"{today}.mp3"

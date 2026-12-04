@@ -93,11 +93,14 @@ jobs:
 
       # The public site lives in its own repo (this one is private). Mirror on every run, even when no
       # episode was built or the build failed, so a failed mirror heals on the next hourly attempt.
-      # Only committed files are mirrored: anything a failed build left in docs/ is discarded first.
+      # Only what the private repo really has on origin/main is mirrored: an unpushed local commit or anything a
+      # failed build left in docs/ is discarded first. --stage-site then rebuilds the feed and page from that
+      # history and copies an allowlist.
       - name: Mirror site
         if: always()
         run: |
-          git checkout -- docs
+          git fetch --quiet origin main
+          git checkout origin/main -- docs data
           git ls-files --others --exclude-standard docs | xargs -r rm -f
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
