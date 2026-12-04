@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+import landing
 import roster as R
 
 
@@ -74,7 +75,9 @@ KEEP_EPISODES = int(env("KEEP_EPISODES", "30"))  # about a month of shared links
 # First episode of the public show (YYYY-MM-DD). Older episodes were personalised (city weather), so they never
 # appear in the feed or the page, and their audio files are deleted. Empty = every kept episode.
 PUBLIC_FROM = env("PUBLIC_FROM", "")
-NEW_FEED_URL = env("NEW_FEED_URL", "")  # set only while moving subscribers from the old feed address
+NEW_FEED_URL = env("NEW_FEED_URL", "")
+APPLE_URL = env("APPLE_URL", "")  # directory links for the landing page, set once listed (Phase B)
+SPOTIFY_URL = env("SPOTIFY_URL", "")  # set only while moving subscribers from the old feed address
 BASE_URL = env("BASE_URL", "").rstrip("/")
 FEED_LOOKBACK_HOURS = int(env("FEED_LOOKBACK_HOURS", "72"))
 PER_FEED_MAX = int(env("PER_FEED_MAX", "5"))
@@ -587,7 +590,8 @@ def show_notes(tldr, blogs, guard=R.NO_GUARD):
     out = []
 
     def block(heading, items):
-        items = [i for i in items if not guard.leaks(i["title"]) and not guard.leaks(i["url"])]
+        items = [i for i in items if not guard.leaks(i["title"]) and not guard.leaks(i["url"])
+                 and re.match(r"https?://", i["url"] or "", re.I)]  # scraped links: web URLs only (no javascript:)
         if items:
             out.append(f"<h3>{esc(heading)}</h3><ul>")
             out.extend(f'<li><a href="{esc(i["url"])}">{esc(i["title"])}</a></li>' for i in items)
@@ -603,6 +607,8 @@ def show_notes(tldr, blogs, guard=R.NO_GUARD):
 
 def public_episodes(history):
     """Episodes on the public feed and page: newest first, on or after PUBLIC_FROM, at most KEEP_EPISODES."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", PUBLIC_FROM or ""):
+        return []  # fail closed: without a valid cut-over date nothing personalised can slip onto the public feed
     eps = sorted(history["episodes"], key=lambda e: e["date"], reverse=True)
     return [e for e in eps if e["date"] >= PUBLIC_FROM][:KEEP_EPISODES]
 
@@ -653,6 +659,12 @@ def build_feed(history):
     (DOCS / "feed.xml").write_text("<?xml version='1.0' encoding='utf-8'?>\n"
                                    '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n' + body + "\n",
                                    encoding="utf-8")
+
+
+def build_index(history):
+    show = {"title": SHOW_TITLE, "description": SHOW_DESCRIPTION, "disclosure": TEXT_DISCLOSURE,
+            "email": CONTACT_EMAIL, "apple_url": APPLE_URL, "spotify_url": SPOTIFY_URL}
+    landing.write_index(DOCS / "index.html", landing.render_index(public_episodes(history), BASE_URL, show))
 
 
 def prune(history):
@@ -725,6 +737,8 @@ def main():
         return  # no Telegram on a script-only test run
     if not BASE_URL:
         sys.exit("BASE_URL is not set.")
+    if not public_episodes({"episodes": [{"date": "9999-12-31"}]}):
+        sys.exit("PUBLIC_FROM must be set to the first public episode date (YYYY-MM-DD).")
 
     EPISODES.mkdir(parents=True, exist_ok=True)
     mp3 = EPISODES / f"{today}.mp3"
@@ -750,7 +764,8 @@ def main():
     prune(history)
     save_history(history)
     build_feed(history)
-    log("Feed updated.")
+    build_index(history)
+    log("Feed and page updated.")
     R.send_telegram(stack.message)  # private verdicts; after publishing so a failed run doesn't send twice
 
 

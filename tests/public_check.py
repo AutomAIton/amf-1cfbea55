@@ -82,3 +82,34 @@ with tempfile.TemporaryDirectory() as _d:
     assert "<itunes:new-feed-url>https://x.test/ai-morning/feed.xml</itunes:new-feed-url>" in (g.DOCS / "feed.xml").read_text(encoding="utf-8")
 g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.NEW_FEED_URL, g.BASE_URL = _saved
 assert (Path(g.__file__).parent / "docs" / "feed.xsl").exists() and (Path(g.__file__).parent / "docs" / ".nojekyll").exists()
+
+# Task 4: landing page (landing.py)
+import landing  # noqa: E402
+_show = {"title": "AI Morning", "description": "Desc", "disclosure": g.TEXT_DISCLOSURE,
+         "email": "aimorning.podcast@proton.me", "apple_url": "", "spotify_url": ""}
+_ep = {"date": "2026-12-05", "title": '<b>A & "B"</b>', "notes_html": "<p>notes</p>", "file": "episodes/2026-12-05.mp3",
+       "seconds": 600}
+_html = landing.render_index([_ep], "https://x.test/ai-morning", _show)
+assert '&lt;b&gt;A &amp; &quot;B&quot;&lt;/b&gt;' in _html and '<b>A & "B"</b>' not in _html
+assert '<audio' in _html and 'src="https://x.test/ai-morning/episodes/2026-12-05.mp3"' in _html
+assert "https://x.test/ai-morning/feed.xml" in _html and g.TEXT_DISCLOSURE in _html
+for _app in ("pocketcasts.com", "AntennaPod", "Podcast Addict", "YouTube Music"):
+    assert _app in _html, _app
+assert "Apple Podcasts" not in _html and "Spotify" not in _html
+assert "Apple Podcasts" in landing.render_index([_ep], "https://x.test/ai-morning", {**_show, "apple_url": "https://podcasts.apple.com/x"})
+assert "Chicago" not in _html and "Episodes stay online for 30 days." in _html
+assert "mailto:aimorning.podcast@proton.me" in _html
+assert "First episode coming soon." in landing.render_index([], "https://x.test/ai-morning", _show)
+assert "landing.write_index(" in open(g.__file__, encoding="utf-8").read()
+
+# Security review 2026-12-04: fail closed on a missing/bad PUBLIC_FROM; only http(s) links in show notes
+_saved_pf = g.PUBLIC_FROM
+_hh = {"episodes": [{"date": "2026-12-06"}]}
+for _bad in ("", "soon", "2026-13-40x"):
+    g.PUBLIC_FROM = _bad
+    assert g.public_episodes(_hh) == [], _bad
+g.PUBLIC_FROM = _saved_pf
+_evil = {"engineering": [{"title": "x", "url": "javascript:alert(1)"}, {"title": "ok", "url": "https://a.test/p"}],
+         "security": [{"title": "d", "url": "data:text/html,hi"}]}
+_n = g.show_notes({}, _evil)
+assert "javascript:" not in _n and "data:" not in _n and 'href="https://a.test/p"' in _n, _n
