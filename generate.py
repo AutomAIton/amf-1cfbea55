@@ -667,6 +667,44 @@ def build_index(history):
     landing.write_index(DOCS / "index.html", landing.render_index(public_episodes(history), BASE_URL, show))
 
 
+SITE_FILES = ("index.html", "feed.xml", "feed.xsl", "cover.png", ".nojekyll")
+
+
+def rebuild_site(history):
+    """Rewrite the feed and page and drop non-public audio without making an episode (launch, or a settings change)."""
+    prune(history)
+    build_feed(history)
+    build_index(history)
+
+
+def stage_site(dest):
+    """Make dest (a checkout of the public site repo) hold exactly the public files: SITE_FILES plus the audio of
+    the public episodes. Everything else in dest except .git is removed. Refuses without a valid PUBLIC_FROM."""
+    import shutil
+    if not public_episodes({"episodes": [{"date": "9999-12-31"}]}):
+        sys.exit("PUBLIC_FROM is not set; refusing to publish the site.")
+    # The audio to publish is exactly what our own feed lists (the feed already applies PUBLIC_FROM).
+    from defusedxml.ElementTree import parse as safe_parse
+    feed = safe_parse(DOCS / "feed.xml").getroot()
+    audio = [enc.get("url", "")[len(BASE_URL) + 1:] for enc in feed.iter("enclosure")
+             if enc.get("url", "").startswith(BASE_URL + "/episodes/")]
+    dest = Path(dest)
+    keep = list(SITE_FILES) + audio
+    for old in sorted(dest.rglob("*"), reverse=True):
+        rel = old.relative_to(dest)
+        if rel.parts[0] == ".git":
+            continue
+        if old.is_file() and str(rel).replace("\\", "/") not in keep:
+            old.unlink()
+        elif old.is_dir() and not any(old.iterdir()):
+            old.rmdir()
+    for rel in keep:
+        src = DOCS / rel
+        if src.exists():
+            (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest / rel)
+
+
 def prune(history):
     """Keep KEEP_EPISODES in history; delete every audio file that is not on the public feed."""
     history["episodes"].sort(key=lambda e: e["date"], reverse=True)
@@ -685,7 +723,20 @@ def main():
     ap.add_argument("--force", action="store_true", help="build even if today's episode exists")
     ap.add_argument("--sources-only", action="store_true", help="print gathered data and stop (free)")
     ap.add_argument("--no-audio", action="store_true", help="write the script only, no audio or feed")
+    ap.add_argument("--rebuild-site", action="store_true", help="rewrite feed + page, drop non-public audio; no episode")
+    ap.add_argument("--stage-site", metavar="DIR", help="copy only the public files into DIR (the site repo checkout)")
     args = ap.parse_args()
+    if args.stage_site:
+        stage_site(args.stage_site)
+        return
+    if args.rebuild_site:
+        if not BASE_URL or not public_episodes({"episodes": [{"date": "9999-12-31"}]}):
+            sys.exit("BASE_URL and PUBLIC_FROM must be set.")
+        history = load_history()
+        rebuild_site(history)
+        save_history(history)
+        log("Site rebuilt.")
+        return
 
     now = datetime.now(TZ)
     today = f"{now:%Y-%m-%d}"

@@ -118,7 +118,7 @@ assert "javascript:" not in _n and "data:" not in _n and 'href="https://a.test/p
 _root = Path(g.__file__).parent
 _wf = (_root / ".github" / "workflows" / "daily.yml").read_text(encoding="utf-8")
 for _need in ("repository: AutomAIton/ai-morning", "ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}",
-              "rsync -a --delete --exclude .git docs/ site/", "PUBLIC_FROM: ${{ vars.PUBLIC_FROM }}",
+              "PUBLIC_FROM: ${{ vars.PUBLIC_FROM }}",
               "NEW_FEED_URL: ${{ vars.NEW_FEED_URL }}", "APPLE_URL: ${{ vars.APPLE_URL }}",
               "SPOTIFY_URL: ${{ vars.SPOTIFY_URL }}"):
     assert _need in _wf, _need
@@ -127,3 +127,47 @@ _mirror = _wf[_wf.index("- name: Mirror site"):]
 assert "if: always()" in _mirror.split("- name:", 2)[1]
 _cu = (_root / "tools" / "vps" / "ai-morning-catchup.sh").read_text(encoding="utf-8")
 assert "automaiton.github.io/ai-morning/feed.xml" in _cu and "raw.githubusercontent.com" not in _cu
+
+# Launch order: rebuild_site() cleans docs/ (feed, page, old audio) without making an episode
+_saved = (g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL)
+with tempfile.TemporaryDirectory() as _d:
+    g.DOCS = Path(_d); g.EPISODES = g.DOCS / "episodes"; g.EPISODES.mkdir()
+    g.BASE_URL = "https://x.test/ai-morning"; g.PUBLIC_FROM = "2026-12-05"
+    (g.EPISODES / "2026-12-04.mp3").write_bytes(b"x")
+    _h = {"episodes": [{"date": "2026-12-04", "title": "Old", "summary": "Chicago", "notes_html": "<p>Chicago</p>",
+                        "file": "episodes/2026-12-04.mp3", "bytes": 1, "seconds": 600,
+                        "published": "2026-12-04T07:00:00-06:00"}]}
+    g.rebuild_site(_h)
+    assert list(g.EPISODES.glob("*.mp3")) == []
+    assert "Chicago" not in (g.DOCS / "feed.xml").read_text(encoding="utf-8")
+    assert "First episode coming soon." in (g.DOCS / "index.html").read_text(encoding="utf-8")
+g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL = _saved
+assert "--rebuild-site" in open(g.__file__, encoding="utf-8").read()
+
+# Mirror allowlist: stage_site() copies only the public files and the MP3s the public feed lists
+_saved = (g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL)
+with tempfile.TemporaryDirectory() as _d, tempfile.TemporaryDirectory() as _out:
+    g.DOCS = Path(_d); g.EPISODES = g.DOCS / "episodes"; g.EPISODES.mkdir()
+    g.BASE_URL = "https://x.test/ai-morning"; g.PUBLIC_FROM = "2026-12-05"
+    for _name in ("feed.xsl", "cover.png", ".nojekyll", "secret-notes.txt"):
+        (g.DOCS / _name).write_text("x", encoding="utf-8")
+    for _day in ("2026-12-04", "2026-12-05"):
+        (g.EPISODES / f"{_day}.mp3").write_bytes(b"x")
+    _h = {"episodes": [{"date": "2026-12-05", "title": "New", "summary": "S", "notes_html": "<p>n</p>",
+                        "file": "episodes/2026-12-05.mp3", "bytes": 1, "seconds": 600,
+                        "published": "2026-12-05T07:00:00-06:00"}]}
+    g.build_feed(_h); g.build_index(_h)
+    _o = Path(_out); (_o / ".git").mkdir(); (_o / ".git" / "HEAD").write_text("x", encoding="utf-8")
+    (_o / "stale.html").write_text("x", encoding="utf-8")
+    g.stage_site(_o)
+    _got = sorted(str(p.relative_to(_o)).replace("\\", "/") for p in _o.rglob("*") if p.is_file())
+    assert _got == [".git/HEAD", ".nojekyll", "cover.png", "episodes/2026-12-05.mp3", "feed.xml", "feed.xsl",
+                    "index.html"], _got
+    g.PUBLIC_FROM = ""
+    try:
+        g.stage_site(_o); raise AssertionError("stage_site must refuse without PUBLIC_FROM")
+    except SystemExit:
+        pass
+g.DOCS, g.EPISODES, g.PUBLIC_FROM, g.BASE_URL = _saved
+assert "python generate.py --stage-site site" in _wf_now if (_wf_now := (Path(g.__file__).parent / ".github/workflows/daily.yml").read_text(encoding="utf-8")) else False
+assert "rsync" not in _wf_now

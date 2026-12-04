@@ -109,8 +109,12 @@ jobs:
 
       - name: Push site
         if: always()
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          PUBLIC_FROM: ${{ vars.PUBLIC_FROM }}
         run: |
-          rsync -a --delete --exclude .git docs/ site/
+          # Allowlist only: the page, feed, stylesheet, cover and the MP3s the feed lists. Refuses without PUBLIC_FROM.
+          python generate.py --stage-site site
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
