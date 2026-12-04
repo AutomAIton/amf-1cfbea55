@@ -113,3 +113,17 @@ _evil = {"engineering": [{"title": "x", "url": "javascript:alert(1)"}, {"title":
          "security": [{"title": "d", "url": "data:text/html,hi"}]}
 _n = g.show_notes({}, _evil)
 assert "javascript:" not in _n and "data:" not in _n and 'href="https://a.test/p"' in _n, _n
+
+# Task 5: workflow mirrors docs/ into the public site repo; watchdog reads the public feed
+_root = Path(g.__file__).parent
+_wf = (_root / ".github" / "workflows" / "daily.yml").read_text(encoding="utf-8")
+for _need in ("repository: AutomAIton/ai-morning", "ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}",
+              "rsync -a --delete --exclude .git docs/ site/", "PUBLIC_FROM: ${{ vars.PUBLIC_FROM }}",
+              "NEW_FEED_URL: ${{ vars.NEW_FEED_URL }}", "APPLE_URL: ${{ vars.APPLE_URL }}",
+              "SPOTIFY_URL: ${{ vars.SPOTIFY_URL }}"):
+    assert _need in _wf, _need
+assert "LISTENER_NAME" not in _wf
+_mirror = _wf[_wf.index("- name: Mirror site"):]
+assert "if: always()" in _mirror.split("- name:", 2)[1]
+_cu = (_root / "tools" / "vps" / "ai-morning-catchup.sh").read_text(encoding="utf-8")
+assert "automaiton.github.io/ai-morning/feed.xml" in _cu and "raw.githubusercontent.com" not in _cu
