@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 
 // ── per-repo: the files that define the brakes (ai-morning-podcast) ─────────────────────────────
-const BRAKES = /^(\.github\/|\.githooks\/|\.claude\/|requirements[^/]*\.txt$|tests\/selfcheck\.py$|setup\.cfg$|(pytest|tox)\.ini$|\.?pytest\.toml$|pyproject\.toml$|\.python-version$|(.*\/)?(conftest|sitecustomize|usercustomize)\.py$|(.*\/)?[^/]*\.pth$)/i;
+const BRAKES = /^(\.github\/|\.githooks\/|\.claude\/|requirements[^/]*\.txt$|tests\/selfcheck\.py$|setup\.py$|pytest\.py$|\.python-version$|_?pytest\/|(.*\/)?(setup\.cfg|(pytest|tox)\.ini|\.?pytest\.toml|pyproject\.toml|(conftest|sitecustomize|usercustomize)\.py|[^/]*\.pth)$)/i;
 // ────────────────────────────────────────────────────────────────────────────────────────────────
 const CONTROL = /[\u0000-\u001f\u007f]/;
 // Anything Windows could alias onto a brake is a brake: outside plain ASCII names, an 8.3 short name (CLAUDE~1), a part

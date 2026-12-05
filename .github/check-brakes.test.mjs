@@ -42,3 +42,10 @@ for (const f of ['pyproject.toml', 'pytest.toml', '.pytest.toml', 'src/sitecusto
     assert.equal(run([[f, '']]).status, 2);
   });
 }
+
+// Review 2026-12-05: a module or config that pytest/pip would load ahead of the real one.
+for (const f of ['pytest.py', '_pytest/main.py', 'setup.py', 'tests/pytest.ini', 'tests/pyproject.toml', 'tests/setup.cfg', 'tests/tox.ini']) {
+  test(`${f} is a brake`, () => {
+    assert.equal(run([[f, '']]).status, 2);
+  });
+}

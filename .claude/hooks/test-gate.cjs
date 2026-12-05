@@ -22,12 +22,21 @@ const cp = require('child_process');
 const crypto = require('crypto');
 
 // The repo's own venv when it has one (a broken system Python must not turn every done-claim red), else `python`.
-function resolvePython(root) {
-  for (const rel of [['.venv', 'Scripts', 'python.exe'], ['.venv', 'bin', 'python']]) {
-    const p = path.join(root, ...rel);
-    if (fs.existsSync(p)) return p;
+// Pass the worktree root and the main checkout: a lane worktree has no .venv of its own (it is gitignored).
+function resolvePython(...roots) {
+  for (const root of roots) {
+    for (const rel of [['.venv', 'Scripts', 'python.exe'], ['.venv', 'bin', 'python']]) {
+      const p = path.join(root, ...rel);
+      if (fs.existsSync(p)) return p;
+    }
   }
   return 'python';
+}
+
+// The main checkout's root, also from inside a linked worktree.
+function mainCheckout(root) {
+  try { return path.dirname(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim()); }
+  catch { return root; }
 }
 
 function pytestRed(code, out) {
@@ -152,6 +161,9 @@ if (process.argv[2] === '--self-test') {
   fs.mkdirSync(path.join(tmp, '.venv', 'Scripts'), { recursive: true });
   fs.writeFileSync(path.join(tmp, '.venv', 'Scripts', 'python.exe'), '');
   assert.equal(resolvePython(tmp), path.join(tmp, '.venv', 'Scripts', 'python.exe'));
+  const lane = fs.mkdtempSync(path.join(os.tmpdir(), 'lane-'));
+  assert.equal(resolvePython(lane, tmp), path.join(tmp, '.venv', 'Scripts', 'python.exe')); // worktree without .venv → main checkout's
+  fs.rmSync(lane, { recursive: true, force: true });
   fs.rmSync(tmp, { recursive: true, force: true });
   GATE.selfTest(assert);
   console.log('test-gate self-test: ok');
