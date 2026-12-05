@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-05",
+   "title": "Agents on Offense, Honeytokens on Defense",
+   "summary": "Morning, Ava. Happy Saturday. Quick note before we start: AI Morning is written by AI and read by synthetic voices. Morning, Andrew. And good morning to everyone listening. Coffee in hand? Second cup. It's that kind of news week. Fair. Lots of agents doing things they shouldn't, and a few people...",
+   "notes_html": "<h3>TLDR ai (2026-12-04)</h3><ul><li><a href=\"https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/\">Cognition reaches $78B valuation just 3 months after hitting $48B</a></li><li><a href=\"https://huggingface.co/blog/qwen4\">Welcome Qwen 4: Cutting-edge intelligence on-device</a></li><li><a href=\"https://minimax.io/blog/m4\">MiniMax M4</a></li><li><a href=\"https://transformer-circuits.pub/2026/priorities-update/index.html\">Interpretability team priorities update</a></li><li><a href=\"https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence\">New AWS research shows that AI systems are the fastest-growing target for threat actors</a></li><li><a href=\"https://openeurollm.eu/blog/prelude-announcement\">Prelude 9B: the first open model from OpenEuroLLM</a></li><li><a href=\"https://www.anthropic.com/research/honeytokens\">Containing AI agents with honeytokens</a></li><li><a href=\"https://blog.google/innovation-and-ai/technology/health/medgemma-2/\">Introducing MedGemma 2</a></li><li><a href=\"https://tldr.tech/community/intro\">Join 5,000 builders in TLDR Community (&amp;lt;1 minute)</a></li><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/\">Create 2D and 3D games with Google Labs' Pillowfort</a></li><li><a href=\"https://www.wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756\">DeepSeek Could Limit Its Most Powerful Models, Citing Cyberattacks</a></li><li><a href=\"https://x.com/SemiAnalysis_/status/2128294227326926985\">Ultra Plans Worth More Than $10,000 a Month</a></li><li><a href=\"https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/\">Introducing mid-conversation instructions in the Gemini API</a></li><li><a href=\"https://microsoft.ai/news/mai-transcribe-2-5/\">MAI Transcribe 2.5: The new frontier of speech recognition</a></li><li><a href=\"https://decagon.ai/blog/arcus-and-adherence-bench\">Introducing Arcus, a new frontier model for customer conversations, and adherence-bench</a></li></ul><h3>TLDR infosec (2026-12-04)</h3><ul><li><a href=\"https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012\">Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms</a></li><li><a href=\"https://blog.byteray.co.uk/blog/wolfssl-251-advisories-review.html\">251 Advisories in wolfSSL, the TLS Library Inside Billions of Devices</a></li><li><a href=\"https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/\">Japan's Largest Power Company JERA Hacked</a></li><li><a href=\"https://apiiro.com/blog/malicious-mcp-servers-miou\">Your Coding Agent Started the MCP Server. The Server Started a Stealer</a></li><li><a href=\"https://shopify.engineering/cyber-chaos-monkey\">Cyber Chaos Monkey: Staying Ahead of Security Threats With AI Threats</a></li><li><a href=\"https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker\">How Perplexity defended against an autonomous AI attacker</a></li><li><a href=\"https://github.com/capture0x/redwitness\">RedWitness</a></li><li><a href=\"https://github.com/crypt0p3g/pass-the-device\">Pass-the-Device</a></li><li><a href=\"https://socket.dev/blog/zero\">Socket Zero (Product Launch)</a></li><li><a href=\"https://www.darkreading.com/cyberattacks-data-breaches/api-security-weaknesses-massive-welfare-fraud-south-africa\">API Security Weaknesses Trigger Massive Welfare Fraud in South Africa</a></li><li><a href=\"https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities\">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a></li><li><a href=\"https://www.scworld.com/brief/italy-fines-sicuritalia-2-million-euros-over-illegal-worker-tracking\">Italy fines Sicuritalia \u20ac2 million over illegal worker tracking</a></li><li><a href=\"https://www.claimdepot.com/data-breach/osaic-wealth-2026-12\">Osaic Wealth Data Breach Impacts 3.3 Million Individuals: SSNs Exposed</a></li><li><a href=\"https://www.bbc.com/news/articles/c804wv23dk5yo\">Hospitals, schools and power plants to be banned from paying hacker ransoms</a></li><li><a href=\"https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/\">Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/5/lawrence-lessig/\">Quoting Lawrence Lessig</a></li><li><a href=\"https://simonwillison.net/2026/Dec/4/talk-python/\">Talk Python: Hello Python 3.15, now we can use 3.11</a></li><li><a href=\"https://simonwillison.net/2026/Dec/4/datasette-lite/\">Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/4/november/\">November sponsors-only newsletter</a></li><li><a href=\"https://openai.com/index/expanding-ai-access-california-government\">Expanding AI access for California\u2019s public servants</a></li><li><a href=\"https://openai.com/business/customer-stories/sierra-internal-ai-codex\">Sierra completes 3 months of work in 2 days with Codex</a></li><li><a href=\"https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/\">[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.</a></li><li><a href=\"https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/\">Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly</a></li><li><a href=\"https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/\">Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</a></li></ul>",
+   "file": "episodes/2026-12-05.mp3",
+   "bytes": 3266592,
+   "seconds": 816,
+   "published": "2026-12-05T06:00:27.528302-06:00",
+   "engine": "google-chirp",
+   "opening": "Morning, Ava. Happy Saturday.",
+   "closing": "Take care, everyone. Goodbye.",
+   "picks": {
+    "opening": "Open with a quick, friendly back-and-forth between the hosts before the news.",
+    "tone": "calm and focused",
+    "dynamic": "Ava leads the news and Andrew pushes back where something sounds like hype.",
+    "signoff": "End warmly and briefly."
+   }
+  },
+  {
    "date": "2026-12-04",
    "title": "Honeypots That Bite Back at Agents",
    "summary": "Good morning, and happy Friday! It's December fourth, the last stretch of the work week, and we've got a full one for you. I'm Andrew. And I'm Ava. Grab your coffee, because there's a lot today. Voice models, a giant seed round, and some honeypots that hack the hackers. Weather first. Chicago has...",
@@ -271,11 +290,12 @@
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-03",
-  "infosec": "2026-12-03"
+  "ai": "2026-12-04",
+  "infosec": "2026-12-04"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+  "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
   "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
   "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
   "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
@@ -295,6 +315,8 @@
   "https://latent.space/p/formal-verification/",
   "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
   "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+  "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+  "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
   "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
   "https://latent.space/p/linear-scaling/",
   "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
@@ -313,6 +335,7 @@
   "https://openai.com/business/customer-stories/pillsbury",
   "https://openai.com/business/customer-stories/revolut",
   "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+  "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
   "https://openai.com/business/customer-stories/smart-biz-it-dots",
   "https://openai.com/business/customer-stories/sumitomo-life",
   "https://openai.com/business/learn/codex-security-plugin-demo",
@@ -325,6 +348,7 @@
   "https://openai.com/index/astra-law-6-2",
   "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
   "https://openai.com/index/combatting-adversarial-distillation",
+  "https://openai.com/index/expanding-ai-access-california-government",
   "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
   "https://openai.com/index/expanding-our-salesforce-partnership",
   "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
@@ -365,6 +389,10 @@
   "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
   "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
   "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+  "https://simonwillison.net/2026/Dec/4/datasette-lite/",
+  "https://simonwillison.net/2026/Dec/4/november/",
+  "https://simonwillison.net/2026/Dec/4/talk-python/",
+  "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
   "https://simonwillison.net/2026/Nov/14/datasette-llm/",
   "https://simonwillison.net/2026/Nov/14/datasette-vega/",
   "https://simonwillison.net/2026/Nov/15/datasette-2/",
