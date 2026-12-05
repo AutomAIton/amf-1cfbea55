@@ -15,6 +15,18 @@ out = g.ensure_disclosure(t)
 assert out[1] == ("AVA", g.SPOKEN_DISCLOSURE) and len(out) == 4, out
 ok = [("ANDREW", "Hi."), ("AVA", "AI Morning is written by AI and read by synthetic voices.")]
 assert g.ensure_disclosure(ok) == ok
+# 2026-12-05: a disclosure the model wrote too late is moved up, never spoken twice
+late = t + [("AVA", "Second cup."), ("ANDREW", g.SPOKEN_DISCLOSURE), ("AVA", g.SPOKEN_DISCLOSURE + " Now, money.")]
+out = g.ensure_disclosure(late)
+assert out[1] == ("AVA", g.SPOKEN_DISCLOSURE), out
+assert sum(s.count(g.SPOKEN_DISCLOSURE) for _, s in out) == 1, out
+assert out[-1] == ("AVA", "Now, money.") and len(out) == 6, out
+# said on time and then repeated: only the first stays
+out = g.ensure_disclosure([("ANDREW", "Hi."), ("AVA", g.SPOKEN_DISCLOSURE), ("ANDREW", g.SPOKEN_DISCLOSURE)])
+assert out == [("ANDREW", "Hi."), ("AVA", g.SPOKEN_DISCLOSURE)], out
+# news about code "written by AI" is not the show's disclosure
+out = g.ensure_disclosure([("ANDREW", "Hi."), ("AVA", "More code is written by AI.")])
+assert out[1] == ("AVA", g.SPOKEN_DISCLOSURE) and len(out) == 3, out
 prompt = g.build_prompt(g.datetime(2026, 12, 5, tzinfo=g.TZ), {}, {"engineering": [], "security": []},
                         {"opening": "o", "tone": "t", "dynamic": "d", "signoff": "s"}, {"episodes": []})
 assert "WEATHER" not in prompt and "Central" not in prompt
