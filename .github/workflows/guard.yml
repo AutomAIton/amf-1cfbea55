@@ -1,0 +1,31 @@
+# Guard: the brake on the brakes. ci.yml runs the PR's own code, so a PR could edit a workflow, a hook or the
+# requirements and turn its own brake off. This check is red when a PR touches the files that define the brakes
+# (list + tests: .github/check-brakes.mjs, .github/check-brakes.test.mjs).
+# pull_request_target: GitHub runs MAIN's copy of this file, and the checkout below is main too (the default for this
+# event), so a PR can edit neither the guard nor its list. No PR code runs: only the PR's changed file NAMES are read.
+# Red here means "a human decides": the operator can merge as admin on purpose; the agent cannot.
+name: guard
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5        # main, not the PR
+        with:
+          persist-credentials: false
+      - name: Refuse PRs that change the brakes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          COUNT: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -o pipefail
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | [.filename, (.previous_filename // "")] | @json' \
+            | node .github/check-brakes.mjs --expect "$COUNT"

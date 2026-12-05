@@ -28,7 +28,7 @@ empty = {"engineering": [], "security": []}
 assert g.show_notes({}, empty) == ""
 # Scheduling: GitHub drops scheduled runs, so attempts must span the whole day (2026-11-18)
 import glob, re  # noqa: E402
-wf = open(glob.glob(str(Path(__file__).resolve().parent.parent / ".github/workflows/*.yml"))[0], encoding="utf-8").read()
+wf = open(Path(__file__).resolve().parent.parent / ".github/workflows/daily.yml", encoding="utf-8").read()  # by name: ci.yml/guard.yml sort first
 hours = sorted(int(m.group(1)) for m in re.finditer(r'cron: "\d+ (\d+) \* \* \*"', wf))
 assert len(hours) >= 10 and hours[-1] >= 22 and hours[0] <= 10, hours
 assert max(b - a for a, b in zip(hours, hours[1:])) <= 2, hours  # no gap over 2 h

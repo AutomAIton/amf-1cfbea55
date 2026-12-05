@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/test-gate.cjs\"",
+            "timeout": 300,
+            "statusMessage": "Test gate: running the test suite before marking done..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/test-gate.cjs\"",
+            "timeout": 300,
+            "statusMessage": "Test gate: checking the done-claim against the test suite..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-on-edit.cjs\"",
+            "timeout": 60,
+            "statusMessage": "Lint: checking the edited file..."
+          }
+        ]
+      }
+    ]
+  }
+}

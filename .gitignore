@@ -6,3 +6,4 @@ __pycache__/
 feedback/voice-samples/
 .superpowers/
 .gstack/
+.claude/*.bak-*
