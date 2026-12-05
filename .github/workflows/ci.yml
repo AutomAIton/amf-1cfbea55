@@ -1,0 +1,32 @@
+# Brakes (wave 2): the PR test check. `test` is a REQUIRED check on main, so a red suite blocks the merge.
+# Runs the PR's own code on purpose (that is what it tests), so it gets no secret.
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: pip install -r requirements.txt
+      - run: python tests/selfcheck.py
+      - name: Brake self-tests (hooks + guard)
+        run: |
+          node .claude/hooks/test-gate.cjs --self-test
+          node .claude/hooks/lint-on-edit.cjs --self-test
+          node --test .github/check-brakes.test.mjs
