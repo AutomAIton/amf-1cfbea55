@@ -462,10 +462,13 @@ def drop_leaks(turns, context=None, guard=R.NO_GUARD):
 
 
 def ensure_disclosure(turns):
-    """The AI disclosure must be spoken near the top. If the model left it out, add it as the second turn."""
+    """The AI disclosure must be spoken near the top. If the model left it out or said it late, make it the
+    second turn and remove the late copy."""
     if any("written by ai" in said.lower() for _, said in turns[:4]):
         return turns
-    return turns[:1] + [(HOST_B.upper(), SPOKEN_DISCLOSURE)] + turns[1:]
+    rest = [(who, said.replace(SPOKEN_DISCLOSURE, "").strip()) for who, said in turns]
+    rest = [(who, said) for who, said in rest if said]
+    return rest[:1] + [(HOST_B.upper(), SPOKEN_DISCLOSURE)] + rest[1:]
 
 
 def parse_turns(body):
