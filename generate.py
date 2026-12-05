@@ -463,12 +463,18 @@ def drop_leaks(turns, context=None, guard=R.NO_GUARD):
 
 def ensure_disclosure(turns):
     """The AI disclosure must be spoken near the top. If the model left it out or said it late, make it the
-    second turn and remove the late copy."""
-    if any("written by ai" in said.lower() for _, said in turns[:4]):
-        return turns
-    rest = [(who, said.replace(SPOKEN_DISCLOSURE, "").strip()) for who, said in turns]
-    rest = [(who, said) for who, said in rest if said]
-    return rest[:1] + [(HOST_B.upper(), SPOKEN_DISCLOSURE)] + rest[1:]
+    second turn. Repeats of the exact line are removed (a reworded repeat is not detected)."""
+    early = any("ai morning is written by ai" in said.lower() for _, said in turns[:4])
+    seen, out = False, []
+    for who, said in turns:
+        if SPOKEN_DISCLOSURE in said:
+            keep = 1 if early and not seen else 0
+            head, _, tail = said.partition(SPOKEN_DISCLOSURE)
+            said = (head + SPOKEN_DISCLOSURE * keep + tail.replace(SPOKEN_DISCLOSURE, "")).strip()
+            seen = True
+        if said:
+            out.append((who, said))
+    return out if early else out[:1] + [(HOST_B.upper(), SPOKEN_DISCLOSURE)] + out[1:]
 
 
 def parse_turns(body):
