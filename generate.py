@@ -652,7 +652,6 @@ def build_feed(history):
     add(owner, f"{{{IT}}}email", CONTACT_EMAIL)
     add(ch, f"{{{IT}}}image", href=f"{BASE_URL}/cover.png")
     add(ch, f"{{{IT}}}explicit", "false")
-    add(ch, f"{{{IT}}}block", "Yes")  # unlisted until the operator approves the directory listings (Phase B)
     add(ch, f"{{{IT}}}category", text="Technology")
     for ep in public_episodes(history):
         item = add(ch, "item")

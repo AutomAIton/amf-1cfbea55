@@ -49,7 +49,7 @@ Actions > Daily episode > Run workflow (tick "Rebuild") rebuilds today's episode
 
 ## Notes
 
-- The site is public and the feed is `itunes:block` until the directory listings are approved.
+- The site and feed are public; the feed has had no `itunes:block` since 2026-12-07.
 - The episode stays generic about the listener: private context, stack and roster only steer the Try this
   segment, and `drop_leaks` / the roster guard drop any turn that would reveal them.
 - Scraped text is passed to Claude as untrusted data inside `<source_data>`; the model has no tools. Show-note
