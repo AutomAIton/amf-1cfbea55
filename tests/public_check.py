@@ -127,6 +127,8 @@ with tempfile.TemporaryDirectory() as _d:
     g.DOCS = Path(_d)
     g.build_index({"episodes": []})
     assert g.SPOTIFY_URL in (g.DOCS / "index.html").read_text(encoding="utf-8")
+    assert g.APPLE_URL == "https://podcasts.apple.com/us/podcast/ai-morning/id6844272357", g.APPLE_URL
+    assert g.APPLE_URL in (g.DOCS / "index.html").read_text(encoding="utf-8")
 g.DOCS = _saved
 
 # Security review 2026-12-04: fail closed on a missing/bad PUBLIC_FROM; only http(s) links in show notes
