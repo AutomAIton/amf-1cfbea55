@@ -33,7 +33,10 @@ hours = sorted(int(m.group(1)) for m in re.finditer(r'cron: "\d+ (\d+) \* \* \*"
 assert len(hours) >= 10 and hours[-1] >= 22 and hours[0] <= 10, hours
 assert max(b - a for a, b in zip(hours, hours[1:])) <= 2, hours  # no gap over 2 h
 # 2026-12-07: protected main accepts the episode push only from the bypass deploy key, not GITHUB_TOKEN
-assert "ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}" in wf, "daily checkout must push with PUBLISH_DEPLOY_KEY"
+first_checkout = wf.split("actions/checkout@", 1)[1].split("- uses:", 1)[0]
+assert "ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}" in first_checkout, "the main checkout must carry PUBLISH_DEPLOY_KEY"
+assert "persist-credentials: false" not in first_checkout, "Publish/Mirror reuse the checkout's SSH credentials"
+assert "PUBLISH_DEPLOY_KEY secret is not set" in wf, "a missing key must fail loudly, not as a bare GH006"
 # Script quality + ending (2026-11-18): natural language kept, plain wording, one Try this, key terms
 assert '"Try this"' in g.SYSTEM_PROMPT and "skip the segment" in g.SYSTEM_PROMPT
 assert "without stopping to decode" in g.SYSTEM_PROMPT and "playful is welcome" in g.SYSTEM_PROMPT

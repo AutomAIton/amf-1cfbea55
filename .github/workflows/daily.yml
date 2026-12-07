@@ -82,6 +82,8 @@ jobs:
           fi
 
       - name: Publish
+        env:
+          HAS_PUBLISH_KEY: ${{ secrets.PUBLISH_DEPLOY_KEY != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -89,6 +91,11 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
           else
+            # Without the key, checkout falls back to GITHUB_TOKEN and the push fails with a bare GH006.
+            if [ "$HAS_PUBLISH_KEY" != "true" ]; then
+              echo "::error::PUBLISH_DEPLOY_KEY secret is not set; protected main will reject this push"
+              exit 1
+            fi
             git commit -m "Episode $(TZ=America/Chicago date +%F)"
             git pull --rebase --quiet
             git push
