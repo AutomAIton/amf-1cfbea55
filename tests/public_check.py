@@ -82,6 +82,7 @@ with tempfile.TemporaryDirectory() as _d:
     assert "<itunes:email>aimorning.podcast@proton.me</itunes:email>" in _feed
     assert _feed.index("<itunes:owner>") < _feed.index("<itunes:email>") < _feed.index("</itunes:owner>")
     assert "itunes:block" not in _feed and "2026-12-03" not in _feed  # listed in directories from 2026-12-07
+    assert '<itunes:category text="Technology" />' in _feed, "Apple reads the category from the text attribute"
     from xml.etree import ElementTree as _ET  # noqa: E402
     _items = _ET.fromstring(_feed.split("\n", 2)[2]).find("channel").findall("item")
     _CT = "{http://purl.org/rss/1.0/modules/content/}encoded"
