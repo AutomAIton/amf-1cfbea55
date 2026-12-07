@@ -1,0 +1,91 @@
+Cracked Cryptography and Agent Audit Trails
+
+ANDREW: Two rival AI labs just put out a joint statement saying their unreleased models found weaknesses in the maths behind internet cryptography.
+AVA: That's a sentence I didn't expect to hear before my first coffee. Good morning, everyone, and welcome to AI Morning. It's Monday, December the seventh, and we're so glad you're here.
+ANDREW: Good morning, Ava, and good morning to everyone listening. Quick note before we start: AI Morning is written by AI and read by synthetic voices.
+AVA: Okay, Andrew, you can't tease that and then wander off. What actually happened?
+ANDREW: OpenAI and Anthropic put out a joint statement on Friday. Researchers at both labs were testing unreleased models, and separately they found weaknesses in some of the cryptography that protects the internet.
+AVA: Separately? So two teams at two different labs hit the same kind of finding?
+ANDREW: That's how they describe it. The key detail is that these weaknesses sit in the underlying mathematics. They aren't bugs someone wrote last year. They've always been there. It just took these models to surface them.
+AVA: Okay, the question everyone's asking. Should I be panicking about my TLS certificates this morning?
+ANDREW: The statement says no. They say this isn't an immediate threat to the public. And they're clear that NIST's post-quantum standards aren't affected, because those rely on different mathematical principles that don't share the same weaknesses.
+AVA: So the message is basically, the old locks have a flaw we didn't know about, and the new locks are fine.
+ANDREW: Pretty much. Both labs say they strongly support the US government's call to speed up the move to post-quantum cryptography. The original framing of post-quantum was about future quantum computers. Now there's a second reason on the table. AI models are finding cracks in classical schemes.
+AVA: Which schemes, though? Do they name them?
+ANDREW: Not in what we've got. The summaries say "some of the cryptography," and that's as far as we can go. So we won't guess.
+AVA: Fair. Why does this matter for people building agent systems specifically?
+ANDREW: A couple of reasons. First, it's a big public signal about what frontier models can do in security research before they're even released. If models are finding weaknesses in number theory, they're certainly finding them in your auth middleware. Second, it moves post-quantum migration up the priority list. If you sign things, exchange keys, or store long-lived secrets, the timeline just got more urgent.
+AVA: And I like that the two labs coordinated instead of racing to announce first. That's a nice precedent for responsible disclosure at the model level.
+ANDREW: Agreed. It reads like a disclosure process, not a press scoop.
+AVA: Alright, from the very serious to the slightly embarrassing. I saw something about UI smells?
+ANDREW: Yes, and it's a fun one. You know how LLM-written text has tells? Phrases like "worth naming," or that "no X, no Y" rhythm.
+AVA: Oh, I can spot a "no fluff, no filler" from across the room.
+ANDREW: Well, it turns out generated user interfaces have tells too. Simon Willison flagged a collection of these put together by Taylor Finley in a GitHub Gist. And the more you lean on Claude for UI design, the more you start seeing them.
+AVA: Give me one I'd recognise.
+ANDREW: Monospace eyebrows. Those tiny all caps subheadings that Claude loves to stick above a page title or a section. The Gist lumps them in with something it calls tactical furniture.
+AVA: Oh no. I've shipped those. I thought they looked sophisticated.
+ANDREW: Everyone thought that, which is exactly why they're a tell. Another one is context leakage in copy and headers. That's when wording from your prompt or your internal notes shows up in the user-facing text.
+AVA: Like the page header saying something that only makes sense if you'd read the prompt.
+ANDREW: Right. And for builders, that one isn't just cosmetic. If prompt context is leaking into the UI, it's worth asking what else from your context might leak out.
+AVA: Good point. So a design smell can turn into a data handling question.
+ANDREW: Sometimes, yes. Next up, Datasette had a busy weekend. Simon Willison is running a Datasette Advent series, and days five and six brought two things worth knowing about.
+AVA: Go on.
+ANDREW: Day five is Datasette Agent. It's an AI assistant that helps you analyse and explore data in a SQLite database. In the demo it works with Datasette Charts, and he asks the agent to add annotations to a chart to explain a gap in the data.
+AVA: So the agent doesn't just answer, it edits the visualisation itself.
+ANDREW: Exactly. And there's a preview instance you can try. You sign in with GitHub, and he says the sign-in is there purely to discourage abuse.
+AVA: What's day six?
+ANDREW: Datasette Apps. These are HTML and JavaScript applications that live inside Datasette and run in a sandbox. The sandbox gives them controlled access to run queries against the attached databases.
+AVA: Controlled access is the phrase I care about there.
+ANDREW: Same. It's a nice pattern. You let generated or custom front-end code query your data, but through a sandbox with a defined boundary instead of handing it raw database credentials. His demo builds a dashboard over iNaturalist pelican sightings.
+AVA: Of course it's pelicans. It's always pelicans with him.
+ANDREW: Consistency is a virtue. There's also a small release tied to this. Datasette Agent always pulls in a dependency called datasette-llm, which in turn pulls in his LLM tool.
+AVA: And something changed there?
+ANDREW: Version zero point two alpha zero of datasette-llm adds a "datasette llm" sub-command. That makes all the standard LLM commands available through Datasette. So you can set an API key with "datasette llm keys set openai" and paste your key.
+AVA: Why did that need fixing?
+ANDREW: If you installed Datasette with Homebrew, or with "uv tool install datasette" and then added the plugin, the LLM command wasn't on your PATH. So you couldn't easily configure keys. Now you go through Datasette itself.
+AVA: That's the classic isolated-tool-install problem. Great for keeping environments clean, annoying when one tool expects another on the PATH.
+ANDREW: Exactly that. Small fix, but it's the kind of thing that eats an afternoon.
+AVA: What else is on the list?
+ANDREW: Two pieces worth a mention. Latent Space published an essay called "The Case for AI Systems Engineering." The pitch is a systems thinking approach to AI engineering.
+AVA: Meaning what, in practice?
+ANDREW: The summary we have is short, so I don't want to put words in their mouth. The framing alone is the interesting bit. It treats the model as one component in a bigger system, not the whole product.
+AVA: Which is how anyone running agents in production already feels. The model's maybe a third of the problem. The rest is tools, state, permissions and logging.
+ANDREW: You'll like the security segment, then. The other piece is a NeurIPS 2026 preview, a top 100 papers list from the alphaXiv team. The themes they pulled out for the year are recursive agents, self-distillation and faster inference.
+AVA: Recursive agents being agents that spawn or call other agents?
+ANDREW: That's the general idea of the term, yes. And it fits with everything else today. More agents calling more agents means more places for things to go wrong, and more need to see what they did.
+AVA: Self-distillation and faster inference feel like the cost story. Making models cheaper to run so you can afford all those recursive calls.
+ANDREW: That's a fair reading. One housekeeping note. The AI newsletter we usually pull from didn't have a new issue since our last episode, so today's list is a bit shorter. The rest of the links are in the show notes.
+AVA: Okay, let's move to security. Andrew, what came in?
+ANDREW: Honestly, nothing fresh. No new security news reached us today.
+AVA: Then let's do a refresher. To be clear for everyone, this isn't news. It's an evergreen topic: monitoring and audit trails for agents.
+ANDREW: Good choice, especially after a weekend of agents that query databases and edit charts. So, Ava, you're the one asking. What would you want to know first?
+AVA: What should an agent actually log? Because "log everything" is advice nobody follows.
+ANDREW: Start with the run itself. Who or what triggered it, when, which model and model version it used, and which version of the system prompt. If you can't tell which prompt was live, you can't explain the behaviour later.
+AVA: Prompt versioning as an audit concern. I like that.
+ANDREW: Then every tool call. The tool name, the arguments, the result, and how long it took. Plus which identity or credential the call ran under. That last one gets skipped a lot, and it's the one you'll need most in an incident.
+AVA: What about human approvals?
+ANDREW: Log those too. Who approved, what exactly they saw when they approved, and when. An approval with no record of what was shown is just a rubber stamp.
+AVA: And retrieved content? Web pages, emails, documents the agent read?
+ANDREW: Yes, at least a reference to them and a hash or a snippet. That's your main evidence trail for prompt injection. If an agent suddenly does something odd, you want to see what it read just before.
+AVA: There's a privacy tension there, though. If I log full inputs and outputs, my logs become the juiciest data store I own.
+ANDREW: That's the real tradeoff. Redact secrets and tokens before they hit the log. Restrict who can read the logs. And keep the logs somewhere the agent itself can't write to or delete from.
+AVA: Right, because an agent that can edit its own audit trail doesn't really have one.
+ANDREW: Exactly. Append-only storage, a separate account, and a correlation ID that ties one run's steps together across tools and sub-agents. That matters even more with those recursive agents we mentioned.
+AVA: Okay, logging's sorted. What should actually wake someone up?
+ANDREW: A tool call outside the agent's allowlist. A sudden spike in calls or token spend. Access to secrets files or credential stores. Outbound requests to a domain the agent's never contacted before.
+AVA: What about the quieter signals?
+ANDREW: Repeated permission denials are a good one. An agent that keeps bumping into walls is either broken or being steered. And actions that happen right after the agent reads external content, like a web page or an inbound email, deserve a closer look.
+AVA: And how do you review all this without drowning?
+ANDREW: Have a rhythm. Alerts get handled as they fire. Then on a regular schedule, sample a handful of full traces and read them end to end. Compare what the agent did with what your policy says it should do. Pay special attention to denied actions and to approvals.
+AVA: Reading traces is so underrated. Dashboards tell you something's off. Traces tell you why.
+ANDREW: And every incident or near miss should end with one new alert or one tightened permission. That's how the system gets better instead of just noisier.
+AVA: Lovely. Okay, let's make it practical. Try this.
+ANDREW: If you run datasette-llm below version zero point two alpha zero, and you installed Datasette with Homebrew or with "uv tool install datasette," open a terminal and run "which llm." If it prints nothing, the LLM tool isn't on your PATH. Upgrade datasette-llm to zero point two alpha zero and set your key with "datasette llm keys set," followed by the provider name.
+AVA: Next, pick one agent you run and pull up the log of its last run. Check that each tool call shows the tool name, the arguments, the result, and the identity it ran under, and that the run records the model version and system prompt version. If any of those are missing, add that field today, and set one alert for any tool call outside the agent's allowlist.
+ANDREW: And finally, open one interface you built with help from Claude and look for the generated tells. Check for tiny all caps monospace subheadings above titles, and for any header or copy that repeats wording from your prompt or internal notes. Rewrite those in your own words, and if prompt text leaked into the page, check where else it might show up.
+AVA: To recap, check that LLM is on your PATH if you use Datasette with datasette-llm, make sure your agent logs record every tool call and the identity behind it, and clear the generated tells out of your interfaces. And keep an eye on post-quantum cryptography plans after that joint statement from OpenAI and Anthropic.
+ANDREW: Ava, I asked Claude to design my farewell slide.
+AVA: Let me guess. A tiny all caps subheading that says "GOODBYE."
+ANDREW: In monospace. Very sophisticated.
+AVA: Thanks for listening to AI Morning, everyone. Have a lovely Monday.
+ANDREW: Goodbye, everyone, see you tomorrow.
