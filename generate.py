@@ -652,7 +652,7 @@ def build_feed(history):
     add(owner, f"{{{IT}}}email", CONTACT_EMAIL)
     add(ch, f"{{{IT}}}image", href=f"{BASE_URL}/cover.png")
     add(ch, f"{{{IT}}}explicit", "false")
-    add(ch, f"{{{IT}}}category", text="Technology")
+    add(ch, f"{{{IT}}}category").set("text", "Technology")  # an attribute, not element text
     for ep in public_episodes(history):
         item = add(ch, "item")
         add(item, "title", f"{ep['date']}: {ep['title']}")
