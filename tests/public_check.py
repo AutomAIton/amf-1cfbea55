@@ -114,6 +114,11 @@ assert "mailto:aimorning.podcast@proton.me" in _html
 assert "First episode coming soon." in landing.render_index([], "https://x.test/ai-morning", _show)
 assert "landing.write_index(" in open(g.__file__, encoding="utf-8").read()
 
+# 2026-12-07: TLDR's own community plugs are ads, not stories
+_page = ('<h3><a href="https://tldr.tech/community/intro">Join 5,000 builders in TLDR Community</a></h3>'
+         '<h3><a href="https://a.test/story">A real story</a></h3>')
+assert [i["url"] for i in g.parse_tldr(_page)] == ["https://a.test/story"], g.parse_tldr(_page)
+
 # Security review 2026-12-04: fail closed on a missing/bad PUBLIC_FROM; only http(s) links in show notes
 _saved_pf = g.PUBLIC_FROM
 _hh = {"episodes": [{"date": "2026-12-06"}]}
