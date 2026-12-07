@@ -42,9 +42,13 @@ jobs:
       - name: Start
         run: echo "START $(date -u +%FT%TZ) event=${{ github.event_name }} sha=${{ github.sha }}"
 
+      # main requires the test + guard checks (brakes wave 2). The GITHUB_TOKEN push was rejected (GH006) from
+      # 2026-12-06, and a personal repo's ruleset cannot list the Actions app as a bypass actor. This write deploy key is
+      # the ruleset's only bot bypass, so the Publish step's pull/push and the Mirror fetch go over SSH with it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

@@ -32,6 +32,8 @@ wf = open(Path(__file__).resolve().parent.parent / ".github/workflows/daily.yml"
 hours = sorted(int(m.group(1)) for m in re.finditer(r'cron: "\d+ (\d+) \* \* \*"', wf))
 assert len(hours) >= 10 and hours[-1] >= 22 and hours[0] <= 10, hours
 assert max(b - a for a, b in zip(hours, hours[1:])) <= 2, hours  # no gap over 2 h
+# 2026-12-07: protected main accepts the episode push only from the bypass deploy key, not GITHUB_TOKEN
+assert "ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}" in wf, "daily checkout must push with PUBLISH_DEPLOY_KEY"
 # Script quality + ending (2026-11-18): natural language kept, plain wording, one Try this, key terms
 assert '"Try this"' in g.SYSTEM_PROMPT and "skip the segment" in g.SYSTEM_PROMPT
 assert "without stopping to decode" in g.SYSTEM_PROMPT and "playful is welcome" in g.SYSTEM_PROMPT
