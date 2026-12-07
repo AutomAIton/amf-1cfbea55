@@ -139,7 +139,7 @@ PROMO_TITLE = re.compile(r"\((?:sponsor|sponsored|ad)\)", re.I)
 def is_promo(title, href):
     low = href.lower()
     return bool(PROMO_TITLE.search(title)) or "utm_medium=paid" in low or "advertise.tldr" in low \
-        or "jobs.ashbyhq.com/tldr" in low
+        or "jobs.ashbyhq.com/tldr" in low or "tldr.tech/community" in low
 
 
 def _text_after(h3):
