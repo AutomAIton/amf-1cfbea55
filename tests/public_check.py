@@ -119,6 +119,15 @@ _page = ('<h3><a href="https://tldr.tech/community/intro">Join 5,000 builders in
          '<h3><a href="https://a.test/story">A real story</a></h3>')
 assert [i["url"] for i in g.parse_tldr(_page)] == ["https://a.test/story"], g.parse_tldr(_page)
 
+# 2026-12-07: Spotify is live. The publish step passes no directory URLs, so the default must carry the link
+assert g.SPOTIFY_URL == "https://open.spotify.com/show/6gDqCxXCIV4rIRqka7OtqV", g.SPOTIFY_URL
+_saved = g.DOCS
+with tempfile.TemporaryDirectory() as _d:
+    g.DOCS = Path(_d)
+    g.build_index({"episodes": []})
+    assert g.SPOTIFY_URL in (g.DOCS / "index.html").read_text(encoding="utf-8")
+g.DOCS = _saved
+
 # Security review 2026-12-04: fail closed on a missing/bad PUBLIC_FROM; only http(s) links in show notes
 _saved_pf = g.PUBLIC_FROM
 _hh = {"episodes": [{"date": "2026-12-06"}]}

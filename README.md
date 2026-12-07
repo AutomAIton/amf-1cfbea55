@@ -26,7 +26,7 @@ Variables:
 - `PUBLIC_FROM`: the date of the first public episode (YYYY-MM-DD). Required; older, personalised episodes never
   reach the feed or page.
 - `NEW_FEED_URL`: set only while moving subscribers from an old feed address.
-- `APPLE_URL`, `SPOTIFY_URL`: directory links shown on the page once listed.
+- `APPLE_URL`, `SPOTIFY_URL`: directory links shown on the page once listed. Set the defaults in `generate.py`: the publish step does not pass these variables.
 - Optional: `CONTACT_EMAIL` (default the show's address), `CLAUDE_MODEL`, `TARGET_MINUTES`, `TLDR_TOPICS`.
 
 Feeds are the `FEEDS` list at the top of `generate.py`.
