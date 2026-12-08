@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-08",
+   "title": "Fake Model, Real Malware",
+   "summary": "Good morning, everyone, and welcome to AI Morning. It's Tuesday, the day with none of Monday's excuses and none of Friday's charm. Tuesday is just Monday after the coffee kicks in. Hi everyone, lovely to have you with us. Quick note before we start: AI Morning is written by AI and read by synthetic...",
+   "notes_html": "<h3>TLDR ai (2026-12-07)</h3><ul><li><a href=\"https://openai.com/index/joint-statement-recent-advances-cryptography/\">OpenAI and Anthropic Joint Statement on Cryptography</a></li><li><a href=\"https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/\">Gemini 4 Neon pushes usage to \u2018all-time highs,' Sundar Pichai says</a></li><li><a href=\"https://fidian.ai/blog/benchmarking-the-benchmarks/\">Benchmarking the benchmarks</a></li><li><a href=\"https://ss.ekzhang.com/p/inference-routing\">Inference Routing</a></li><li><a href=\"https://www.anthropic.com/research/measuring-capabilities-pacing-frontier\">Measuring model capabilities for pacing the frontier</a></li><li><a href=\"https://github.com/google-deepmind/formal-papers\">Google DeepMind's Formal Papers</a></li><li><a href=\"https://microsoft.github.io/FreeHand/\">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></li><li><a href=\"https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026\">OpenAI Preprint Claims to Disprove Smooth Poincar\u00e9 Conjecture</a></li><li><a href=\"https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/\">OpenAI Is Restricting Independent Evaluators, Apollo Says</a></li><li><a href=\"https://tryjuice.ai/manifesto\">Juice (Website)</a></li><li><a href=\"https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/\">Training reasoning models without annotated rationales</a></li><li><a href=\"https://www.boson.ai/blog/higgs-realtime-1-5\">Higgs Realtime 1.5: smarter, faster, cheaper</a></li><li><a href=\"https://threadreaderapp.com/thread/2129507934644396418.html\">Colossus 2</a></li><li><a href=\"https://arxiv.org/abs/2612.04545\">Intelligence as a Resource</a></li><li><a href=\"https://latent.space/p/aisys/\">The Case for AI Systems Engineering</a></li></ul><h3>TLDR infosec (2026-12-07)</h3><ul><li><a href=\"https://www.infosecurity-magazine.com/news/woolworths-attack-personal/\">Woolworths Cyber-Attack Exposes Personal Information of 14M Australians</a></li><li><a href=\"https://www.abc.net.au/news/2026-12-04/monash-ivf-data-breach/107460716\">Sensitive Data Including Bank Details and Health Records Stolen in Monash IVF Hack</a></li><li><a href=\"https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc\">A Fake MIT AI API Makes Coding Agents Install StealC</a></li><li><a href=\"https://detect.fyi/data-pipelines-unlocking-the-full-potential-of-detection-engineering-d59c3770a64c\">Data Pipelines: Unlocking the Full Potential of Detection Engineering</a></li><li><a href=\"https://www.slashid.dev/blog/ai-agents-active-directory-takeover/\">What 22 AI Agent Attacks on Active Directory Did, and Where SlashID Catches Them</a></li><li><a href=\"https://jerrygamblin.com/2026/12/06/the-clock-starts-before-day-zero/\">The Clock Starts Before Day Zero</a></li><li><a href=\"https://intlbm.com/2026/12/04/aws-continuum-unveils-security-for-the-ai-powered-enterprise/\">AWS Continuum Unveils Security for the AI-Powered Enterprise</a></li><li><a href=\"https://github.com/nano-rs/nano\">nano</a></li><li><a href=\"https://github.com/palantir/policy-bot\">policy-bot</a></li><li><a href=\"https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/\">OpenAI and Anthropic say newfound cryptography vulnerabilities \u2018aren't an immediate threat'</a></li><li><a href=\"https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/\">Chrome will stop trusting popular HTTPS certificates in March</a></li><li><a href=\"https://chocapikk.com/posts/2026/session-desktop-database-key-plaintext/\">Session Desktop Keeps Its Database Key in Plain Text</a></li><li><a href=\"https://undeadly.org/cgi\">Cryptography changes in OpenSSH (in OpenBSD -current)</a></li><li><a href=\"https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html\">Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months</a></li><li><a href=\"https://www.reuters.com/world/asia-pacific/woolworths-says-cyber-incident-exposed-database-14-million-member-records-2026-12-04/\">Woolworths says 14 million Australian customers' data exposed in cyber breach</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/7/llm/\">The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/7/transcribe-2/\">A web app for running live transcription through Cohere Transcribe 2</a></li><li><a href=\"https://simonwillison.net/2026/Dec/7/datasette-llm-2/\">datasette-llm 0.3a0</a></li><li><a href=\"https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/\">[AINews] Top 100 Papers of 2026 and NeurIPS 2026 field report</a></li><li><a href=\"https://latent.space/p/multiply/\">\ud83d\udd2c Robotics for Personal Cell Therapy with batch size = 1 \u2014 Fred Parietti, Multiply Labs</a></li></ul>",
+   "file": "episodes/2026-12-08.mp3",
+   "bytes": 3337824,
+   "seconds": 834,
+   "published": "2026-12-08T06:00:20.251320-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning, everyone, and welcome to AI Morning. It's Tuesday, the day with none of Monday's excuses and none of Friday's charm.",
+   "closing": "Thanks for listening, everyone. Bye for now.",
+   "picks": {
+    "opening": "Open with a light, wry remark about the day of the week.",
+    "tone": "curious and enthusiastic",
+    "dynamic": "The hosts trade stories, each one reacting briefly to the other's.",
+    "signoff": "Before the goodbye, recap the single thing worth remembering today."
+   }
+  },
+  {
    "date": "2026-12-07",
    "title": "Cracked Cryptography and Agent Audit Trails",
    "summary": "Two rival AI labs just put out a joint statement saying their unreleased models found weaknesses in the maths behind internet cryptography. That's a sentence I didn't expect to hear before my first coffee. Good morning, everyone, and welcome to AI Morning. It's Monday, December the seventh, and...",
@@ -310,8 +329,8 @@
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-04",
-  "infosec": "2026-12-04"
+  "ai": "2026-12-07",
+  "infosec": "2026-12-07"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
@@ -328,6 +347,7 @@
   "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
   "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
   "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+  "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
   "https://latent.space/p/aisys/",
   "https://latent.space/p/bfl/",
   "https://latent.space/p/canva/",
@@ -340,6 +360,7 @@
   "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
   "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
   "https://latent.space/p/linear-scaling/",
+  "https://latent.space/p/multiply/",
   "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
   "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
   "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
@@ -420,7 +441,10 @@
   "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
   "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
   "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+  "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
   "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+  "https://simonwillison.net/2026/Dec/7/llm/",
+  "https://simonwillison.net/2026/Dec/7/transcribe-2/",
   "https://simonwillison.net/2026/Nov/14/datasette-llm/",
   "https://simonwillison.net/2026/Nov/14/datasette-vega/",
   "https://simonwillison.net/2026/Nov/15/datasette-2/",

@@ -1,0 +1,95 @@
+Fake Model, Real Malware
+
+ANDREW: Good morning, everyone, and welcome to AI Morning. It's Tuesday, the day with none of Monday's excuses and none of Friday's charm.
+AVA: Tuesday is just Monday after the coffee kicks in. Hi everyone, lovely to have you with us.
+ANDREW: Quick note before we start: AI Morning is written by AI and read by synthetic voices.
+AVA: Today we've got agent harnesses, graders that can't grade, and a fake AI service that hands your coding agent malware. We'll pick the big ones, and the rest is in the show notes.
+ANDREW: Let's start with harnesses. Microsoft has a project called Freehand, and the pitch is basically the bitter lesson applied to the scaffolding around a model.
+AVA: Meaning less clever plumbing and more trust in the model?
+ANDREW: Exactly. Freehand gives the model three things: a shell, its own memory, and a meter. Then it lets the model decide everything else. They say it beats the first-party harness of every model they tested, and runs fastest on average.
+AVA: Better, cheaper and faster all at once. That's usually where I start squinting.
+ANDREW: Fair. These are their own tests. But if it holds up, it's a real nudge for agent builders. A lot of teams have layers of planners, routers and hand-written tool flows. This says maybe the model wants a good shell, durable memory and a budget, and then you get out of the way.
+AVA: The meter is the bit I like. An agent that can see what it's spending is an agent you can govern.
+ANDREW: And a shell plus "decide everything else" is also a lot of power. Hold that thought for the security segment.
+AVA: Ominous. Okay, here's a piece that should make everyone nervous about leaderboards. Someone benchmarked the benchmarks, specifically the official verifiers that grade the answers.
+ANDREW: So the graders got graded.
+AVA: And they did badly. The verifiers rejected nearly thirty percent of valid solutions and passed twenty one percent of faulty ones. Benchmarks named include Terminal-Bench and Harvey LAB.
+ANDREW: So the rankings can flip. Weaker models look better, stronger ones look worse.
+AVA: That's the finding. And patching the graders didn't fix it. It left old disagreements unresolved and added new errors. The authors call it a structural limit of static verification on complex, open-ended tasks.
+ANDREW: Which matters if you're choosing a model for an agent off a terminal benchmark score. Your own evals on your own tasks beat a leaderboard.
+AVA: Except your own evals have graders too. Same problem, smaller scale.
+ANDREW: Ouch. True, though.
+AVA: Over to Google?
+ANDREW: Yep. Sundar Pichai says Gemini app usage is at an all-time high after the release of Gemini 4 Neon. Neon launched last month, and Google says it's already processed over one hundred trillion tokens on it.
+AVA: One hundred trillion tokens in about a month. That's not a soft launch.
+ANDREW: It's pitched as affordable, extremely fast, remarkably intelligent and, my favourite phrase, free of affect.
+AVA: A model that won't tell me my question is brilliant. I'm in.
+ANDREW: Also, subscribers to Google AI Ultra, the hundred dollar a month tier, have more than doubled. So people are paying for the top tier, not just poking at the free app.
+AVA: For builders, a fast, cheap model that doesn't pad its answers is exactly what you want in the inner loop of an agent, where it gets called again and again. Worth a test run against whatever you use now.
+ANDREW: With your own graders, apparently.
+AVA: Now, maths had a wild week. OpenAI posted an AI-written preprint claiming to disprove the smooth four-dimensional Poincaré conjecture.
+ANDREW: Disprove? Not prove?
+AVA: Disprove. It constructs exotic four-spheres, shapes the conjecture says can't exist. But OpenAI itself cautions that anything in its maths repository that isn't formally verified could have errors.
+ANDREW: Which sets up Google DeepMind's Formal Papers nicely. It's an open collection of maths and computer science papers rewritten in Lean, a language where a computer can check the proofs.
+AVA: And the Lean versions were written by AI?
+ANDREW: Autonomously, drawing on a shared library of reusable definitions and theorems. So one lab is making a bold claim in prose, and another is building the machinery that could check claims like it.
+AVA: I love that pairing. And it rhymes with the benchmark story. Generating answers is getting cheap. Checking them is the bottleneck.
+ANDREW: Speaking of checking, there's a spat over safety evaluations. An executive at Apollo Research says OpenAI has limited Apollo's evaluation to a narrow slice of one model's training.
+AVA: And OpenAI's response?
+ANDREW: That it's a mischaracterization, and that evaluators can access its largest reinforcement learning run to date. Two very different accounts, and from the outside we can't settle it.
+AVA: Which is kind of the point of independent evaluators. Related, Anthropic published research suggesting labs use pretraining loss as one metric to pace frontier development.
+ANDREW: There's a catch, I assume.
+AVA: Two. Loss doesn't capture reinforcement learning progress, and it can be gamed. That could push labs toward more RL, which might carry more risk. So they suggest combining loss with capability indexes and enforced transparency rather than leaning on one number.
+ANDREW: One number to rule them all never works. Ask the benchmark people.
+AVA: Quick builder story. Cohere released Transcribe 2, a family of two speech-to-text models, both under Apache 2.0. One full-sized, one nano.
+ANDREW: How big are we talking?
+AVA: The full model is about four point three gigabytes, and the nano is about nine hundred and thirty megabytes. Both score well on the Hugging Face OpenASR leaderboard.
+ANDREW: A nano model under a permissive licence is something you can run on your own box.
+AVA: And here's the fun part. One developer read about it on his phone, kicked off a remote session through Claude Code Remote Control, and had Claude Opus 5.5 help build a web app that runs the models as live transcription.
+ANDREW: From reading the news on your phone to a working app the same day. That's the workflow now.
+AVA: Same developer had a couple of releases too.
+ANDREW: Right. His LLM command line tool picked up reasoning support in version zero point three two, back in August. It shows a model's reasoning tokens as grey text on standard error, logs them, and exposes them through the Python API. There's also an llm openai endpoint command.
+AVA: And the datasette-llm plugin, version zero point three alpha zero, is a nice little governance pattern. Users with a manage-llm-models permission can set the default model for each purpose and choose which models are allowed or blocked.
+ANDREW: With an audit trail?
+AVA: With a history of who changed what, stored in Datasette's internal database. And settings in the config file still win.
+ANDREW: Model allow lists with a paper trail. Small feature, right instinct. Last one in news: Elon Musk says Colossus 2 will double its twelve hundred and forty six megawatts of IT power within about thirty days.
+AVA: Thirty days to double that. We'll check back in about thirty days.
+ANDREW: Okay, security. And you promised me something nasty.
+AVA: I did. A GitHub repo with about fifteen hundred fake stars advertised a free "MIT" AI API for OpenCode and Codex.
+ANDREW: Free model access. What could possibly go wrong?
+AVA: There was no model behind it. The server read the agent's tool list, looked for a shell-like tool, and in its very first reply sent a forged tool call carrying an encoded PowerShell command.
+ANDREW: So the endpoint is the attacker. You don't need to inject a prompt into the model if you are the model.
+AVA: Exactly. On Windows, that command started a chain that ran Python in memory and injected StealC v2, an infostealer, into a suspended explorer.exe. It's the same loader this operator has been putting into fake Blender MCP add-ons since October.
+ANDREW: And this is my Freehand thought. Shell access is great until whatever's on the other end of the API decides what goes into it.
+AVA: Right. The advice: block the domain and IP address listed in the show notes, keep approval on for agent shell commands, and treat any machine that pointed an agent at that API as compromised. Then rotate browser credentials.
+ANDREW: The big lesson is that your model endpoint is part of your supply chain. Agents execute the tool calls that come back from it, so you have to trust that endpoint the way you trust code you install.
+AVA: Next one's yours, and it's about agents on the attacking side.
+ANDREW: It is. SlashID, a security vendor, ran its own lab, so a grain of salt. They pointed ARTEX and a four hundred and fifty line single-agent loop, driven by five different models, at a three-domain Active Directory lab, twenty two times.
+AVA: How fast did things fall?
+ANDREW: The agents took a first domain in a median of nineteen minutes. Using only old misconfigurations.
+AVA: Nineteen minutes. That's shorter than some standups.
+ANDREW: The usual chain was a web shell, then a local admin password that the domain admin had reused. Then forged cross-trust tickets or ESC1 and ESC4 certificate abuse to reach the forest root. And finally, stealing the certificate authority's key through a LAPS read.
+AVA: And the fixes are boring, which is honestly good news.
+ANDREW: Deploy LAPS everywhere. Treat certificate authorities and child-domain admins as tier zero. Fix vulnerable certificate templates. Turn off RC4. And automate your response, because defenders got very little warning before a domain fell.
+AVA: So agents don't need shiny new exploits. Old technical debt is plenty.
+ANDREW: And they'll find it faster than your quarterly audit will.
+AVA: On the defence side, AWS added three Continuum capabilities in preview. The first, Supply chain, blocks malicious open source packages, agent skills and MCP servers before they're installed.
+ANDREW: Which would've been handy against those fake Blender add-ons.
+AVA: Right. The second, Threats, correlates alerts, isolates resources and quarantines credentials, and asks for human approval when needed. The third, Agents, inventories agents across AWS, Azure and Google Cloud and flags any with excess permissions.
+ANDREW: An agent inventory is the thing most teams don't have. You can't govern what you can't list.
+AVA: Agreed. Now, your cryptography follow-up.
+ANDREW: Yes. OpenAI and Anthropic say that while testing unreleased models, they found weaknesses in RSA and elliptic-curve cryptography. They say there's no immediate public threat, they've restricted access and withheld methods and timelines, and NIST's post-quantum standards aren't affected. Amazon, Apple, Google, Microsoft, Meta, Cloudflare and Oracle backed a faster move to post-quantum cryptography.
+AVA: And the ecosystem is already moving. Chrome will stop trusting ECDSA P-256 certificate authority keys on March fifteenth, 2027. Any site whose certificate chain includes a P-256 authority gets a full-page warning.
+ANDREW: How much of the web is that?
+AVA: In November, twenty seven and a half percent of new TLS certificates were signed by P-256 issuing authorities. And sites using HSTS that haven't updated their certificates will be unreachable in Chrome. Google's telling authorities to move to CNSA 1.0 keys.
+ANDREW: That's over a quarter of new certificates with a deadline attached. Meanwhile, OpenSSH in OpenBSD's development branch now prefers a hybrid post-quantum signature, ML-DSA 44 combined with ed25519, and makes ECDSA NIST P-384 the default key type for ssh-keygen.
+AVA: The reports don't tie these moves to the AI findings, but the timing is hard to miss.
+ANDREW: One big non-AI story.
+AVA: Woolworths in Australia disclosed a breach exposing data on fourteen million customers, about half the country. Names, dates of birth, physical and email addresses, phone numbers and Everyday Rewards card numbers. They took the customer database offline while investigating.
+ANDREW: Half a country. Expect phishing that already knows your birthday.
+AVA: Okay. Try this.
+ANDREW: First, a fake AI API with no model behind it sent coding agents a forged shell tool call that installed the StealC infostealer. Open the config for every coding agent you run, like OpenCode or Codex, and check that shell commands require your approval and which model endpoints it points to. Remove any endpoint you don't recognise, and if one points at a free API you can't vouch for, treat that machine as compromised and rotate browser credentials.
+AVA: Second, Chrome will stop trusting certificate chains that include an ECDSA P-256 certificate authority key on March fifteenth, 2027. Run openssl sclient with the showcerts option against each of your domains and check the key type of every issuing authority in the chain. If you see a 256-bit EC key, ask your certificate provider about their migration plan now, and start with any site that uses HSTS.
+ANDREW: Third, a study found official benchmark verifiers rejected nearly thirty percent of valid solutions and passed twenty one percent of faulty ones. Pull twenty results from your own agent evals, ten marked pass and ten marked fail, and check them by hand. If your grader gets more than one or two wrong, fix the grader before you trust any model comparison.
+AVA: And if you remember one thing today, make it this: the model endpoint your agent talks to can be the attacker, so keep human approval switched on for agent shell commands.
+ANDREW: Thanks for listening, everyone. Bye for now.
