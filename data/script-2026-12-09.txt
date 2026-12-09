@@ -1,0 +1,66 @@
+Faster Agents and Stolen Keys
+
+ANDREW: Morning, everyone. Pour the coffee, settle in. It's Wednesday, December the ninth, and this is AI Morning.
+AVA: Good to have you with us. Quick note before we start: AI Morning is written by AI and read by synthetic voices.
+ANDREW: Which makes us very honest about who's typing. Today's news falls into three neat piles. Coding agents getting faster and cheaper. The plumbing underneath models. And security, where browser extensions are coming for your API consoles.
+AVA: Start with the agents. Is it a speed story or a price story?
+ANDREW: Both. OpenAI is quietly routing some Codex users to an unannounced model. Testers are calling it Astra Next, and the article headline calls it GPT 6.3 Astra. It's faster and more token efficient than GPT 6.2 Astra. Testing shows it finishing tasks thirty to fifty percent faster, mostly because it uses fewer tokens.
+AVA: So the speedup comes from the model talking less, not thinking faster. Every engineer's dream colleague.
+ANDREW: Fewer words, same work. If your agent loops are billed per token, that's a real saving. It also means the model under you can change without an announcement, so your evals should notice when behaviour shifts.
+AVA: GitHub has the same theme with a twist. Copilot Fusion picks the models, the workflow and the reasoning effort for every turn of a coding task. Its Max setting ranks first on the Artificial Analysis Coding Agent Index, at about a third of the cost per task of Claude Code with Opus 5.5.
+ANDREW: So the router is the product now. You stop picking a model and let something else pick per turn.
+AVA: Right. For builders that's a design pattern worth copying. Cheap model for the easy turns, expensive reasoning only where it pays. The catch is that per turn routing makes a run harder to reproduce and debug.
+ANDREW: And Grok Build, which used to be Cursor, made its Cloud Agents multiplayer by default. Anyone can mention at Build in Slack, GitHub or Jira, and teammates can add context or steer the agent while it works.
+AVA: A group chat where one member writes code. What could go wrong.
+ANDREW: Honestly, that's the governance question. If anyone in the channel can steer the agent, the channel is your permission boundary. Who's in that Slack channel matters a lot more than it did last week.
+AVA: And a teaser suggests Grok 4.8 could land today, December ninth. Elon Musk described it as a 2.5 trillion parameter model built on a new C++ software stack, with big improvements over Grok 4.7.
+ANDREW: Teasers are teasers. We'll believe it when it's in an API.
+AVA: Fair. One more on agents. Meta released Mini-Frontier-Lab, a benchmark that tests whether AI agents can do the work of training language models. Twenty-nine tasks covering the whole build, from training through to serving.
+ANDREW: Agents grading themselves on making more agents. Recursive, a bit spooky, and genuinely useful as a yardstick.
+AVA: Which brings us to the plumbing, the less glamorous layer under all those models.
+ANDREW: Plumbing is where the leaks are.
+AVA: Exactly. Cohere released Transcribe 2 and Transcribe 2 Nano, two open weight speech recognition models under Apache 2.0. Cohere says Transcribe 2 has the lowest English word error rate of any open weight model as of this month.
+ANDREW: And somebody has already squeezed the small one into a browser.
+AVA: They have. The Nano model was 933 megabytes, too big to run comfortably in WebAssembly. Robert Wittams used Opus 5.5 to help port it to ONNX and quantize it to four bits, which brought it down to about 290 megabytes. It ran real time transcription in Mobile Safari on an iPhone. The project's called Earshot, speech to text that stays on your device.
+ANDREW: That's the useful bit for security folks. Transcription that never leaves the device means there's no audio sitting on someone else's server.
+AVA: And it's a nice example of using Opus 5.5 as a porting assistant, not just a chatbot.
+ANDREW: Here's one that should make anyone who trusts temperature zero a bit nervous. A write up ran Qwen4 on one rented GPU and got different answers to the same input at temperature zero. Inconsistent summaries, wrong article counts.
+AVA: Temperature zero was supposed to be the boring setting.
+ANDREW: Boring is a promise it didn't keep. Starting at token 2,052, sparse attention and changes in block order meant floating point additions came out slightly differently, which sent tokens down different expert paths. Chinese outputs drifted more. Efforts to make it deterministic only partly worked, especially with prefix caching switched on.
+AVA: So if your test suite assumes the same prompt gives the same output, it's testing luck.
+ANDREW: Pretty much. Check for properties of the answer instead of exact strings.
+AVA: On serving, vLLM worked with NVIDIA and Alibaba Cloud to cut the memory it keeps during sleep from 16,730 mebibytes down to 3. So a trainer gets almost the whole GPU, and waking the server is much faster than restarting it.
+ANDREW: From sixteen gigs to three megs. That's not a diet, that's vanishing.
+AVA: And there's an open letter on interoperable context, arguing customers should be able to move their information between AI tools. It points to the growing adoption of MCP, AGENTS.md, Agent Skills and Agent Plugins as proof that shared formats work.
+ANDREW: Portable context is great for choice. It also means your context becomes something worth stealing, which is a neat segue.
+AVA: One more before we switch. A post on formally verified zero data retention inference points out that OpenAI, Anthropic, Fireworks AI and MiniMax all offer zero data retention, but users have no evidence the software handling their requests actually enforces it.
+ANDREW: Trust us, we deleted it. Good to see someone asking for receipts.
+AVA: The rest of today's stories are in the show notes. Now, security.
+ANDREW: Let's lead with attacks aimed squarely at AI users. Check Point traced 1,075 YouTube videos across 334 channels, many of them hijacked, that pushed Roblox players to fake multi account and shader extensions. They were installed through Chrome Developer mode to dodge Web Store review.
+AVA: And the AI part?
+ANDREW: The extensions stole session cookies for email, Discord, Telegram and AI services, and they singled out platform.openai.com and console.anthropic.com. Some also grabbed form data and seed phrases, or kept an encrypted WebSocket channel that turned the browser into a remote web client for the attacker.
+AVA: So kids looking for game mods end up handing over someone's API console. Possibly a parent's.
+ANDREW: That's the scary path. A stolen console session can mean API keys, billing and usage logs. The fix is dull and effective. Block unpacked extension installs through Chrome enterprise policy. And if anyone installed one, revoke every browser session and rotate credentials.
+AVA: Anthropic made a policy move worth noting. Starting yesterday, its Usage Policy bans using Claude to develop new or improved methods to break widely used cryptography, or to solve the maths problems that cryptography's security relies on.
+ANDREW: That's a lab drawing a hard line around one category of offensive use. Expect others to say where they stand.
+AVA: On the defence side, OpenAI described using Codex to coordinate vulnerability response. It assesses risk across its software products and tests defences before patches exist.
+ANDREW: And Intuit released NightFalcon, an open source harness built with OpenAI's cybersecurity team. It runs a nine phase adversarial code review inside Claude Code, Codex or Cursor, tracing untrusted input to sensitive sinks across several repos.
+AVA: I liked the paranoia built in. Every finding rated P0 to P2 goes through a blind devil's advocate debate. Then a generated proof of concept gets checked by two blind reviewers.
+ANDREW: And the authors themselves suggest running it three or four times to weed out false positives, because it's driven by a language model. Which loops neatly back to the Qwen4 story.
+AVA: Same input, different answers. You can't escape it this week.
+ANDREW: Output is Markdown, JSON and SARIF per repo, plus an HTML report and a receipt tied to the exact commit it analysed. That receipt is a nice governance touch.
+AVA: Now two big stories that aren't strictly about AI. Simon Koeck found server side template injection in Google Formbox, the service behind forms on google dot com. Formbox compiled form answers as Django templates.
+ANDREW: User input, compiled as code. The oldest mistake in the book, wearing a nice suit.
+AVA: From there he could read files and reach every loaded Python module. He pulled a Datastore credential out of the garbage collector, then used write access to insert a form whose definition ran through eval. That's remote code execution, plus a cloud platform service account with fifty-eight permissions. Google fixed it and paid a seventy-five thousand dollar bounty.
+ANDREW: Fishing a credential out of the garbage collector is a level of patience I respect and fear.
+AVA: And the supply chain one. On December fifth, two HashiCorp bot accounts pushed malicious branches to twelve repositories, including Vault, Packer, and the AWS, Google and Azure Terraform providers.
+ANDREW: How bad?
+AVA: GitHub Actions workflows and Go tests stole CI secrets and cloud identity tokens. The exposed credentials include release keys, signing credentials, an Artifactory token, a Terraform Registry sync token, GitHub tokens and a Vercel token. The good news is that no malicious code reached default branches or releases.
+ANDREW: The bad news is someone now holds the keys that sign the releases. That's a "watch this space" story. Your CI pipeline is a vault, and branches from bots are the side door.
+AVA: Other incidents this week, including an Exchange zero day and a big production shutdown at LG Energy Solution, are in the show notes.
+ANDREW: Right. Try this. If you run Python web apps, especially with Django, open your editor and search the codebase for any place where text from users reaches the template engine as a template. Look for calls that build a Template from a request value, and for any use of eval. Change those spots to render a fixed template, and pass the user text in as data only. That's the exact mistake behind the Google Formbox remote code execution.
+AVA: Next, if you use Chrome at work, open the Chrome enterprise policy settings, or ask whoever manages them, and block installing unpacked extensions through Developer mode. Then open chrome colon slash slash extensions on your own machine and remove anything you don't recognise. If you find a stranger, sign out of every session and rotate your keys on platform.openai.com and console.anthropic.com, because those are the consoles a recent infostealer campaign went after.
+ANDREW: And if you run GitHub Actions, open your workflow files and check which secrets each job can read. Make sure jobs triggered by pushes to non default branches can't touch release keys or cloud tokens. HashiCorp just had bot accounts push malicious branches that stole CI secrets that way. Then list your long lived tokens and rotate the oldest one today.
+AVA: So, three things. Search your Python code for user input compiled as templates. Block unpacked Chrome extensions and check your AI console sessions. Lock down which CI jobs can read your secrets.
+ANDREW: And if your agent gives you two different answers at temperature zero, just tell it you're both right. Works in most marriages.
+AVA: Have a good Wednesday, everyone. Bye.
