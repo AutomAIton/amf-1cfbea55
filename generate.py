@@ -461,7 +461,8 @@ def drop_leaks(turns, context=None, guard=R.NO_GUARD):
     if not secret and guard is R.NO_GUARD:
         return turns
     # also: any turn naming a private project, or saying whether "you" are affected by a matched package
-    kept = [(w, s) for w, s in turns if not (_shingles(s) & secret) and not guard.leaks(s)]
+    kept = [(w, s) for w, s in turns  # check as spoken too: FOO_API_KEY names project "foo"
+            if not (_shingles(s) & secret) and not guard.leaks(s) and not guard.leaks(speakable(s))]
     if len(kept) != len(turns):
         log(f"Dropped {len(turns) - len(kept)} turn(s) that repeated the private listener context.")
     return kept
@@ -509,7 +510,7 @@ def _google_one(who, said, path, attempts=3):
     import base64
     import requests
     voice = GOOGLE_VOICE_A if who == HOST_A.upper() else GOOGLE_VOICE_B
-    body = {"input": {"text": speakable(said)},"voice": {"languageCode": "en-US", "name": voice},
+    body = {"input": {"text": speakable(said)}, "voice": {"languageCode": "en-US", "name": voice},
             "audioConfig": {"audioEncoding": "MP3"}}
     last = None
     for attempt in range(attempts):

@@ -61,7 +61,7 @@ Read this FIRST in every feedback session. Settled items are not re-asked. Items
 | 2026-12-04 | Voices: Google Chirp only; the free unofficial fallback voices are removed (no right to publish). Replaces the 11-18 and 11-22 fallback decisions | `voice_all`, `MAX_DROPPED_TURNS` |
 | 2026-12-04 | Keep 30 episodes (about a month of shared links); contact and corrections address `aimorning.podcast@proton.me` (public, in the feed) | `KEEP_EPISODES`, `CONTACT_EMAIL` |
 | 2026-12-04 | New public site repo `AutomAIton/ai-morning` with a landing page; this repo becomes the private generator after a 7-day feed move | `landing.py`, `daily.yml` mirror steps |
-| 2026-12-10 | 12-04 to 12-10: good, good stories, nothing wrong, no source changes | SYSTEM_PROMPT, FEEDS (unchanged) |
+| 2026-12-10 | 12-10 episode good; stories good, none stood out; nothing wrong, no source changes (no separate verdict on 12-04 to 12-09) | SYSTEM_PROMPT, FEEDS (unchanged) |
 | 2026-12-10 | Commands keep their underscore in the script; the voice reads it as a space | `clean`, `speakable` |
 
 ## Verify next session (trials)

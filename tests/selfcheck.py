@@ -92,6 +92,7 @@ assert not any(s.startswith("End with a one-line recap") for s in g.SIGNOFFS)
 # 2026-12-10: commands keep their underscore in the script ("s_client" was published as "sclient")
 assert g.clean("Run `openssl s_client` with _real_ care") == "Run openssl s_client with real care"
 assert g.speakable("openssl s_client, ANTHROPIC_API_KEY") == "openssl s client, ANTHROPIC API KEY"
+assert g.drop_leaks([("A", "Set ZZPROJ_API_KEY first.")], "", g.R.Guard(["zzproj"], [])) == []
 import builder_check  # noqa: E402,F401  private roster builder (2026-11-26)
 import roster_check  # noqa: E402,F401  private roster: builder, verdicts, public-surface guards (2026-11-26)
 import public_check  # noqa: E402,F401  public show (2026-12-04)
