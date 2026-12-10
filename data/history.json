@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-10",
+   "title": "Agent Keys, Hidden Reasoning, Leaky Watermarks",
+   "summary": "Good morning, everybody, and happy Thursday! You're listening to AI Morning. I'm Ava. And I'm Andrew. The coffee's hot, the inbox is full, and we've got a lot to get through. Quick note before we start: AI Morning is written by AI and read by synthetic voices. Let's start with agent identity....",
+   "notes_html": "<h3>TLDR ai (2026-12-09)</h3><ul><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/\">Nano Banana 3</a></li><li><a href=\"https://research.meta.ai/blog/muse-ember-1-1\">Muse Ember 1.1</a></li><li><a href=\"https://openrouter.ai/state-of-ai/2026\">State of AI 2026</a></li><li><a href=\"https://openai.com/safety-alignment/update-aware-reasoning/\">Update-aware reasoning in an internal OpenAI model</a></li><li><a href=\"https://claude.dev/blog/unhobbling-agent-harnesses/\">Unhobbling agent harnesses</a></li><li><a href=\"https://huggingface.co/blog/harness-adapters-for-all\">Harness Adapters for All, Now!</a></li><li><a href=\"https://github.com/NousResearch/hermes-agent\">Hermes Agent</a></li><li><a href=\"https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith\">Microsoft calls for urgent safety laws as it says AI is \u2018slipping beyond our control'</a></li><li><a href=\"https://claude.com/resources/articles/workload-authorization-grant\">Workload Authorization Grant: an open standard for secure agent access</a></li><li><a href=\"https://thezvi.substack.com/p/rtfb-california-bills-ab-1-and-sb\">RTFB: California Bills AB 1 and SB 27</a></li><li><a href=\"https://ringleader.dev/blog/introducing-ringleader/\">Introducing Ringleader: Run, Track, and Share Your AI Coding Agents in One App</a></li><li><a href=\"https://www.langchain.com/blog/building-persistent-agents\">Building Persistent Agents</a></li><li><a href=\"https://weightspacelabs.ai/theta/\">Introducing Theta</a></li><li><a href=\"https://x.com/danhilltech/status/2130302583176581159\">Stripe Introduces Vault for Agent Payments</a></li></ul><h3>TLDR infosec (2026-12-09)</h3><ul><li><a href=\"https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/\">DoorDash data breach leaks over 273M users' addresses</a></li><li><a href=\"https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html\">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</a></li><li><a href=\"https://socket.dev/blog/github-mops-stealer\">Over 3,500 GitHub Repositories Distribute Mops Stealer Through Fake Software Downloads</a></li><li><a href=\"https://www.ret2libc.com/posts/SynthID-Text-Key-Recovery/\">Two Paragraphs Is All It Takes to Steal a Watermark's Secret Key from \ud83e\udd17 Transformers</a></li><li><a href=\"https://tolmo.com/blog/post-quantum-migration-pre-flight/\">How to Start a Post-Quantum Migration: Five Questions We Asked Ourselves at Tolmo</a></li><li><a href=\"https://www.aarno-labs.com/blog/post/raising-the-token-cost-of-memory-safety-exploitation/\">Raising the (token) cost of memory-safety exploitation</a></li><li><a href=\"https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/\">Introducing Scam Alert on WhatsApp</a></li><li><a href=\"https://github.com/Keeper-Security/Commander\">Keeper Commander</a></li><li><a href=\"https://devin.ai/blog/red-teaming\">Introducing Devin Red Teaming: Attack Yourself First</a></li><li><a href=\"https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/\">South Korea's Hyundai Card Says Data Breach Affects About 800K Merchants</a></li><li><a href=\"https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html\">Kimsuky Attacks Targeting Japanese Organizations in 2026</a></li><li><a href=\"https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/\">New macOS Malware Hides Remote Access Behind Virtual Displays</a></li><li><a href=\"https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159\">Now we're starting to see AI bots fake sign-in credentials after learning from past attacks</a></li><li><a href=\"https://www.politico.eu/article/encryption-crisis-blows-hole-in-europes-digital-id-plans/\">Encryption crisis sparks warning over Europe's digital ID</a></li><li><a href=\"https://thenextweb.com/news/megaport-trading-halt-latitude-security-incident\">Megaport pauses trading as a security incident hits its cloud unit</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/10/claude-model-4/\">Quoting Claude Model 4</a></li><li><a href=\"https://simonwillison.net/2026/Dec/10/donate/\">PSF Fundraiser campaign for 2026</a></li><li><a href=\"https://simonwillison.net/2026/Dec/9/running-local-llms/\">Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/\">datasette-llama-server-mac 1.1.1a0</a></li><li><a href=\"https://simonwillison.net/2026/Dec/9/datasette-llama-server/\">datasette-llama-server 0.1a0</a></li><li><a href=\"https://openai.com/index/violence-interventions-in-chatgpt\">OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</a></li><li><a href=\"https://openai.com/index/mazda-openai-automotive-design-astra\">How Mazda and OpenAI are rethinking automotive design with Astra</a></li><li><a href=\"https://openai.com/index/how-much-water-and-electricity-does-ai-use\">How much water and electricity does AI use?</a></li><li><a href=\"https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/\">[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews</a></li><li><a href=\"https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/\">[AINews] Nano Banana 3: Editability is All You Need</a></li></ul>",
+   "file": "episodes/2026-12-10.mp3",
+   "bytes": 3130368,
+   "seconds": 782,
+   "published": "2026-12-10T06:00:28.918418-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning, everybody, and happy Thursday! You're listening to AI Morning. I'm Ava.",
+   "closing": "Goodbye, everyone.",
+   "picks": {
+    "opening": "Open like a morning radio duo: warm and brisk.",
+    "tone": "conversational, with gentle friendly disagreement between the hosts",
+    "dynamic": "Ava leads the news and Andrew pushes back where something sounds like hype.",
+    "signoff": "End warmly and briefly."
+   }
+  },
+  {
    "date": "2026-12-09",
    "title": "Faster Agents and Stolen Keys",
    "summary": "Morning, everyone. Pour the coffee, settle in. It's Wednesday, December the ninth, and this is AI Morning. Good to have you with us. Quick note before we start: AI Morning is written by AI and read by synthetic voices. Which makes us very honest about who's typing. Today's news falls into three...",
@@ -348,8 +367,8 @@
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-08",
-  "infosec": "2026-12-08"
+  "ai": "2026-12-09",
+  "infosec": "2026-12-09"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
@@ -362,10 +381,12 @@
   "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
   "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
   "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+  "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
   "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
   "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
   "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
   "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+  "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
   "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
   "https://latent.space/p/aisys/",
   "https://latent.space/p/apify/",
@@ -417,6 +438,7 @@
   "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
   "https://openai.com/index/expanding-our-salesforce-partnership",
   "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+  "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
   "https://openai.com/index/how-we-measure-alignment",
   "https://openai.com/index/inside-the-codex-sandbox",
@@ -430,6 +452,7 @@
   "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
   "https://openai.com/index/lvmh-media-division-partnership",
   "https://openai.com/index/managing-frontier-ai-risk",
+  "https://openai.com/index/mazda-openai-automotive-design-astra",
   "https://openai.com/index/millennium-expands-openai-access",
   "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare",
   "https://openai.com/index/openai-aws-reinvent-2026",
@@ -445,6 +468,7 @@
   "https://openai.com/index/the-demand-for-frontier-intelligence",
   "https://openai.com/index/the-kings-trust-and-openai",
   "https://openai.com/index/the-silent-consensus",
+  "https://openai.com/index/violence-interventions-in-chatgpt",
   "https://openai.com/index/vulnerability-response-with-ai",
   "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
   "https://simonwillison.net/2026/Dec/1/datasette-2/",
@@ -452,6 +476,8 @@
   "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
   "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
   "https://simonwillison.net/2026/Dec/1/ty/",
+  "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+  "https://simonwillison.net/2026/Dec/10/donate/",
   "https://simonwillison.net/2026/Dec/2/datasette-charts/",
   "https://simonwillison.net/2026/Dec/2/datasette/",
   "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
@@ -472,8 +498,11 @@
   "https://simonwillison.net/2026/Dec/8/anthropic/",
   "https://simonwillison.net/2026/Dec/8/earshot/",
   "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+  "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
+  "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
   "https://simonwillison.net/2026/Dec/9/datasette/",
   "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+  "https://simonwillison.net/2026/Dec/9/running-local-llms/",
   "https://simonwillison.net/2026/Nov/14/datasette-llm/",
   "https://simonwillison.net/2026/Nov/14/datasette-vega/",
   "https://simonwillison.net/2026/Nov/15/datasette-2/",
