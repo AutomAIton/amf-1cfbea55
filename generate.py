@@ -437,8 +437,14 @@ def clean(text):
     text = text.replace("—", ", ").replace("–", " to ")
     text = EMOJI.sub("", text)
     text = re.sub(r"https?://\S+", "", text)
-    text = re.sub(r"[*_#`>]+", "", text)
+    text = re.sub(r"[*#`>]+", "", text)
+    text = re.sub(r"(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])", "", text)  # emphasis only; s_client keeps its own
     return re.sub(r"\s+", " ", text).replace(" ,", ",").strip()
+
+
+def speakable(said):
+    """What the voice reads: an underscore inside a command name is a word break."""
+    return said.replace("_", " ")
 
 
 def _shingles(text, n=4):
@@ -503,7 +509,7 @@ def _google_one(who, said, path, attempts=3):
     import base64
     import requests
     voice = GOOGLE_VOICE_A if who == HOST_A.upper() else GOOGLE_VOICE_B
-    body = {"input": {"text": said}, "voice": {"languageCode": "en-US", "name": voice},
+    body = {"input": {"text": speakable(said)},"voice": {"languageCode": "en-US", "name": voice},
             "audioConfig": {"audioEncoding": "MP3"}}
     last = None
     for attempt in range(attempts):
