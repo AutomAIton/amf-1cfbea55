@@ -5,8 +5,8 @@ Read this FIRST in every feedback session. Settled items are not re-asked. Items
 
 ## State
 - **Cadence:** weekly, Thursdays 07:00 (operator switched on 2026-11-26). One session covers every unreviewed episode; the podcast stays daily. Stop the chain only when the operator says so.
-- **Last reviewed episode:** 2026-12-03 ("Open Weights and Leaky Layers", 13 min 14 s)
-- **Next session queued:** 2026-12-10 07:00 (`C:\AI\handoffs\queue\2026-12-10-0700-ai-morning-feedback.md`)
+- **Last reviewed episode:** 2026-12-10 ("Agent Keys, Hidden Reasoning, Leaky Watermarks", 13 min 2 s)
+- **Next session queued:** 2026-12-17 07:00 (`C:\AI\handoffs\queue\2026-12-17-0700-ai-morning-feedback.md`)
 
 ## Settled decisions
 | Date | Decision | Lands in |
@@ -61,6 +61,8 @@ Read this FIRST in every feedback session. Settled items are not re-asked. Items
 | 2026-12-04 | Voices: Google Chirp only; the free unofficial fallback voices are removed (no right to publish). Replaces the 11-18 and 11-22 fallback decisions | `voice_all`, `MAX_DROPPED_TURNS` |
 | 2026-12-04 | Keep 30 episodes (about a month of shared links); contact and corrections address `aimorning.podcast@proton.me` (public, in the feed) | `KEEP_EPISODES`, `CONTACT_EMAIL` |
 | 2026-12-04 | New public site repo `AutomAIton/ai-morning` with a landing page; this repo becomes the private generator after a 7-day feed move | `landing.py`, `daily.yml` mirror steps |
+| 2026-12-10 | 12-10 episode good; stories good, none stood out; nothing wrong, no source changes (no separate verdict on 12-04 to 12-09) | SYSTEM_PROMPT, FEEDS (unchanged) |
+| 2026-12-10 | Commands keep their underscore in the script; the voice reads it as a space | `clean`, `speakable` |
 
 ## Verify next session (trials)
 - OPEN (operator, 2026-12-03): "ready to make the podcast available for public". Plan approved 2026-12-04 (kept outside this repo): landing page + directory listings, one show with the weather dropped and Try this unchanged, a new clean public site repo with this repo going private. Phase A launched 2026-12-04 (PR #4): site https://automaiton.github.io/ai-morning/, first public episode 2026-12-05, feed still `itunes:block`. GATE A (operator, from 12-05): open the page on a phone and a computer, play an episode, add the feed in one Android app, hear one episode (no weather, disclosure line, Try this fine). Gate A and the listings (Phase B) run in one session on 2026-12-05 07:00 (`C:\AI\handoffs\queue\2026-12-05-0700-ai-morning-gate-a.md`); making this repo private waits for 2026-12-12 (`C:\AI\handoffs\queue\2026-12-12-0900-ai-morning-public-phase-b.md`).
