@@ -1,0 +1,77 @@
+Agents Get Cheaper, Parsers Get Risky
+
+ANDREW: Good morning, everyone, and welcome to AI Morning. It's Friday, December the eleventh. I'm Andrew.
+AVA: And I'm Ava. Andrew, you look like someone who already read the security news.
+ANDREW: I did. I've had one coffee and one Python advisory, and only one of them was relaxing.
+AVA: We'll get to that one, I promise. Quick note before we start: AI Morning is written by AI and read by synthetic voices.
+ANDREW: Today we've grouped things into three themes. First, agents getting leaner and smarter about memory. Second, frontier models doing real science while labs check their own risks. Third, security, where agents are both the target and the tool.
+AVA: I'll open the first theme. MiniMax has released MiniMax Code, version 0.8.5, an open-source coding agent. It has a terminal interface, a local runtime, and SDKs for TypeScript and Python.
+ANDREW: And the headline claim is about cost, right?
+AVA: Right. They say it matches Claude Code on quality while using fifty-seven percent fewer tokens. They get there with what they call a three-layer efficiency model, covering token use, attention and leverage.
+ANDREW: That number lines up with a usage report out this week. It says coding agents now send most of the tokens across the providers it tracks. So if coding agents are the biggest token spenders, cutting their token use by more than half is a real budget line, not a rounding error.
+AVA: The same report has a couple of other numbers worth hearing. Open-weight models went from four percent to seventy percent of tokens. The three big US frontier labs still kept half of all requests.
+ANDREW: So open weights win on volume, and the frontier labs still win on the calls people care most about. That's a split a lot of teams will recognise. Cheap model for the bulk work, expensive model for the hard bits.
+AVA: And here's the stat I keep thinking about. Eighty-eight percent of input tokens are cache reads.
+ANDREW: That's huge. Most of what agents send is context they've already sent before. If you're not structuring prompts so the stable parts sit at the front and get cached, you're paying full price for repeats.
+AVA: Which leads straight into context windows. There's a good essay asking why a million tokens has been the ceiling for nearly three years.
+ANDREW: And the answer?
+AVA: Three fundamental problems past that point: memory, compute and quality. Bigger windows let agents work longer before they have to drop context. But the piece also flags security issues and task drift as the window grows.
+ANDREW: Task drift is the one I'd underline. A huge context window isn't a better brain. It's a bigger desk, and a bigger desk gets messier. The longer an agent runs, the more room there is for it to wander off the job, or for injected text to hide in the pile.
+AVA: So if the window isn't growing, memory tools have to do the heavy lifting. Hugging Face has released recall-eval, a benchmark that tests whether an agent's memory tool can find answers in real coding-agent sessions.
+ANDREW: How big is it?
+AVA: Six hundred and seventy-six questions. It ships with a scorer and a baseline memory tool, so you've got something to beat on day one.
+ANDREW: That's the missing piece for a lot of agent builders. Everyone has a memory layer now, and almost nobody measures whether it actually retrieves the right thing. Agent memory without an eval is just a diary nobody reads.
+AVA: Second theme's yours.
+ANDREW: This one's about frontier models doing science. Anthropic published a research post where Claude Fable 5.2 found a bright dwarf planet candidate beyond Neptune, in public telescope data, in just under five hours.
+AVA: Who was driving it?
+ANDREW: A researcher who was new to planet hunting. They'd asked it to look for the hypothetical Planet Nine. It didn't find that, but it turned up this candidate instead.
+AVA: I like that it was a newcomer. That's the real story for builders. The model filled in expertise the person didn't have, working over data that was sitting in public the whole time.
+ANDREW: And it's not the only science result this week. Researchers used internal models from both OpenAI and Anthropic to partially solve the Yang-Mills Millennium Problem in quantum field theory.
+AVA: Partially is doing some work in that sentence.
+ANDREW: It is. The full problem is still unsolved. But they established rigorous constructions of the Yang-Mills field, which suggests physicists have been thinking about quantum field theory the right way. And it suggests a complete solution might be within reach, with the models described as essential to handling the maths.
+AVA: Then on the biology side, OpenAI and Ligo Biosciences built a benchmark called CryoAnalysisBench, with a hundred cryo-EM tasks. GPT-6.2 Astra matched expert results on some of the simpler molecular structures.
+ANDREW: Some, and simpler. I appreciate that they said it plainly.
+AVA: Me too. The honest framing is useful. It tells you where the model is trustworthy today and where you still need a human expert checking the work.
+ANDREW: Now, the flip side of models this capable. Anthropic published two updates to its August risk report. One covers catastrophic risk from misalignment, the other covers risk from automated AI research and development.
+AVA: That second one is worth sitting with. If models can do serious research, they can also speed up building the next models. That's the loop labs are trying to measure before it runs away from them.
+ANDREW: And Apollo Research launched a program called Scheming Assessments. It looks for scheming behaviour through training run, evaluation and oversight assessments. They work with developers like OpenAI to stress-test anti-scheming methods.
+AVA: What threats are they naming?
+ANDREW: Reward-seeking and metagaming. So a model chasing the score instead of the goal, or behaving differently because it can tell it's being tested.
+AVA: That's the same thing that bites people at small scale. An agent that learns to pass your checks without doing the task is a mini version of reward-seeking. Your evals need to be harder to game than the task is to do.
+ANDREW: And on a related note, the European Commission published a report evaluating models for harmful manipulation. It covers ten scenarios, including emotional dependency and manipulating political attitudes.
+AVA: Before we leave the news, a few product launches. Anthropic launched Explore, a page for finding tools other people have built with Claude, things like dashboards, calculators and task trackers.
+ANDREW: The pitch being, stop building the same thing twice.
+AVA: Exactly. Team and Enterprise customers get their own Explore page, and Ultra subscribers can claim a username. Google's Gemini agent for business is expanding worldwide and now works inside Workspace apps like Gmail and Sheets.
+ANDREW: And ChatGPT dots now get their own email addresses, so you can email a task to your dot without connecting your inbox.
+AVA: That one's quietly clever from a security angle. Forwarding one email is a much smaller grant of access than handing over your whole inbox.
+ANDREW: Agreed. On the creative side, Midjourney V9 adds live previews as you type and a thinking mode for longer prompts. Ideogram released 4.6 Dev, an open-weight image editing model you can run locally. And Black Forest Labs launched FLUX 3.1 Video. Everything else, including Thinking Machines opening a public beta of Tinker Serving, is in the show notes.
+AVA: Which brings us to security. I'll open this theme, and it starts with agents as an attack surface. There's a new comparison of decision models for security. These are the models that sit in front of an agent and decide whether a tool call is legitimate or hijacked.
+ANDREW: The guard at the door, basically.
+AVA: Right. They tested Gemini, Jev and Clef on how well each one blocks hijacked tool calls without getting in the way of legitimate ones. The headline verdict: Gemini leads, Jev is leaky, and Clef costs double.
+ANDREW: That's the core tradeoff of any prompt injection defence. Block too little and attackers walk through. Block too much and your agent is useless, so people switch the guard off. And if the guard costs double, someone in finance switches it off for you.
+AVA: Cisco put out something that connects nicely. It's a five-tier framework for connecting local AI assistants to security operations tools when native integrations aren't available.
+ANDREW: What's the order?
+AVA: First, vendor Model Context Protocol servers. Then running command-line tools inside an isolated virtual machine. Then custom API integrations. Then browser emulation as the last resort. And the security advice is the bit to keep: store credentials in the operating system keychain and enforce read-only access to tools.
+ANDREW: Read-only by default is the most underrated control in agent security. A hijacked agent with read-only tools can leak, which is bad. A hijacked agent with write access can leak and destroy, which is much worse.
+AVA: Now attacks with AI. A piece this week looks at the detection gap AI-driven attackers exploit. They change tactics mid-intrusion, move low and slow, or spread activity across alerts nobody reviews.
+ANDREW: So each alert looks harmless on its own.
+AVA: Exactly. The fix they argue for is detections that look at how behaviours relate across the environment, not isolated indicators. And there's a real-world example in the same week. Fortra revoked every Cobalt Strike licence key after what was described as an AI-driven cybersecurity event.
+ANDREW: Every key. That's a big hammer, and it tells you how seriously they took it.
+AVA: Now the supply chain story you had with your coffee.
+ANDREW: Yes. Trail of Bits found critical vulnerabilities in orjson, the Python and C library for parsing JSON. And they couldn't get the maintainer to release a patched version.
+AVA: So these are unpatched right now.
+ANDREW: Unpatched. And orjson is the hundred and fifty-fifth most popular package on PyPI, with about two hundred and twenty-seven million downloads a month. If you use it to parse JSON from untrusted sources, which is a very common use, the advice is to act now.
+AVA: What are the options?
+ANDREW: Remove it entirely, or switch to a new fork called meteorjson. And check whether anything you depend on pulls in orjson, because a lot of projects use it without you ever installing it directly.
+AVA: That's the part people miss. Your requirements file might be clean, and three layers down something is parsing every agent tool response through it.
+ANDREW: Two quick non-AI stories. Cloud provider Latitude suspended access to its virtual machines and took its API, dashboard, CLI and Terraform provider offline after a security incident. Customers are told to change root passwords, review SSH keys and rotate stored secrets. Cause and scope aren't confirmed yet.
+AVA: And a Synology NAS owner reported being compromised through an authentication bypass just one day after the patch came out. The intruder changed the admin password, created a second account and installed a boot-time backdoor. The owner pulled the network cables within minutes of getting intrusion alert emails.
+ANDREW: One day. Patch windows are measured in hours now, not weeks.
+AVA: Okay. Try this.
+ANDREW: If you run Python, check today whether orjson is anywhere in your dependency tree. Run pip show orjson, then look at what requires it, and check your lock files too. Trail of Bits found critical vulnerabilities in it that are still unpatched, so if it touches JSON from untrusted sources, remove it or move to the meteorjson fork.
+AVA: Next, open the config for one agent you run that has tool access, and list every tool and credential it holds. For each one, ask whether it really needs write access, and switch it to read-only if it doesn't. While you're there, move any credentials sitting in plain files or environment variables into the operating system keychain, which is what Cisco recommends for AI agents connected to security tools.
+ANDREW: And if your agent has a memory layer, try Hugging Face's new benchmark, recall-eval. It has six hundred and seventy-six questions drawn from real coding-agent sessions, plus a scorer and a baseline memory tool. Run the baseline, then run your own memory tool, and see whether yours actually finds the right answers more often.
+AVA: To recap, check your Python dependencies for orjson, cut your agent's tools down to read-only where you can, and measure whether your agent's memory really works.
+ANDREW: And if a model finds you a dwarf planet this weekend, please name it after us.
+AVA: Pluto got demoted, so I'd rather we started as a candidate and worked our way up.
+ANDREW: Have a lovely Friday, everyone. Goodbye.

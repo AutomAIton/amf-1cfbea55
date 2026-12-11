@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-11",
+   "title": "Agents Get Cheaper, Parsers Get Risky",
+   "summary": "Good morning, everyone, and welcome to AI Morning. It's Friday, December the eleventh. I'm Andrew. And I'm Ava. Andrew, you look like someone who already read the security news. I did. I've had one coffee and one Python advisory, and only one of them was relaxing. We'll get to that one, I promise....",
+   "notes_html": "<h3>TLDR ai (2026-12-10)</h3><ul><li><a href=\"https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/\">Anthropic launches Explore for sharing Claude creations, claim your username</a></li><li><a href=\"https://x.com/midjourney/status/2130759354194518145\">Midjourney V9 Adds Live Previews and Thinking Mode</a></li><li><a href=\"https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data\">Using Claude to Find a Dwarf Planet Candidate</a></li><li><a href=\"https://wsvincent.com/why-is-1m-tokens-the-new-ceiling/\">Why Is 1M Tokens the New Ceiling?</a></li><li><a href=\"https://llmgateway.io/blog/state-of-ai-usage-2026\">The State of AI Usage in 2026</a></li><li><a href=\"https://ideogram.ai/models/4.6-dev\">Ideogram 4.6 Dev</a></li><li><a href=\"https://huggingface.co/blog/recall-eval\">recall-eval: Can an Agent's Memory Find the Answer?</a></li><li><a href=\"https://github.com/MiniMax-AI/minimax-code#technical-report\">MiniMax Code</a></li><li><a href=\"https://www.apolloresearch.ai/blog/scheming-assessments\">Scheming Assessments: Apollo's Embedded Evaluations Program</a></li><li><a href=\"https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/\">AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem</a></li><li><a href=\"https://thinkingmachines.ai/news/tinker-serving/\">Tinker Serving: Public Beta</a></li><li><a href=\"https://x.com/ChatGPT/status/2130424190591533396\">ChatGPT Dots Get Their Own Email Addresses</a></li><li><a href=\"https://bfl.ai/blog/flux-3-1-video\">FLUX 3.1 Video</a></li><li><a href=\"https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/\">Bringing the Gemini agent to businesses everywhere</a></li><li><a href=\"https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models\">A report evaluates manipulation risks by AI models</a></li></ul><h3>TLDR infosec (2026-12-10)</h3><ul><li><a href=\"https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion\">Synology NAS Unit Hacked via Exploit Whose Fix Was Only One Day Old</a></li><li><a href=\"https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/\">Australia Post Data Breach Impacts 5.3 Million People</a></li><li><a href=\"https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html\">Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident</a></li><li><a href=\"https://blogs.cisco.com/security/clapjc-agentic-soc-local-ai-agent\">Setting Up Your Local AI SOC Agent</a></li><li><a href=\"https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html\">The Detection Gap AI-driven Attackers Are Exploiting and How to Close It</a></li><li><a href=\"https://myugan.com/posts/fingerprinting-the-aws-cli-in-cloudtrail/\">Fingerprinting the AWS CLI in CloudTrail</a></li><li><a href=\"https://github.com/HullaBrian/ida-ttd\">ida-ttd</a></li><li><a href=\"https://reversea.me/index.php/performing-a-binary-autopsy-introducing-bintopsy-for-streamlined-malware-triage\">Performing a Binary Autopsy: Introducing BinTopsy for Streamlined Malware Triage</a></li><li><a href=\"https://kora.security/\">Kora Security (Product Launch)</a></li><li><a href=\"https://reclaimthenet.org/canada-senate-passes-mass-surveillance-bill-c22\">Senate Approves Canada's Mass Surveillance Bill C-22</a></li><li><a href=\"https://www.theregister.com/security/2026/12/09/openwrt-shrinks-security-support-window-citing-its-small-and-part-time-team/5315472\">OpenWrt shrinks security support window, citing its small and part-time team</a></li><li><a href=\"https://www.chinatalk.media/p/cyber-pearl-harbor-industrial-espionage\">Cyber Pearl Harbor and Industrial Espionage</a></li><li><a href=\"https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack\">Fortra revokes all Cobalt Strike license keys after cyberattack</a></li><li><a href=\"https://www.cybersecuritydive.com/news/munich-re-recovers-cyberattack-disrupted-global-systems/876831/\">Munich Re slowly recovers from cyberattack that disrupted global systems</a></li><li><a href=\"https://www.bbc.com/news/articles/c6vg2zw3z7wqo\">Hargreaves Lansdown cyber-attack: National Insurance numbers and account information stolen</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/\">Unpatched critical vulnerabilities in orjson</a></li><li><a href=\"https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/\">sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/10/sqlite-utils/\">sqlite-utils 4.3</a></li><li><a href=\"https://openai.com/index/investing-in-san-francisco-housing\">Investing in San Francisco</a></li><li><a href=\"https://openai.com/index/honoring-human-rights-defenders\">Honoring human rights defenders</a></li><li><a href=\"https://openai.com/policies/au-privacy-information\">Additional privacy information for Australian users</a></li><li><a href=\"https://openai.com/index/reconstructing-molecular-structures-with-ai\">Reconstructing molecular structures with AI</a></li><li><a href=\"https://latent.space/p/lovable/\">Inside Lovable: Engineering the $13B Vibe Coding Machine \u2014 A Latent Space \u00d7 Syntax.fm Special</a></li><li><a href=\"https://latent.space/p/decision-models-security/\">Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double</a></li><li><a href=\"https://www.anthropic.com/news/risk-report-updates\">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</a></li></ul>",
+   "file": "episodes/2026-12-11.mp3",
+   "bytes": 2991936,
+   "seconds": 747,
+   "published": "2026-12-11T05:34:53.906848-06:00",
+   "engine": "google-chirp",
+   "opening": "Good morning, everyone, and welcome to AI Morning. It's Friday, December the eleventh. I'm Andrew.",
+   "closing": "Have a lovely Friday, everyone. Goodbye.",
+   "picks": {
+    "opening": "Open with a quick, friendly back-and-forth between the hosts before the news.",
+    "tone": "calm and focused",
+    "dynamic": "Group the stories into two or three themes; one host introduces each theme, the other connects it.",
+    "signoff": "End with a light joke and a sign-off."
+   }
+  },
+  {
    "date": "2026-12-10",
    "title": "Agent Keys, Hidden Reasoning, Leaky Watermarks",
    "summary": "Good morning, everybody, and happy Thursday! You're listening to AI Morning. I'm Ava. And I'm Andrew. The coffee's hot, the inbox is full, and we've got a lot to get through. Quick note before we start: AI Morning is written by AI and read by synthetic voices. Let's start with agent identity....",
@@ -367,8 +386,8 @@
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-09",
-  "infosec": "2026-12-09"
+  "ai": "2026-12-10",
+  "infosec": "2026-12-10"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
@@ -393,6 +412,7 @@
   "https://latent.space/p/bfl/",
   "https://latent.space/p/canva/",
   "https://latent.space/p/cloudflare/",
+  "https://latent.space/p/decision-models-security/",
   "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
   "https://latent.space/p/formal-verification/",
   "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
@@ -401,6 +421,7 @@
   "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
   "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
   "https://latent.space/p/linear-scaling/",
+  "https://latent.space/p/lovable/",
   "https://latent.space/p/multiply/",
   "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
   "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
@@ -438,6 +459,7 @@
   "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
   "https://openai.com/index/expanding-our-salesforce-partnership",
   "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+  "https://openai.com/index/honoring-human-rights-defenders",
   "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
   "https://openai.com/index/how-we-measure-alignment",
@@ -447,6 +469,7 @@
   "https://openai.com/index/introducing-medchembench",
   "https://openai.com/index/introducing-openai-for-chile",
   "https://openai.com/index/introducing-shirudo",
+  "https://openai.com/index/investing-in-san-francisco-housing",
   "https://openai.com/index/joint-statement-post-quantum-cryptography",
   "https://openai.com/index/joint-statement-recent-advances-cryptography",
   "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
@@ -459,6 +482,7 @@
   "https://openai.com/index/our-first-phase-of-embedded-assessments",
   "https://openai.com/index/people-must-remain-in-control-of-the-future",
   "https://openai.com/index/perplexity-and-intelligence",
+  "https://openai.com/index/reconstructing-molecular-structures-with-ai",
   "https://openai.com/index/research-acceleration-jagged-frontier",
   "https://openai.com/index/science-at-the-frontier",
   "https://openai.com/index/searching-for-distant-planets-with-astra",
@@ -470,6 +494,7 @@
   "https://openai.com/index/the-silent-consensus",
   "https://openai.com/index/violence-interventions-in-chatgpt",
   "https://openai.com/index/vulnerability-response-with-ai",
+  "https://openai.com/policies/au-privacy-information",
   "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
   "https://simonwillison.net/2026/Dec/1/datasette-2/",
   "https://simonwillison.net/2026/Dec/1/datasette/",
@@ -478,6 +503,9 @@
   "https://simonwillison.net/2026/Dec/1/ty/",
   "https://simonwillison.net/2026/Dec/10/claude-model-4/",
   "https://simonwillison.net/2026/Dec/10/donate/",
+  "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+  "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+  "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
   "https://simonwillison.net/2026/Dec/2/datasette-charts/",
   "https://simonwillison.net/2026/Dec/2/datasette/",
   "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
@@ -568,6 +596,7 @@
   "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
   "https://www.anthropic.com/news/partnerships",
   "https://www.anthropic.com/news/public-benefit-fund",
+  "https://www.anthropic.com/news/risk-report-updates",
   "https://www.anthropic.com/news/roadshow-launch",
   "https://www.anthropic.com/news/s1-sec",
   "https://www.anthropic.com/news/safeguards",
