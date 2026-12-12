@@ -1,6 +1,25 @@
 {
  "episodes": [
   {
+   "date": "2026-12-12",
+   "title": "Astra Arrives and Agents Go Rogue",
+   "summary": "Somebody just turned a perfectly legitimate AI coding agent into a cookie thief, and the victims installed it themselves. That's a rough way to start a Saturday. Good morning, everyone, and welcome to AI Morning! It's Saturday, December the twelfth. I'm Ava. And I'm Andrew. Lovely to have you with...",
+   "notes_html": "<h3>TLDR ai (2026-12-11)</h3><ul><li><a href=\"https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife\">SpaceX wins vote for controversial $50 billion, 6-gigawatt Colossus 3 AI data center in Arizona</a></li><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/\">Gemini Transcribe 1 and Transcribe Live 1</a></li><li><a href=\"https://divagr.com/blog/on-a-second-order-bitter-lesson-gemini-4-neon-and-the-inklings-of-rsi\">On a Second-Order Bitter Lesson, Gemini 4 Neon, and the Inklings of RSI</a></li><li><a href=\"https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf\">AI R&amp;D Risk Update: December 2026</a></li><li><a href=\"https://epochai.substack.com/p/what-happens-if-ai-revenue-growth\">What happens if AI revenue growth doesn't slow?</a></li><li><a href=\"https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api\">Introducing the browser in the Agent API</a></li><li><a href=\"https://www.raindrop.ai/issue-detection/\">Issue Detection 2.0 (Website)</a></li><li><a href=\"https://github.com/QwenLM/Qwen-SVG\">Qwen-SVG</a></li><li><a href=\"https://blog.aifutures.org/p/on-dwarkeshs-deployment-lag-proposal\">On Dwarkesh's deployment lag proposal</a></li><li><a href=\"https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/\">Instinct brings its AI agent to Google Messages with RCS support</a></li><li><a href=\"https://yehudacohen.substack.com/p/on-trying-to-outrun-ai\">On Trying to Outrun AI...</a></li><li><a href=\"https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/\">Nscale's Anthropic data center on hold as Nvidia's austerity bites</a></li><li><a href=\"https://alignment.anthropic.com/2026/pretraining-misalignment/\">Pretraining Data Can Play Large Role in Misalignment</a></li><li><a href=\"https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/\">AlphaFold Kinome: Mapping the internal wiring of the cell</a></li><li><a href=\"https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models\">The Open Data Behind Nemotron Models</a></li></ul><h3>TLDR infosec (2026-12-11)</h3><ul><li><a href=\"https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html\">Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups</a></li><li><a href=\"https://therecord.media/nestle-data-breach-two-groups-claim-hack\">Nestl\u00e9 confirms data breach after two hacking groups claim responsibility</a></li><li><a href=\"https://security.paloaltonetworks.com/CVE-2026-0342\">CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)</a></li><li><a href=\"https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/\">QUIC and Covert: Novel HTTP/3-Powered RATs Target Southeast Asian Governments</a></li><li><a href=\"https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/\">ClickFix campaign targets crypto users with AI coding agent</a></li><li><a href=\"https://hackernoon.com/your-users-email-inbox-is-the-real-root-password\">Your Users' Email Inbox Is the Real Root Password</a></li><li><a href=\"https://www.helpnetsecurity.com/2026/12/09/bedrock-data-metadata-lake\">Bedrock Data's Metadata Lake Ranks Services for Post-Quantum Migration by Data Exposure</a></li><li><a href=\"https://xage.com/\">Xage (Product Launch)</a></li><li><a href=\"https://www.wiz.io/blog/wiz-openvex\">Introducing Wiz Vulnerability Intel Exchange, powered by OpenVEX</a></li><li><a href=\"https://www.harness.io/blog/confidence-isnt-control-agent-security-2026\">Confidence isn't control: agent security in 2026</a></li><li><a href=\"https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests\">AI Coding Agents Choose Quantum-Vulnerable Cryptography in 67% of Encryption Tests</a></li><li><a href=\"https://www.darkreading.com/vulnerabilities-threats/glucose-monitor-bugs-fatal-overdoses\">Glucose Monitor Bugs Could Open Door to Fatal Overdoses</a></li><li><a href=\"https://www.theregister.com/security/2026/12/10/nvidia-blames-ransomware-gangs-leak-on-third-party-supplier/5315739\">Nvidia blames ransomware gang's leak on third-party supplier party supplier</a></li><li><a href=\"https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/\">US State Unemployment System Cyberattacks</a></li><li><a href=\"https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs\">10th Known ICS Malware \u2018Turntag' Hit Hundreds of PLCs</a></li></ul><h3>AI engineering</h3><ul><li><a href=\"https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/\">Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</a></li><li><a href=\"https://simonwillison.net/2026/Dec/11/gpt-63-astra/\">GPT-6.3 Astra</a></li><li><a href=\"https://simonwillison.net/2026/Dec/11/datasette-graphql/\">datasette-graphql 3.2a0</a></li><li><a href=\"https://openai.com/index/introducing-gpt-6-3-astra\">Introducing GPT\u20116.3 Astra</a></li><li><a href=\"https://openai.com/business/customer-stories/mozilla-firefox-security\">How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</a></li><li><a href=\"https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/\">[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode</a></li><li><a href=\"https://latent.space/p/ainews-template-substack-style-02ee96225573512b/\">[AINews] TRACE Act tracks Open Weights Downloads</a></li></ul>",
+   "file": "episodes/2026-12-12.mp3",
+   "bytes": 3060672,
+   "seconds": 765,
+   "published": "2026-12-12T05:52:09.898453-06:00",
+   "engine": "google-chirp",
+   "opening": "Somebody just turned a perfectly legitimate AI coding agent into a cookie thief, and the victims installed it themselves.",
+   "closing": "Enjoy your Saturday, everyone. Goodbye!",
+   "picks": {
+    "opening": "Open by teasing the most interesting story in one line, then say good morning properly.",
+    "tone": "upbeat and warm",
+    "dynamic": "Andrew leads the news and Ava asks the questions a smart listener would ask.",
+    "signoff": "End with a light joke and a sign-off."
+   }
+  },
+  {
    "date": "2026-12-11",
    "title": "Agents Get Cheaper, Parsers Get Risky",
    "summary": "Good morning, everyone, and welcome to AI Morning. It's Friday, December the eleventh. I'm Andrew. And I'm Ava. Andrew, you look like someone who already read the security news. I did. I've had one coffee and one Python advisory, and only one of them was relaxing. We'll get to that one, I promise....",
@@ -386,8 +405,8 @@
   }
  ],
  "tldr_used": {
-  "ai": "2026-12-10",
-  "infosec": "2026-12-10"
+  "ai": "2026-12-11",
+  "infosec": "2026-12-11"
  },
  "seen_urls": [
   "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
@@ -405,6 +424,8 @@
   "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
   "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
   "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+  "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/",
+  "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
   "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
   "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
   "https://latent.space/p/aisys/",
@@ -437,6 +458,7 @@
   "https://openai.com/business/customer-stories/intuit",
   "https://openai.com/business/customer-stories/leave-a-nest",
   "https://openai.com/business/customer-stories/momentic",
+  "https://openai.com/business/customer-stories/mozilla-firefox-security",
   "https://openai.com/business/customer-stories/netomi-2026",
   "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
   "https://openai.com/business/customer-stories/pillsbury",
@@ -466,6 +488,7 @@
   "https://openai.com/index/inside-the-codex-sandbox",
   "https://openai.com/index/introducing-chatgpt-for-sales",
   "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+  "https://openai.com/index/introducing-gpt-6-3-astra",
   "https://openai.com/index/introducing-medchembench",
   "https://openai.com/index/introducing-openai-for-chile",
   "https://openai.com/index/introducing-shirudo",
@@ -505,6 +528,9 @@
   "https://simonwillison.net/2026/Dec/10/donate/",
   "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
   "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+  "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+  "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+  "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
   "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
   "https://simonwillison.net/2026/Dec/2/datasette-charts/",
   "https://simonwillison.net/2026/Dec/2/datasette/",
